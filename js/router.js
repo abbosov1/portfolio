@@ -22,6 +22,17 @@ function renderCurrentPage(instantNav = false) {
     '/admin': renderAdminPage,
   };
 
+  const routeTitles = {
+    '/': 'Abbosov Muhammadjon (Muhammadjon Abbosov) — Middle Full-Stack & Python Backend Developer | abbosovm.uz',
+    '/projects': 'Loyihalar — Abbosov Muhammadjon | Python, AI/ML, Web & Mobile | abbosovm.uz',
+    '/blog': 'Blog & Lifehacks — Abbosov Muhammadjon | abbosovm.uz',
+    '/tools': 'Tools & Stack — Abbosov Muhammadjon | Python, FastAPI, Next.js | abbosovm.uz',
+    '/thoughts': 'Fikrlar — Abbosov Muhammadjon | abbosovm.uz',
+    '/contact': 'Aloqa — Abbosov Muhammadjon Salim o‘g‘li | abbosovm.uz',
+    '/admin': 'Admin — abbosovm.uz',
+  };
+  document.title = routeTitles[currentRoute] || routeTitles['/'];
+
   const renderFn = pageRenderers[currentRoute] || renderHomePage;
   root.innerHTML = renderFn();
 
