@@ -1,0 +1,87 @@
+/* ============================================================================
+   Theme Switcher & Application Bootstrap
+============================================================================ */
+
+function setTheme(theme) {
+  currentTheme = theme;
+  document.documentElement.setAttribute('data-theme', theme === 'lime' ? '' : theme);
+  showToast(`Tema: ${theme.toUpperCase()}`);
+}
+
+function cycleTheme() {
+  const order = ['lime', 'ember', 'aurora'];
+  const next = order[(order.indexOf(currentTheme) + 1) % order.length];
+  setTheme(next);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  buildPersistentNavs();
+  renderCurrentPage(true);
+  updateTashkentClock();
+  setInterval(updateTashkentClock, 1000);
+
+  // Language toggle (UZ / EN)
+  const langBtn = document.getElementById('lang-toggle-btn');
+  if (langBtn) {
+    langBtn.addEventListener('click', () => {
+      currentLang = currentLang === 'uz' ? 'en' : 'uz';
+      document.getElementById('lbl-uz').className = currentLang === 'uz' ? 'text-accent' : 'text-zinc-400';
+      document.getElementById('lbl-en').className = currentLang === 'en' ? 'text-accent' : 'text-zinc-400';
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        el.textContent = t(el.getAttribute('data-i18n'));
+      });
+      renderCurrentPage(true);
+    });
+  }
+
+  // Collapsible sidebar toggle
+  const toggleBtn = document.getElementById('sidebar-toggle-btn');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      sidebarCollapsed = !sidebarCollapsed;
+      const sidebar = document.getElementById('glass-sidebar');
+      const shell = document.getElementById('main-shell');
+      const chevron = document.getElementById('sidebar-chevron');
+
+      sidebar.classList.toggle('sidebar-collapsed', sidebarCollapsed);
+      sidebar.style.width = sidebarCollapsed ? '78px' : '248px';
+      shell.style.paddingLeft = window.innerWidth >= 1024 ? (sidebarCollapsed ? '110px' : '280px') : '';
+      if (chevron) chevron.style.transform = sidebarCollapsed ? 'rotate(180deg)' : 'rotate(0deg)';
+      setTimeout(() => syncNavActiveStates(false), 360);
+    });
+  }
+
+  // Command Palette input & global keyboard shortcuts
+  const cmdkInput = document.getElementById('cmdk-input');
+  if (cmdkInput) {
+    cmdkInput.addEventListener('input', (e) => renderCmdkItems(e.target.value));
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openCmdk();
+    } else if (e.key === 'Escape') {
+      closeCmdk();
+      closeDetailModal();
+    }
+  });
+
+  // Close modals on backdrop click
+  document.getElementById('cmdk-modal')?.addEventListener('click', (e) => {
+    if (e.target.id === 'cmdk-modal') closeCmdk();
+  });
+
+  document.getElementById('detail-modal')?.addEventListener('click', (e) => {
+    if (e.target.id === 'detail-modal') closeDetailModal();
+  });
+
+  // Keep Liquid Glass pills aligned on window resize
+  window.addEventListener('resize', () => {
+    const shell = document.getElementById('main-shell');
+    if (shell) {
+      shell.style.paddingLeft = window.innerWidth >= 1024 ? (sidebarCollapsed ? '110px' : '280px') : '';
+    }
+    syncNavActiveStates(true);
+  });
+});

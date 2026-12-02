@@ -1,0 +1,180 @@
+/* ============================================================================
+   iOS Liquid Glass Surfaces, Buttons, Cards, Inputs, Sidebar & Gliding Pill
+============================================================================ */
+
+.liquid-glass {
+  position: relative;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, rgba(16, 18, 22, 0.62) 100%);
+  backdrop-filter: blur(22px) saturate(190%);
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.34),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.48),
+    0 18px 42px -12px rgba(0, 0, 0, 0.72);
+}
+
+.liquid-glass-lens {
+  position: relative;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(18, 20, 24, 0.68) 100%);
+  backdrop-filter: url(#liquid-glass-filter) blur(18px) saturate(210%);
+  -webkit-backdrop-filter: blur(18px) saturate(210%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.55),
+    0 20px 44px -10px rgba(0, 0, 0, 0.78);
+}
+
+/* Liquid Glass Buttons */
+.liquid-btn {
+  position: relative;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.04) 100%);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.38),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.35),
+    0 8px 20px -6px rgba(0, 0, 0, 0.6);
+  transition:
+    transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    background 0.22s ease;
+}
+
+.liquid-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(var(--accent-rgb), 0.5);
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.5),
+    0 12px 26px -6px rgba(var(--accent-rgb), 0.3);
+}
+
+.liquid-btn:active {
+  transform: scale(0.96);
+}
+
+.liquid-btn-accent {
+  position: relative;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  color: #08090a;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.25),
+    0 10px 28px -6px rgba(var(--accent-rgb), 0.55);
+  transition:
+    transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter 0.2s ease;
+}
+
+.liquid-btn-accent:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+}
+
+.liquid-btn-accent:active {
+  transform: scale(0.96);
+}
+
+/* Glass Cards */
+.glass-card {
+  position: relative;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.055) 0%, rgba(12, 13, 16, 0.76) 100%);
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.22),
+    0 16px 36px -14px rgba(0, 0, 0, 0.68);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(var(--accent-rgb), 0.35);
+}
+
+/* Liquid Inputs */
+.liquid-input {
+  background: rgba(8, 9, 12, 0.65);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.liquid-input:focus {
+  outline: none;
+  border-color: rgba(var(--accent-rgb), 0.6);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.45),
+    0 0 0 3px rgba(var(--accent-rgb), 0.14);
+}
+
+/* Collapsible Sidebar Transitions */
+#glass-sidebar {
+  transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#main-shell {
+  transition: padding-left 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sidebar-collapsed .sidebar-label {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+  pointer-events: none;
+  margin: 0;
+}
+
+.sidebar-label {
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+/* Gliding iOS Liquid Glass Pill */
+.liquid-pill-lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 16px;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(var(--accent-rgb), 0.26) 0%,
+    rgba(255, 255, 255, 0.14) 55%,
+    rgba(var(--accent-rgb), 0.08) 100%
+  );
+  backdrop-filter: url(#liquid-glass-filter) blur(14px) saturate(220%);
+  -webkit-backdrop-filter: blur(14px) saturate(220%);
+  border: 1px solid rgba(var(--accent-rgb), 0.55);
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.52),
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.42),
+    0 8px 24px -6px rgba(var(--accent-rgb), 0.45);
+  transition:
+    transform 0.58s cubic-bezier(0.32, 1.18, 0.36, 1),
+    width 0.58s cubic-bezier(0.32, 1.18, 0.36, 1),
+    height 0.58s cubic-bezier(0.32, 1.18, 0.36, 1),
+    border-radius 0.45s ease,
+    box-shadow 0.45s ease,
+    opacity 0.25s ease;
+  will-change: transform, width, height;
+}
+
+.liquid-pill-lens.is-gliding {
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.72),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.48),
+    0 14px 32px -4px rgba(var(--accent-rgb), 0.65);
+}
+
+.liquid-pill-round {
+  border-radius: 9999px;
+}

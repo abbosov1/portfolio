@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>abbosov.dev — Muhammadjon Abbosov | Python Backend, AI/ML, Bots, Web &amp; Mobile</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN & Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/glass.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body class="font-sans antialiased bg-dev-grid relative selection:bg-white/20 selection:text-white">
+
+  <!-- Global Hidden SVG Filter for True iOS Liquid Glass Refraction -->
+  <svg width="0" height="0" class="fixed pointer-events-none" aria-hidden="true">
+    <defs>
+      <filter id="liquid-glass-filter" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="noise" />
+        <feGaussianBlur in="noise" stdDeviation="2.5" result="softNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="14" xChannelSelector="R" yChannelSelector="G" result="refracted" />
+        <feSpecularLighting in="softNoise" surfaceScale="3" specularConstant="0.45" specularExponent="24" lighting-color="#ffffff" result="specLight">
+          <fePointLight x="-100" y="-120" z="180" />
+        </feSpecularLighting>
+        <feComposite in="specLight" in2="SourceAlpha" operator="in" result="specMask" />
+        <feBlend in="refracted" in2="specMask" mode="screen" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Ambient Animated Mesh Orbs -->
+  <div class="fixed -top-32 -left-24 w-[520px] h-[520px] rounded-full ambient-orb-1 pointer-events-none z-0 blur-3xl"></div>
+  <div class="fixed top-1/3 -right-32 w-[480px] h-[480px] rounded-full ambient-orb-2 pointer-events-none z-0 blur-3xl"></div>
+  <div class="fixed bottom-0 left-1/3 w-[440px] h-[440px] rounded-full ambient-orb-3 pointer-events-none z-0 blur-3xl"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-20 lg:bottom-6 right-5 z-[90] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Collapsible Floating Glassy Sidebar (Desktop Left) -->
+  <aside id="glass-sidebar" class="hidden lg:flex fixed left-4 top-4 bottom-4 w-[248px] z-40 flex-col justify-between rounded-[28px] liquid-glass-lens p-3.5 select-none">
+    <!-- Top: Brand + Collapse Toggle -->
+    <div class="space-y-4">
+      <div class="flex items-center justify-between px-1">
+        <button type="button" onclick="navigateTo('/')" class="flex items-center gap-2.5 group cursor-pointer min-w-0">
+          <div class="w-9 h-9 rounded-2xl bg-accent flex items-center justify-center text-zinc-950 font-mono font-extrabold text-sm shadow-accent shrink-0">
+            MA
+          </div>
+          <div class="sidebar-label text-left">
+            <div class="font-display font-extrabold text-sm text-white leading-tight">abbosov.dev</div>
+            <div class="font-mono text-[10px] text-zinc-400">v4.1 • Liquid OS</div>
+          </div>
+        </button>
+
+        <button id="sidebar-toggle-btn" type="button" class="w-8 h-8 rounded-xl liquid-btn flex items-center justify-center text-zinc-300 shrink-0 cursor-pointer" title="Toggle Sidebar">
+          <svg id="sidebar-chevron" class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Quick Command Search Pill -->
+      <button type="button" onclick="openCmdk()" class="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl bg-black/35 hover:bg-black/50 border border-white/10 text-xs text-zinc-400 transition-colors cursor-pointer">
+        <span class="flex items-center gap-2 min-w-0">
+          <svg class="w-3.5 h-3.5 text-zinc-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+          </svg>
+          <span class="sidebar-label truncate" data-i18n="search_placeholder">Qidirish...</span>
+        </span>
+        <kbd class="sidebar-label px-1.5 py-0.5 rounded bg-white/10 font-mono text-[10px] text-zinc-300">⌘K</kbd>
+      </button>
+
+      <!-- Main Navigation Links (Persistent DOM for smooth Liquid Glass gliding) -->
+      <nav id="sidebar-nav" class="relative space-y-1">
+        <div id="sidebar-liquid-pill" class="liquid-pill-lens opacity-0"></div>
+        <div id="sidebar-nav-items" class="relative z-10 space-y-1"></div>
+      </nav>
+
+      <!-- Quick Stack Status Dots -->
+      <div class="pt-3 border-t border-white/10 space-y-2 px-1">
+        <div class="sidebar-label font-mono text-[10px] uppercase tracking-wider text-zinc-500">Live Services</div>
+        <div class="space-y-1.5 font-mono text-[11px] text-zinc-400">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] shrink-0"></span>
+            <span class="sidebar-label truncate">FastAPI / AI Core</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8] shrink-0"></span>
+            <span class="sidebar-label truncate">aiogram Bot Cluster</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24] shrink-0"></span>
+            <span class="sidebar-label truncate">Next.js &amp; Expo Apps</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom: Theme Switcher + Admin Profile Pill -->
+    <div class="space-y-3 pt-3 border-t border-white/10">
+      <div class="flex items-center justify-between px-1">
+        <span class="sidebar-label font-mono text-[10px] text-zinc-400">Theme</span>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="setTheme('lime')" class="w-5 h-5 rounded-full bg-[#bef264] border border-white/40 hover:scale-110 transition-transform cursor-pointer" title="Lime Obsidian"></button>
+          <button type="button" onclick="setTheme('ember')" class="w-5 h-5 rounded-full bg-[#f97316] border border-white/40 hover:scale-110 transition-transform cursor-pointer" title="Ember Amber"></button>
+          <button type="button" onclick="setTheme('aurora')" class="w-5 h-5 rounded-full bg-[#38bdf8] border border-white/40 hover:scale-110 transition-transform cursor-pointer" title="Aurora Cyan"></button>
+        </div>
+      </div>
+
+      <button type="button" onclick="navigateTo('/admin')" class="w-full flex items-center gap-2.5 p-2 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 transition-all cursor-pointer">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-zinc-700 to-zinc-900 border border-white/20 flex items-center justify-center font-mono text-xs font-bold text-accent shrink-0">
+          A
+        </div>
+        <div class="sidebar-label text-left min-w-0">
+          <div class="text-xs font-semibold text-white truncate">M. Abbosov</div>
+          <div class="font-mono text-[10px] text-accent truncate" data-i18n="nav_admin">Admin Panel</div>
+        </div>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Shell (Shifts smoothly with Collapsible Sidebar) -->
+  <div id="main-shell" class="relative z-10 lg:pl-[280px] min-h-screen flex flex-col pb-24 lg:pb-10">
+
+    <!-- Floating iOS Liquid Glass Top Bar -->
+    <header class="sticky top-3 z-30 px-4 sm:px-6 pt-3">
+      <div class="max-w-6xl mx-auto rounded-full liquid-glass-lens px-3 sm:px-4 h-14 flex items-center justify-between gap-2">
+        <!-- Left: Brand (Mobile) + Live Status & Tashkent Clock -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button type="button" onclick="navigateTo('/')" class="lg:hidden w-8 h-8 rounded-full bg-accent text-zinc-950 font-mono font-extrabold text-xs flex items-center justify-center shrink-0">MA</button>
+          <div class="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/35 border border-white/10 text-[11px] font-medium text-zinc-200">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+            </span>
+            <span data-i18n="status_available">Loyihalar uchun ochiq</span>
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/30 border border-white/10 font-mono text-[11px] text-zinc-300">
+            <span class="text-zinc-500">TAS</span>
+            <span id="tas-clock" class="text-white font-semibold">--:--:--</span>
+          </div>
+        </div>
+
+        <!-- Center: Breadcrumb / Current Route Indicator -->
+        <div class="hidden md:flex items-center gap-1.5 font-mono text-xs text-zinc-400">
+          <span>~/abbosov</span>
+          <span class="text-zinc-600">/</span>
+          <span id="route-crumb" class="text-accent font-semibold">home</span>
+        </div>
+
+        <!-- Right: Search, Theme (Mobile), UZ/EN Toggle, Admin Quick Link -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button type="button" onclick="openCmdk()" class="liquid-btn px-2.5 py-1.5 rounded-full font-mono text-[11px] text-zinc-200 flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+            </svg>
+            <span class="hidden sm:inline">⌘K</span>
+          </button>
+
+          <button type="button" onclick="cycleTheme()" class="lg:hidden liquid-btn w-8 h-8 rounded-full flex items-center justify-center cursor-pointer" title="Switch Theme">
+            <span class="w-3 h-3 rounded-full bg-accent shadow-accent"></span>
+          </button>
+
+          <button id="lang-toggle-btn" type="button" class="liquid-btn px-2.5 py-1.5 rounded-full font-mono text-[11px] font-bold cursor-pointer">
+            <span id="lbl-uz" class="text-accent">UZ</span><span class="text-zinc-500 mx-0.5">/</span><span id="lbl-en" class="text-zinc-400">EN</span>
+          </button>
+
+          <button type="button" onclick="navigateTo('/admin')" class="liquid-btn px-3 py-1.5 rounded-full font-mono text-[11px] text-zinc-200 hover:text-accent cursor-pointer">
+            Admin
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dynamic Multi-Page Container -->
+    <main id="page-root" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-8"></main>
+
+    <!-- Minimal Footer -->
+    <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-14 pb-4">
+      <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-zinc-500">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-accent"></span>
+          <span>© 2026 Muhammadjon Abbosov • abbosov.dev</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="https://t.me/abbosovmm" target="_blank" rel="noopener" class="hover:text-accent transition-colors">Telegram</a>
+          <a href="https://github.com/abbosov1" target="_blank" rel="noopener" class="hover:text-accent transition-colors">GitHub</a>
+          <a href="https://linkedin.com/in/abbosovm" target="_blank" rel="noopener" class="hover:text-accent transition-colors">LinkedIn</a>
+          <button type="button" onclick="navigateTo('/blog')" class="hover:text-accent transition-colors cursor-pointer">Blog</button>
+          <button type="button" onclick="navigateTo('/admin')" class="hover:text-accent transition-colors cursor-pointer">Admin</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Floating iOS Liquid Glass Bottom Dock (Mobile & Tablet) -->
+  <nav id="mobile-dock" class="lg:hidden fixed bottom-3 left-3 right-3 z-40 rounded-full liquid-glass-lens px-2 py-1.5">
+    <div id="dock-liquid-pill" class="liquid-pill-lens liquid-pill-round opacity-0"></div>
+    <div id="mobile-dock-items" class="relative z-10 flex items-center justify-around"></div>
+  </nav>
+
+  <!-- Modal 1: Case Study / Article Reader Modal (Liquid Glass) -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="liquid-glass rounded-3xl max-w-3xl w-full p-6 sm:p-8 relative max-h-[88vh] overflow-y-auto">
+      <button type="button" onclick="closeDetailModal()" class="liquid-btn absolute top-5 right-5 w-9 h-9 rounded-full flex items-center justify-center text-zinc-200 cursor-pointer">✕</button>
+      <div id="detail-modal-body" class="space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Command Palette (⌘K / Ctrl+K) -->
+  <div id="cmdk-modal" class="fixed inset-0 z-50 hidden items-start justify-center pt-[12vh] p-4 bg-black/70 backdrop-blur-sm">
+    <div class="liquid-glass rounded-2xl max-w-xl w-full overflow-hidden">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-white/10">
+        <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+        </svg>
+        <input id="cmdk-input" type="text" autocomplete="off" placeholder="Sahifa, loyiha, maqola yoki buyruq qidiring..." class="w-full bg-transparent text-sm text-white placeholder-zinc-400 focus:outline-none" />
+        <kbd class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-[10px] text-zinc-300">ESC</kbd>
+      </div>
+      <div id="cmdk-list" class="max-h-72 overflow-y-auto p-2 space-y-1"></div>
+    </div>
+  </div>
+
+  <!-- Modular Application Scripts -->
+  <script defer src="js/config.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/state.js"></script>
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/charts.js"></script>
+  <script defer src="js/components/nav.js"></script>
+  <script defer src="js/components/cards.js"></script>
+  <script defer src="js/components/modals.js"></script>
+  <script defer src="js/pages/home.js"></script>
+  <script defer src="js/pages/projects.js"></script>
+  <script defer src="js/pages/blog.js"></script>
+  <script defer src="js/pages/tools.js"></script>
+  <script defer src="js/pages/thoughts.js"></script>
+  <script defer src="js/pages/contact.js"></script>
+  <script defer src="js/pages/admin.js"></script>
+  <script defer src="js/router.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
