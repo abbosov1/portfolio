@@ -33,23 +33,42 @@ export function getAdminCredentials() {
   };
 }
 
+export function getAllowedChatIds() {
+  const raw = process.env.TELEGRAM_CHAT_ID || '5445669072,8424941668';
+  return raw
+    .split(',')
+    .map((id) => id.trim())
+    .filter(Boolean);
+}
+
 export async function sendTelegramMessage(text, chatIdOverride = null) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = chatIdOverride || process.env.TELEGRAM_CHAT_ID;
-  if (!token || !chatId) return { ok: false, skipped: true };
+  if (!token) return { ok: false, skipped: true };
 
-  const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      chat_id: chatId,
-      text,
-      parse_mode: 'HTML',
-      disable_web_page_preview: true,
-    }),
-  });
+  const targets = chatIdOverride ? [String(chatIdOverride)] : getAllowedChatIds();
+  if (!targets.length) return { ok: false, skipped: true };
 
-  return res.json();
+  const results = await Promise.all(
+    targets.map(async (chatId) => {
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: chatId,
+            text,
+            parse_mode: 'HTML',
+            disable_web_page_preview: true,
+          }),
+        });
+        return res.json();
+      } catch (err) {
+        return { ok: false, error: err.message };
+      }
+    })
+  );
+
+  return { ok: results.some((r) => r && r.ok), results };
 }
 
 export function escapeTg(str) {

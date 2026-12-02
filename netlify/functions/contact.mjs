@@ -42,7 +42,7 @@ export default async (req) => {
 
     // Send instant Telegram notification
     const tgText = [
-      '📩 <b>Yangi xabar (abbosov.dev)</b>',
+      '📩 <b>Yangi xabar (abbosovm.uz)</b>',
       '',
       `👤 <b>Ism:</b> ${escapeTg(name)}`,
       `📬 <b>Aloqa:</b> ${escapeTg(email)}`,
