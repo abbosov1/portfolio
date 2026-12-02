@@ -14,11 +14,27 @@ function cycleTheme() {
   setTheme(next);
 }
 
+function checkAdminHash() {
+  const hash = (window.location.hash || '').toLowerCase();
+  return hash === '#admin' || hash === '#/admin';
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  if (checkAdminHash()) {
+    currentRoute = '/admin';
+  }
+
   buildPersistentNavs();
   renderCurrentPage(true);
   updateTashkentClock();
   setInterval(updateTashkentClock, 1000);
+
+  // Support secret URL hash (#admin)
+  window.addEventListener('hashchange', () => {
+    if (checkAdminHash() && currentRoute !== '/admin') {
+      navigateTo('/admin');
+    }
+  });
 
   // Language toggle (UZ / EN)
   const langBtn = document.getElementById('lang-toggle-btn');
@@ -44,8 +60,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const chevron = document.getElementById('sidebar-chevron');
 
       sidebar.classList.toggle('sidebar-collapsed', sidebarCollapsed);
-      sidebar.style.width = sidebarCollapsed ? '78px' : '248px';
-      shell.style.paddingLeft = window.innerWidth >= 1024 ? (sidebarCollapsed ? '110px' : '280px') : '';
+      sidebar.style.width = sidebarCollapsed ? '76px' : '256px';
+      shell.style.paddingLeft = window.innerWidth >= 1024 ? (sidebarCollapsed ? '108px' : '288px') : '';
       if (chevron) chevron.style.transform = sidebarCollapsed ? 'rotate(180deg)' : 'rotate(0deg)';
       setTimeout(() => syncNavActiveStates(false), 360);
     });
@@ -61,6 +77,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       openCmdk();
+    } else if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+      e.preventDefault();
+      navigateTo('/admin');
     } else if (e.key === 'Escape') {
       closeCmdk();
       closeDetailModal();
@@ -80,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', () => {
     const shell = document.getElementById('main-shell');
     if (shell) {
-      shell.style.paddingLeft = window.innerWidth >= 1024 ? (sidebarCollapsed ? '110px' : '280px') : '';
+      shell.style.paddingLeft = window.innerWidth >= 1024 ? (sidebarCollapsed ? '108px' : '288px') : '';
     }
     syncNavActiveStates(true);
   });

@@ -100,7 +100,7 @@ function renderContactPage() {
       </div>
 
       <div class="stagger-item lg:col-span-7 glass-card rounded-[28px] p-6 sm:p-8">
-        <h2 class="font-display font-bold text-xl text-white mb-5">Xabar yuborish (Admin Inbox’ga tushadi)</h2>
+        <h2 class="font-display font-bold text-xl text-white mb-5">Xabar yuborish</h2>
         <form onsubmit="handleContactSubmit(event)" class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>

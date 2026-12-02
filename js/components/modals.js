@@ -113,7 +113,6 @@ function renderCmdkItems(query) {
 
   const items = [
     ...ROUTES.map((r) => ({ type: 'Page', label: t(r.key), action: () => navigateTo(r.path) })),
-    { type: 'Page', label: 'Admin Panel', action: () => navigateTo('/admin') },
     ...appData.projects.map((p) => ({ type: 'Project', label: p.name, action: () => openProjectDetail(p.id) })),
     ...appData.blogs.map((b) => ({ type: 'Blog', label: b.title, action: () => openBlogDetail(b.id) })),
   ].filter((it) => !q || it.label.toLowerCase().includes(q) || it.type.toLowerCase().includes(q));

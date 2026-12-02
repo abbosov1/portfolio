@@ -118,23 +118,80 @@
 /* Collapsible Sidebar Transitions */
 #glass-sidebar {
   transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  scrollbar-width: none;
+}
+
+#glass-sidebar::-webkit-scrollbar {
+  display: none;
 }
 
 #main-shell {
   transition: padding-left 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.sidebar-collapsed .sidebar-label {
-  opacity: 0;
-  width: 0;
-  overflow: hidden;
-  pointer-events: none;
-  margin: 0;
-}
-
 .sidebar-label {
   transition: opacity 0.2s ease;
   white-space: nowrap;
+}
+
+.sidebar-collapsed .sidebar-label {
+  display: none;
+}
+
+/* Sidebar Profile & Toggle Layout */
+.sidebar-avatar {
+  width: 78px;
+  height: 78px;
+  transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), height 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sidebar-collapsed .sidebar-header-row {
+  justify-content: center;
+}
+
+.sidebar-collapsed .sidebar-profile-block {
+  padding-top: 0;
+  gap: 0;
+}
+
+.sidebar-collapsed .sidebar-avatar {
+  width: 40px;
+  height: 40px;
+}
+
+.sidebar-collapsed .sidebar-search-btn {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.sidebar-collapsed .side-nav-btn {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.sidebar-collapsed .sidebar-social-list {
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.sidebar-collapsed .sidebar-social-btn {
+  width: 34px;
+  height: 34px;
+}
+
+.sidebar-collapsed .sidebar-theme-row {
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.sidebar-collapsed .sidebar-theme-dots {
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
 }
 
 /* Gliding iOS Liquid Glass Pill */

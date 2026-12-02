@@ -45,6 +45,13 @@ function renderCurrentPage(instantNav = false) {
 
 function navigateTo(path) {
   currentRoute = path;
+  if (path === '/admin') {
+    if (window.location.hash !== '#admin') {
+      history.replaceState(null, '', '#admin');
+    }
+  } else if (window.location.hash === '#admin' || window.location.hash === '#/admin') {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
   window.scrollTo({ top: 0, behavior: 'smooth' });
   renderCurrentPage(false);
 }
