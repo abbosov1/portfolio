@@ -1,0 +1,60 @@
+import { getStore } from '@netlify/blobs';
+
+const STORE_NAME = 'abbosov-portfolio-v4';
+const DATA_KEY = 'site-data';
+
+export const JSON_HEADERS = {
+  'Content-Type': 'application/json; charset=utf-8',
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type, X-Admin-Email, X-Admin-Password',
+};
+
+export function jsonResponse(body, status = 200) {
+  return new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
+}
+
+export async function getPortfolioData() {
+  const store = getStore(STORE_NAME);
+  const data = await store.get(DATA_KEY, { type: 'json' });
+  return data || null;
+}
+
+export async function setPortfolioData(data) {
+  const store = getStore(STORE_NAME);
+  await store.setJSON(DATA_KEY, data);
+  return data;
+}
+
+export function getAdminCredentials() {
+  return {
+    email: process.env.ADMIN_EMAIL || 'muhammadjon5183@gmail.com',
+    password: process.env.ADMIN_PASSWORD || 'abbosov0605',
+  };
+}
+
+export async function sendTelegramMessage(text, chatIdOverride = null) {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = chatIdOverride || process.env.TELEGRAM_CHAT_ID;
+  if (!token || !chatId) return { ok: false, skipped: true };
+
+  const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      chat_id: chatId,
+      text,
+      parse_mode: 'HTML',
+      disable_web_page_preview: true,
+    }),
+  });
+
+  return res.json();
+}
+
+export function escapeTg(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}

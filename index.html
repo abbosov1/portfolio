@@ -62,16 +62,17 @@
       <button type="button" onclick="navigateTo('/')" class="sidebar-profile-block w-full flex flex-col items-center text-center gap-2.5 group cursor-pointer">
         <div class="sidebar-avatar rounded-full p-[2px] bg-gradient-to-br from-[var(--accent)] to-white/25 shadow-accent shrink-0">
           <img
-            src="https://github.com/abbosov1.png"
+            id="sidebar-avatar-img"
+            src="assets/avatar.jpg"
             alt="Abbosov Muhammadjon"
-            class="w-full h-full rounded-full object-cover bg-zinc-900"
+            class="w-full h-full rounded-full object-cover object-top bg-zinc-900"
           />
         </div>
         <div class="sidebar-label space-y-0.5 px-1">
-          <div class="font-display font-bold text-[15px] text-white leading-snug group-hover:text-accent transition-colors">
+          <div id="profile-name" class="font-display font-bold text-[15px] text-white leading-snug group-hover:text-accent transition-colors">
             Abbosov Muhammadjon
           </div>
-          <div class="text-xs font-medium text-accent/95 leading-tight">
+          <div id="profile-role" class="text-xs font-medium text-accent/95 leading-tight">
             Middle Full-stack Developer
           </div>
           <div class="font-mono text-[10px] text-zinc-400 flex items-center justify-center gap-1 pt-0.5">
@@ -79,7 +80,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
-            <span>Tashkent, Uzbekistan</span>
+            <span id="profile-location">Tashkent, Uzbekistan</span>
           </div>
         </div>
       </button>
@@ -153,7 +154,7 @@
         <!-- Left: Brand (Mobile) + Live Status & Tashkent Clock -->
         <div class="flex items-center gap-2.5 min-w-0">
           <button type="button" onclick="navigateTo('/')" class="lg:hidden w-8 h-8 rounded-full p-[1.5px] bg-gradient-to-br from-[var(--accent)] to-white/25 shrink-0 cursor-pointer">
-            <img src="https://github.com/abbosov1.png" alt="Abbosov Muhammadjon" class="w-full h-full rounded-full object-cover bg-zinc-900" />
+            <img id="mobile-avatar-img" src="assets/avatar.jpg" alt="Abbosov Muhammadjon" class="w-full h-full rounded-full object-cover object-top bg-zinc-900" />
           </button>
           <div class="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/35 border border-white/10 text-[11px] font-medium text-zinc-200">
             <span class="relative flex h-2 w-2">

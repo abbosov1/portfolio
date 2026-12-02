@@ -35,6 +35,7 @@ function renderAdminPage() {
 
   const tabs = [
     { id: 'overview', label: 'Analytics' },
+    { id: 'profile', label: 'Profile & Avatar' },
     { id: 'blog', label: `Blog (${appData.blogs.length})` },
     { id: 'projects', label: `Projects (${appData.projects.length})` },
     { id: 'thoughts', label: `Thoughts (${appData.thoughts.length})` },
@@ -123,6 +124,59 @@ function renderAdminTabContent() {
             <span class="font-mono text-[11px] text-accent">Last 12 Weeks</span>
           </div>
           ${renderHeatmap()}
+        </div>
+      </div>
+    `;
+  }
+
+  if (adminTab === 'profile') {
+    const profile = (appData && appData.profile) || DEFAULT_DATA.profile;
+    return `
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="stagger-item lg:col-span-5 glass-card rounded-[24px] p-6 flex flex-col items-center text-center gap-4">
+          <div class="w-28 h-28 rounded-full p-[3px] bg-gradient-to-br from-[var(--accent)] to-white/25 shadow-accent">
+            <img id="admin-avatar-preview" src="${escapeHTML(profile.avatar || 'assets/avatar.jpg')}" alt="Avatar Preview" class="w-full h-full rounded-full object-cover object-top bg-zinc-900" />
+          </div>
+          <div class="space-y-1">
+            <div class="font-display font-bold text-lg text-white">${escapeHTML(profile.name)}</div>
+            <div class="text-xs font-medium text-accent">${escapeHTML(profile.role)}</div>
+            <div class="font-mono text-[11px] text-zinc-400">${escapeHTML(profile.location)}</div>
+          </div>
+
+          <div class="w-full pt-3 border-t border-white/10 space-y-2.5">
+            <label class="liquid-btn w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-white flex items-center justify-center gap-2 cursor-pointer">
+              <span>📷 Yangi rasm yuklash</span>
+              <input id="prof-avatar-file" type="file" accept="image/*" onchange="handleAvatarFileSelect(event)" class="hidden" />
+            </label>
+            <button type="button" onclick="resetAvatarToDefault()" class="liquid-btn w-full py-2 px-4 rounded-xl font-mono text-[11px] text-zinc-300 cursor-pointer">
+              Standart rasmga qaytarish
+            </button>
+          </div>
+        </div>
+
+        <div class="stagger-item lg:col-span-7 glass-card rounded-[24px] p-6">
+          <h3 class="font-display font-bold text-lg text-white mb-4">Profil ma’lumotlarini tahrirlash</h3>
+          <form onsubmit="handleSaveProfile(event)" class="space-y-4">
+            <div>
+              <label class="block font-mono text-xs text-zinc-400 mb-1.5">Ism va Familiya</label>
+              <input id="prof-name" type="text" required value="${escapeHTML(profile.name)}" class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white" />
+            </div>
+            <div>
+              <label class="block font-mono text-xs text-zinc-400 mb-1.5">Lavozim / Yo‘nalish</label>
+              <input id="prof-role" type="text" required value="${escapeHTML(profile.role)}" class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white" />
+            </div>
+            <div>
+              <label class="block font-mono text-xs text-zinc-400 mb-1.5">Manzil</label>
+              <input id="prof-location" type="text" required value="${escapeHTML(profile.location)}" class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white" />
+            </div>
+            <div>
+              <label class="block font-mono text-xs text-zinc-400 mb-1.5">Rasm URL (yoki chapdan fayl yuklang)</label>
+              <input id="prof-avatar-url" type="text" value="${escapeHTML(profile.avatar || 'assets/avatar.jpg')}" placeholder="assets/avatar.jpg yoki https://..." class="liquid-input w-full px-3.5 py-2.5 rounded-xl font-mono text-xs text-zinc-200" />
+            </div>
+            <button type="submit" class="liquid-btn-accent w-full py-2.5 rounded-xl font-bold text-xs cursor-pointer">
+              Profilni saqlash →
+            </button>
+          </form>
         </div>
       </div>
     `;
@@ -296,36 +350,73 @@ function setAdminTab(tabId) {
 }
 
 /* Auth Handlers */
-function handleAdminLogin(e) {
+async function handleAdminLogin(e) {
   e.preventDefault();
   const email = document.getElementById('admin-email').value.trim();
   const pass = document.getElementById('admin-pass').value;
   const btn = document.getElementById('admin-login-btn');
 
-  if (email === ENV_CONFIG.ADMIN_EMAIL && pass === ENV_CONFIG.ADMIN_PASSWORD) {
-    btn.textContent = 'Verifying...';
-    btn.disabled = true;
+  btn.textContent = 'Verifying...';
+  btn.disabled = true;
+
+  let verified = false;
+  let serverData = null;
+  let serverReachable = false;
+
+  try {
+    const res = await fetch('/api/admin', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'login', email, password: pass }),
+    });
+    if (res.status === 200) {
+      serverReachable = true;
+      verified = true;
+      const json = await res.json();
+      serverData = json.data || null;
+    } else if (res.status === 401) {
+      serverReachable = true;
+      verified = false;
+    }
+  } catch (err) {
+    // Offline/local fallback
+  }
+
+  if (!serverReachable) {
+    verified = email === ENV_CONFIG.ADMIN_EMAIL && pass === ENV_CONFIG.ADMIN_PASSWORD;
+  }
+
+  if (verified) {
+    if (serverData) {
+      appData = mergeWithDefaults(serverData);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (err) {}
+      applyProfileToDOM();
+    }
+
+    const card = document.getElementById('auth-card');
+    if (card) {
+      card.innerHTML = `
+        <div class="text-center py-6 space-y-3 auth-pop">
+          <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 border border-emerald-400 flex items-center justify-center text-emerald-400 text-3xl">✓</div>
+          <div class="font-display font-bold text-xl text-white">Verified!</div>
+          <div class="font-mono text-xs text-zinc-400">Admin Panel ochilmoqda...</div>
+        </div>
+      `;
+    }
 
     setTimeout(() => {
-      const card = document.getElementById('auth-card');
-      if (card) {
-        card.innerHTML = `
-          <div class="text-center py-6 space-y-3 auth-pop">
-            <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 border border-emerald-400 flex items-center justify-center text-emerald-400 text-3xl">✓</div>
-            <div class="font-display font-bold text-xl text-white">Verified!</div>
-            <div class="font-mono text-xs text-zinc-400">Admin Panel ochilmoqda...</div>
-          </div>
-        `;
-      }
-
-      setTimeout(() => {
-        isAdminAuth = true;
-        sessionStorage.setItem('abbosov_admin_auth', '1');
-        showToast('Admin Panelga xush kelibsiz!');
-        renderCurrentPage(true);
-      }, 700);
-    }, 450);
+      isAdminAuth = true;
+      sessionStorage.setItem('abbosov_admin_auth', '1');
+      sessionStorage.setItem('abbosov_admin_email', email);
+      sessionStorage.setItem('abbosov_admin_pass', pass);
+      showToast('Admin Panelga xush kelibsiz!');
+      renderCurrentPage(true);
+    }, 650);
   } else {
+    btn.textContent = 'Tasdiqlash va Kirish →';
+    btn.disabled = false;
     showToast('Email yoki parol noto‘g‘ri!', 'error');
   }
 }
@@ -333,7 +424,74 @@ function handleAdminLogin(e) {
 function handleAdminLogout() {
   isAdminAuth = false;
   sessionStorage.removeItem('abbosov_admin_auth');
+  sessionStorage.removeItem('abbosov_admin_email');
+  sessionStorage.removeItem('abbosov_admin_pass');
   showToast('Admin sessiyasi yopildi');
+  renderCurrentPage(true);
+}
+
+/* Profile & Avatar Handlers */
+function handleAvatarFileSelect(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const img = new Image();
+    img.onload = () => {
+      // Resize & compress to crisp 400x400 JPEG so Blobs & localStorage stay fast
+      const size = 400;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      const minSide = Math.min(img.width, img.height);
+      const sx = (img.width - minSide) / 2;
+      const sy = Math.max(0, (img.height - minSide) * 0.15);
+      ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.86);
+      appData.profile = {
+        ...(appData.profile || DEFAULT_DATA.profile),
+        avatar: dataUrl,
+      };
+      saveData();
+      applyProfileToDOM();
+
+      const preview = document.getElementById('admin-avatar-preview');
+      const urlInput = document.getElementById('prof-avatar-url');
+      if (preview) preview.src = dataUrl;
+      if (urlInput) urlInput.value = dataUrl;
+      showToast('Profil rasmi yangilandi!');
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function resetAvatarToDefault() {
+  appData.profile = {
+    ...(appData.profile || DEFAULT_DATA.profile),
+    avatar: DEFAULT_DATA.profile.avatar,
+  };
+  saveData();
+  applyProfileToDOM();
+  showToast('Standart rasmga qaytarildi');
+  renderCurrentPage(true);
+}
+
+function handleSaveProfile(e) {
+  e.preventDefault();
+  appData.profile = {
+    name: document.getElementById('prof-name').value.trim() || DEFAULT_DATA.profile.name,
+    role: document.getElementById('prof-role').value.trim() || DEFAULT_DATA.profile.role,
+    location: document.getElementById('prof-location').value.trim() || DEFAULT_DATA.profile.location,
+    avatar: document.getElementById('prof-avatar-url').value.trim() || DEFAULT_DATA.profile.avatar,
+  };
+  saveData();
+  applyProfileToDOM();
+  showToast('Profil saqlandi va saytda yangilandi!');
   renderCurrentPage(true);
 }
 

@@ -1,0 +1,9 @@
+{
+  "name": "abbosov-portfolio",
+  "version": "4.2.0",
+  "private": true,
+  "description": "abbosov.dev — Modular Developer Portfolio with Netlify Blobs & Telegram Bot CMS",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

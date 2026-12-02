@@ -120,7 +120,7 @@ function renderContactPage() {
             <label class="block font-mono text-xs text-zinc-400 mb-1.5">Xabar matni</label>
             <textarea id="c-msg" rows="4" required placeholder="Loyihangiz haqida qisqacha yozing..." class="liquid-input w-full px-4 py-3 rounded-2xl text-sm text-white"></textarea>
           </div>
-          <button type="submit" class="liquid-btn-accent w-full py-3 rounded-2xl font-bold text-sm cursor-pointer">
+          <button id="contact-submit-btn" type="submit" class="liquid-btn-accent w-full py-3 rounded-2xl font-bold text-sm cursor-pointer">
             Xabarni yuborish →
           </button>
         </form>
@@ -129,19 +129,57 @@ function renderContactPage() {
   `;
 }
 
-function handleContactSubmit(e) {
+async function handleContactSubmit(e) {
   e.preventDefault();
-  const msg = {
-    id: 'm_' + Date.now(),
-    date: new Date().toISOString().slice(0, 16).replace('T', ' '),
+  const btn = document.getElementById('contact-submit-btn');
+  const payload = {
     name: document.getElementById('c-name').value.trim(),
     email: document.getElementById('c-email').value.trim(),
     subject: document.getElementById('c-subject').value.trim(),
     message: document.getElementById('c-msg').value.trim(),
   };
 
-  appData.inbox.unshift(msg);
-  saveData();
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Yuborilmoqda...';
+  }
+
+  let sentToServer = false;
+  try {
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    if (res.ok) {
+      const json = await res.json();
+      if (json.message) {
+        appData.inbox.unshift(json.message);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        } catch (err) {}
+      }
+      sentToServer = true;
+    }
+  } catch (err) {
+    // Offline/local fallback
+  }
+
+  if (!sentToServer) {
+    appData.inbox.unshift({
+      id: 'm_' + Date.now(),
+      date: new Date().toISOString().slice(0, 16).replace('T', ' '),
+      ...payload,
+    });
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    } catch (err) {}
+  }
+
   e.target.reset();
-  showToast('Xabaringiz yuborildi! Admin Inbox’ga saqlandi.');
+  if (btn) {
+    btn.disabled = false;
+    btn.textContent = 'Xabarni yuborish →';
+  }
+  showToast('Xabaringiz yuborildi! Tez orada javob beraman.');
 }

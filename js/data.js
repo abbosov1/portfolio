@@ -4,6 +4,13 @@
 ============================================================================ */
 
 const DEFAULT_DATA = {
+  profile: {
+    name: 'Abbosov Muhammadjon',
+    role: 'Middle Full-stack Developer',
+    location: 'Tashkent, Uzbekistan',
+    avatar: 'assets/avatar.jpg',
+  },
+
   projects: [
     {
       id: 'sadoai',
@@ -384,6 +391,21 @@ const DEFAULT_DATA = {
   ],
 };
 
+function mergeWithDefaults(parsed) {
+  const src = parsed && typeof parsed === 'object' ? parsed : {};
+  return {
+    profile: {
+      ...DEFAULT_DATA.profile,
+      ...(src.profile && typeof src.profile === 'object' ? src.profile : {}),
+    },
+    projects: Array.isArray(src.projects) && src.projects.length ? src.projects : DEFAULT_DATA.projects,
+    blogs: Array.isArray(src.blogs) && src.blogs.length ? src.blogs : DEFAULT_DATA.blogs,
+    tools: Array.isArray(src.tools) && src.tools.length ? src.tools : DEFAULT_DATA.tools,
+    thoughts: Array.isArray(src.thoughts) && src.thoughts.length ? src.thoughts : DEFAULT_DATA.thoughts,
+    inbox: Array.isArray(src.inbox) ? src.inbox : DEFAULT_DATA.inbox,
+  };
+}
+
 function loadData() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -391,17 +413,65 @@ function loadData() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_DATA));
       return JSON.parse(JSON.stringify(DEFAULT_DATA));
     }
-    const parsed = JSON.parse(raw);
-    return {
-      projects: Array.isArray(parsed.projects) && parsed.projects.length ? parsed.projects : DEFAULT_DATA.projects,
-      blogs: Array.isArray(parsed.blogs) ? parsed.blogs : DEFAULT_DATA.blogs,
-      tools: Array.isArray(parsed.tools) ? parsed.tools : DEFAULT_DATA.tools,
-      thoughts: Array.isArray(parsed.thoughts) ? parsed.thoughts : DEFAULT_DATA.thoughts,
-      inbox: Array.isArray(parsed.inbox) ? parsed.inbox : DEFAULT_DATA.inbox,
-    };
+    return mergeWithDefaults(JSON.parse(raw));
   } catch (e) {
     return JSON.parse(JSON.stringify(DEFAULT_DATA));
   }
+}
+
+function applyProfileToDOM() {
+  const profile = (appData && appData.profile) || DEFAULT_DATA.profile;
+  const avatarSrc = profile.avatar || DEFAULT_DATA.profile.avatar;
+
+  const sideImg = document.getElementById('sidebar-avatar-img');
+  const mobImg = document.getElementById('mobile-avatar-img');
+  const nameEl = document.getElementById('profile-name');
+  const roleEl = document.getElementById('profile-role');
+  const locEl = document.getElementById('profile-location');
+
+  if (sideImg) sideImg.src = avatarSrc;
+  if (mobImg) mobImg.src = avatarSrc;
+  if (nameEl) nameEl.textContent = profile.name || DEFAULT_DATA.profile.name;
+  if (roleEl) roleEl.textContent = profile.role || DEFAULT_DATA.profile.role;
+  if (locEl) locEl.textContent = profile.location || DEFAULT_DATA.profile.location;
+}
+
+async function fetchRemoteData() {
+  try {
+    const res = await fetch('/api/data', { cache: 'no-store' });
+    if (!res.ok) return false;
+    const payload = await res.json();
+    if (payload && payload.initialized && payload.data) {
+      appData = mergeWithDefaults({ ...appData, ...payload.data });
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {}
+      applyProfileToDOM();
+      renderCurrentPage(true);
+      return true;
+    }
+  } catch (e) {
+    // Running locally without Netlify Functions — keep localStorage/DEFAULT_DATA
+  }
+  return false;
+}
+
+async function syncAdminDataToServer() {
+  const email = sessionStorage.getItem('abbosov_admin_email');
+  const password = sessionStorage.getItem('abbosov_admin_pass');
+  if (!email || !password) return false;
+
+  try {
+    const res = await fetch('/api/admin', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'sync', email, password, data: appData }),
+    });
+    if (res.ok) return true;
+  } catch (e) {
+    // Offline/local mode fallback
+  }
+  return false;
 }
 
 function saveData() {
@@ -409,5 +479,8 @@ function saveData() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
   } catch (e) {
     console.warn('localStorage save error:', e);
+  }
+  if (typeof isAdminAuth !== 'undefined' && isAdminAuth) {
+    syncAdminDataToServer();
   }
 }

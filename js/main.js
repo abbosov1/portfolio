@@ -25,7 +25,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   buildPersistentNavs();
+  applyProfileToDOM();
   renderCurrentPage(true);
+  fetchRemoteData();
   updateTashkentClock();
   setInterval(updateTashkentClock, 1000);
 
