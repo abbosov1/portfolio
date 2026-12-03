@@ -24,7 +24,7 @@ function renderCurrentPage(instantNav = false) {
 
   const routeTitles = {
     '/': 'Abbosov Muhammadjon (Muhammadjon Abbosov) — Middle Full-Stack & Python Backend Developer | abbosovm.uz',
-    '/projects': 'Loyihalar — Abbosov Muhammadjon | Python, AI/ML, Web & Mobile | abbosovm.uz',
+    '/projects': `${t('nav_projects')} — Abbosov Muhammadjon | Python, AI/ML, Web & Mobile | abbosovm.uz`,
     '/blog': 'Blog & Lifehacks — Abbosov Muhammadjon | abbosovm.uz',
     '/tools': 'Tools & Stack — Abbosov Muhammadjon | Python, FastAPI, Next.js | abbosovm.uz',
     '/thoughts': 'Fikrlar — Abbosov Muhammadjon | abbosovm.uz',

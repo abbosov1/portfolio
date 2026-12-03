@@ -6,8 +6,8 @@ function openProjectDetail(id) {
   const p = appData.projects.find((item) => item.id === id);
   if (!p) return;
 
-  const summary = typeof p.summary === 'object' ? p.summary[currentLang] || p.summary.uz : p.summary;
-  const details = typeof p.details === 'object' ? p.details[currentLang] || p.details.uz : p.details || summary;
+  const summary = projectText(p.summary);
+  const details = projectText(p.details) || summary;
 
   const modal = document.getElementById('detail-modal');
   const body = document.getElementById('detail-modal-body');
@@ -15,13 +15,13 @@ function openProjectDetail(id) {
   body.innerHTML = `
     <div class="space-y-4">
       <div class="flex flex-wrap items-center gap-2">
-        <span class="px-3 py-1 rounded-full bg-accent-soft border border-accent font-mono text-xs text-accent">${escapeHTML(p.category)}</span>
+        <span class="px-3 py-1 rounded-full bg-accent-soft border border-accent font-mono text-xs text-accent">${escapeHTML(t(p.category))}</span>
         <span class="px-3 py-1 rounded-full bg-white/10 font-mono text-xs text-zinc-300">${escapeHTML(p.status)}</span>
       </div>
       <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white">${escapeHTML(p.name)}</h2>
       <p class="text-sm text-zinc-300 leading-relaxed">${escapeHTML(summary)}</p>
       <div class="rounded-2xl bg-black/45 border border-white/10 p-4 space-y-2">
-        <div class="font-mono text-xs text-accent">Architecture &amp; Details</div>
+        <div class="font-mono text-xs text-accent">${t('architecture_details')}</div>
         <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${escapeHTML(details)}</p>
       </div>
       <div class="flex flex-wrap gap-2">
@@ -29,20 +29,12 @@ function openProjectDetail(id) {
           .map((s) => `<span class="px-2.5 py-1 rounded-xl bg-white/[0.07] border border-white/10 font-mono text-xs text-zinc-200">${escapeHTML(s)}</span>`)
           .join('')}
       </div>
-      ${
-        p.repo
-          ? `
-        <div class="pt-3 flex items-center gap-3">
-          <a href="${escapeHTML(p.repo)}" target="_blank" rel="noopener" class="liquid-btn-accent px-5 py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-2">
-            GitHub Repository ↗
-          </a>
-        </div>
-      `
-          : ''
-      }
+      ${renderProjectLinks(p)}
     </div>
   `;
 
+  modal.dataset.type = 'project';
+  modal.dataset.id = id;
   modal.classList.remove('hidden');
   modal.classList.add('flex');
 }
@@ -53,25 +45,28 @@ function openBlogDetail(id) {
 
   const modal = document.getElementById('detail-modal');
   const body = document.getElementById('detail-modal-body');
+  const code = blogText(b, 'code');
 
   body.innerHTML = `
     <div class="space-y-4">
       <div class="flex items-center gap-2 font-mono text-xs">
-        <span class="px-2.5 py-1 rounded-full bg-accent-soft text-accent">${escapeHTML(b.category)}</span>
-        <span class="text-zinc-400">${escapeHTML(b.date)} • ${escapeHTML(b.readTime)}</span>
+        <span class="px-2.5 py-1 rounded-full bg-accent-soft text-accent">${escapeHTML(t(b.category))}</span>
+        <span class="text-zinc-400">${escapeHTML(b.date)} • ${escapeHTML(formatReadTime(b.readTime))}</span>
       </div>
-      <h2 class="font-display font-extrabold text-2xl text-white leading-snug">${escapeHTML(b.title)}</h2>
-      <div class="text-sm text-zinc-300 leading-relaxed whitespace-pre-line">${escapeHTML(b.content)}</div>
+      <h2 class="font-display font-extrabold text-2xl text-white leading-snug">${escapeHTML(blogText(b, 'title'))}</h2>
+      <div class="text-sm text-zinc-300 leading-relaxed whitespace-pre-line">${escapeHTML(blogText(b, 'content'))}</div>
       ${
-        b.code
+        code
           ? `
-        <pre class="rounded-2xl bg-black/70 border border-white/10 p-4 overflow-x-auto font-mono text-xs text-accent leading-relaxed"><code>${escapeHTML(b.code)}</code></pre>
+        <pre class="rounded-2xl bg-black/70 border border-white/10 p-4 overflow-x-auto font-mono text-xs text-accent leading-relaxed"><code>${escapeHTML(code)}</code></pre>
       `
           : ''
       }
     </div>
   `;
 
+  modal.dataset.type = 'blog';
+  modal.dataset.id = id;
   modal.classList.remove('hidden');
   modal.classList.add('flex');
 }
@@ -93,6 +88,7 @@ function openCmdk() {
   modal.classList.remove('hidden');
   modal.classList.add('flex');
   input.value = '';
+  input.placeholder = t('search_content');
   renderCmdkItems('');
   setTimeout(() => input.focus(), 40);
 }
@@ -112,9 +108,9 @@ function renderCmdkItems(query) {
   const q = (query || '').trim().toLowerCase();
 
   const items = [
-    ...ROUTES.map((r) => ({ type: 'Page', label: t(r.key), action: () => navigateTo(r.path) })),
-    ...appData.projects.map((p) => ({ type: 'Project', label: p.name, action: () => openProjectDetail(p.id) })),
-    ...appData.blogs.map((b) => ({ type: 'Blog', label: b.title, action: () => openBlogDetail(b.id) })),
+    ...ROUTES.map((r) => ({ type: t('Page'), label: t(r.key), action: () => navigateTo(r.path) })),
+    ...appData.projects.map((p) => ({ type: t('Project'), label: p.name, action: () => openProjectDetail(p.id) })),
+    ...appData.blogs.map((b) => ({ type: 'Blog', label: blogText(b, 'title'), action: () => openBlogDetail(b.id) })),
   ].filter((it) => !q || it.label.toLowerCase().includes(q) || it.type.toLowerCase().includes(q));
 
   window._cmdkActions = items.slice(0, 12);
@@ -129,7 +125,7 @@ function renderCmdkItems(query) {
     `
         )
         .join('')
-    : `<div class="p-4 text-center text-xs text-zinc-500">Hech narsa topilmadi...</div>`;
+    : `<div class="p-4 text-center text-xs text-zinc-500">${t('no_results')}</div>`;
 }
 
 function runCmdkAction(idx) {

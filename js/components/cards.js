@@ -2,18 +2,36 @@
    Reusable Card Components (Project Card & Blog Card)
 ============================================================================ */
 
-function renderProjectCard(p) {
-  const desc = typeof p.summary === 'object' ? p.summary[currentLang] || p.summary.uz : p.summary;
+function projectLink(url, label, style) {
+  if (!url) return '';
+  try {
+    const { protocol, href } = new URL(url);
+    if (protocol !== 'https:' && protocol !== 'http:') return '';
+    return `<a href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer" class="${style} z-10 inline-flex items-center rounded-full px-4 py-2 text-xs font-semibold">${escapeHTML(label)}</a>`;
+  } catch {
+    return '';
+  }
+}
 
+function renderProjectLinks(p) {
+  const siteLabel = p.siteVariant ? `${t('visit_site')} (${p.siteVariant})` : t('visit_site');
+  const site = projectLink(p.siteUrl, siteLabel, 'liquid-btn-accent');
+  const repo = p.privateRepo
+    ? `<span class="font-mono text-xs text-zinc-400">${t('private_repo')}</span>`
+    : projectLink(p.repo, t('view_github'), 'liquid-btn text-white');
+  return site || repo ? `<div class="flex flex-wrap items-center gap-3">${site}${repo}</div>` : '';
+}
+
+function renderProjectCard(p) {
   return `
-    <article class="stagger-item glass-card rounded-[24px] p-6 flex flex-col justify-between gap-5 group cursor-pointer" onclick="openProjectDetail('${p.id}')">
+    <article class="stagger-item glass-card rounded-[24px] p-6 flex flex-col justify-between gap-5 group">
       <div class="space-y-3">
         <div class="flex items-center justify-between gap-2">
-          <span class="px-2.5 py-1 rounded-full bg-accent-soft border border-accent font-mono text-[10px] text-accent">${escapeHTML(p.category)}</span>
+          <span class="px-2.5 py-1 rounded-full bg-accent-soft border border-accent font-mono text-[10px] text-accent">${escapeHTML(t(p.category))}</span>
           <span class="font-mono text-[11px] text-zinc-400">${escapeHTML(p.metric || p.status)}</span>
         </div>
         <h3 class="font-display font-bold text-lg text-white group-hover:text-accent transition-colors">${escapeHTML(p.name)}</h3>
-        <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">${escapeHTML(desc)}</p>
+        <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">${escapeHTML(projectText(p.summary))}</p>
       </div>
 
       <div class="space-y-3 pt-2 border-t border-white/10">
@@ -24,8 +42,9 @@ function renderProjectCard(p) {
         </div>
         <div class="flex items-center justify-between text-xs font-mono">
           <span class="text-zinc-500">${escapeHTML(p.badge || p.status)}</span>
-          <span class="text-accent group-hover:translate-x-1 transition-transform">Case Study →</span>
+          <button type="button" data-project-id="${escapeHTML(p.id)}" onclick="openProjectDetail(this.dataset.projectId)" class="text-accent after:absolute after:inset-0 after:rounded-[24px] cursor-pointer">${t('project_details')}</button>
         </div>
+        ${renderProjectLinks(p)}
       </div>
     </article>
   `;
@@ -36,14 +55,14 @@ function renderBlogCard(b) {
     <article class="stagger-item glass-card rounded-[24px] p-6 flex flex-col justify-between gap-4 group cursor-pointer" onclick="openBlogDetail('${b.id}')">
       <div class="space-y-3">
         <div class="flex items-center justify-between font-mono text-[11px]">
-          <span class="px-2.5 py-0.5 rounded-full bg-accent-soft text-accent">${escapeHTML(b.category)}</span>
-          <span class="text-zinc-500">${escapeHTML(b.date)} • ${escapeHTML(b.readTime)}</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-accent-soft text-accent">${escapeHTML(t(b.category))}</span>
+          <span class="text-zinc-500">${escapeHTML(b.date)} • ${escapeHTML(formatReadTime(b.readTime))}</span>
         </div>
-        <h3 class="font-display font-bold text-base text-white group-hover:text-accent transition-colors leading-snug">${escapeHTML(b.title)}</h3>
-        <p class="text-xs text-zinc-400 leading-relaxed">${escapeHTML(b.excerpt)}</p>
+        <h3 class="font-display font-bold text-base text-white group-hover:text-accent transition-colors leading-snug">${escapeHTML(blogText(b, 'title'))}</h3>
+        <p class="text-xs text-zinc-400 leading-relaxed">${escapeHTML(blogText(b, 'excerpt'))}</p>
       </div>
       <div class="font-mono text-xs text-accent pt-2 border-t border-white/10 flex items-center justify-between">
-        <span>O‘qish</span>
+        <span>${t('read_article')}</span>
         <span class="group-hover:translate-x-1 transition-transform">→</span>
       </div>
     </article>

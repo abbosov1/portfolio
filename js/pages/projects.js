@@ -13,7 +13,7 @@ function renderProjectsPage() {
     <div class="space-y-8">
       <div class="stagger-item flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div class="space-y-2">
-          <div class="font-mono text-xs text-accent">github.com/abbosov1 • ${appData.projects.length} Repositories</div>
+          <div class="font-mono text-xs text-accent">github.com/abbosov1 • ${appData.projects.length} ${t('project_count')}</div>
           <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-white">${t('nav_projects')}</h1>
         </div>
 
@@ -25,7 +25,7 @@ function renderProjectsPage() {
               (c) => `
             <button type="button" data-filter="${c}" onclick="setProjectFilter('${c}')"
               class="relative z-10 px-3.5 py-1.5 rounded-full font-mono text-xs transition-colors cursor-pointer ${projectFilter === c ? 'text-white font-bold' : 'text-zinc-400 hover:text-white'}">
-              ${c}
+              ${t(c)}
             </button>
           `
             )

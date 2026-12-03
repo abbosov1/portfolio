@@ -48,7 +48,7 @@ function renderHomePage() {
           <div class="grid grid-cols-2 gap-3">
             <div class="rounded-2xl bg-black/40 border border-white/10 p-3.5">
               <div class="font-display font-extrabold text-2xl text-white">${appData.projects.length}</div>
-              <div class="font-mono text-[10px] text-zinc-400">Public Repos</div>
+              <div class="font-mono text-[10px] text-zinc-400">${t('nav_projects')}</div>
             </div>
             <div class="rounded-2xl bg-black/40 border border-white/10 p-3.5">
               <div class="font-display font-extrabold text-2xl text-accent">99.4%</div>

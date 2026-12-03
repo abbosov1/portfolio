@@ -1,5 +1,5 @@
 /* ============================================================================
-   Seed Data (16 Real GitHub Repositories, Blogs, Tools, Thoughts, Inbox)
+   Seed Data (Projects, Blogs, Tools, Thoughts, Inbox)
    & LocalStorage Persistence
 ============================================================================ */
 
@@ -17,7 +17,8 @@ const DEFAULT_DATA = {
       featured: true,
       category: 'Web',
       name: 'abduqodir_ai — AI Video Creator Portfolio & CMS',
-      repo: 'https://abduqodirai.netlify.app',
+      repo: 'https://github.com/abbosov1/client-portfolio',
+      siteUrl: 'https://abduqodirai.netlify.app',
       status: 'Client Production',
       badge: 'Hidden Admin • Telegram CMS',
       summary: {
@@ -55,7 +56,7 @@ const DEFAULT_DATA = {
       featured: true,
       category: 'Web',
       name: 'Miqdora (uzb-solutions-hub)',
-      repo: 'https://github.com/abbosov1/uzb-solutions-hub',
+      privateRepo: true,
       status: 'Active Product',
       badge: 'FinTech • AI Advisor',
       summary: {
@@ -74,7 +75,8 @@ const DEFAULT_DATA = {
       featured: true,
       category: 'Web',
       name: 'Unixon — DTM Prep Platform',
-      repo: 'https://github.com/abbosov1/unixon',
+      privateRepo: true,
+      siteUrl: 'https://unixon.vercel.app',
       status: 'Monorepo',
       badge: 'EdTech • Next.js 16',
       summary: {
@@ -112,7 +114,8 @@ const DEFAULT_DATA = {
       featured: true,
       category: 'Web',
       name: 'Miami Music Records (Web + Bot)',
-      repo: 'https://github.com/abbosov1/miami',
+      privateRepo: true,
+      siteUrl: 'https://miami-sooty.vercel.app',
       status: 'Unified Deploy',
       badge: 'Full-Stack + Bot',
       summary: {
@@ -132,6 +135,7 @@ const DEFAULT_DATA = {
       category: 'Backend',
       name: 'Royal Tashkent Hotel Booking',
       repo: 'https://github.com/abbosov1/Royal-Tashkent-Hotel',
+      siteUrl: 'https://royal-tashkent-hotel.vercel.app',
       status: 'Full-Stack',
       badge: 'FastAPI • Docker',
       summary: {
@@ -188,7 +192,9 @@ const DEFAULT_DATA = {
       featured: false,
       category: 'Web',
       name: 'IFS-classes — Student Portal (Next.js)',
-      repo: 'https://github.com/abbosov1/IFS-classes',
+      privateRepo: true,
+      siteUrl: 'https://www.student-portal.uz',
+      siteVariant: 'Python',
       status: 'Web + TG Alerts',
       badge: 'Next.js 14 • MongoDB',
       summary: {
@@ -207,7 +213,8 @@ const DEFAULT_DATA = {
       featured: false,
       category: 'Backend',
       name: 'IFS Student Portal (FastAPI Variant)',
-      repo: 'https://github.com/abbosov1/fastapi-postgres-jwt-app',
+      privateRepo: true,
+      siteUrl: 'https://www.student-portal.uz',
       status: 'Alt Architecture',
       badge: 'FastAPI • Postgres',
       summary: {
@@ -226,7 +233,7 @@ const DEFAULT_DATA = {
       featured: false,
       category: 'Bots',
       name: 'schedule-bot — Smart Task Reminder Bot',
-      repo: 'https://github.com/abbosov1/schedule-bot',
+      privateRepo: true,
       status: 'Async Bot',
       badge: 'aiogram • Scheduler',
       summary: {
@@ -245,7 +252,8 @@ const DEFAULT_DATA = {
       featured: false,
       category: 'Bots',
       name: 'miami_lable — Music Demo Submission Bot',
-      repo: 'https://github.com/abbosov1/miami_lable',
+      privateRepo: true,
+      siteUrl: 'https://miami-lable.vercel.app',
       status: 'Railway Worker',
       badge: 'aiogram 3 • asyncpg',
       summary: {
@@ -340,6 +348,11 @@ const DEFAULT_DATA = {
   blogs: [
     {
       id: 'b_abduqodir_client',
+      en: {
+        title: "A portfolio and Telegram CMS for AI video creator Abduqodir Abdujalilov",
+        excerpt: "Abduqodir wanted visitors to see his work and send a brief within seconds. A serverless CMS lets him manage the portfolio and answer inquiries from his phone.",
+        content: "We built and launched a portfolio for AI video creator Abduqodir Abdujalilov (@abduqodir_ai) at abduqodirai.netlify.app.\n\nAbduqodir chose the visual style, the number of pages and the sections. He wanted a fast, compact site where visitors could see his work and send an inquiry in a few seconds. That shaped both the navigation and the order of the content.\n\nBehind the portfolio, four features support his day-to-day work.\n\n• Admin dashboard. At /#admin, the owner can edit the introductory text, statistics, services, results images and platform listings, and manage messages in the inbox. Visitors see no admin controls.\n• Telegram CMS. Each inquiry reaches the owner through his Telegram bot within seconds. Commands such as /sync, /addstat, /addservice and /photo1 let him update content and images from his phone.\n• YouTube subscriber count. A Netlify Function fetches the channel’s subscriber count and caches it in Netlify Blobs for an hour. The site updates the figure automatically.\n• Modular frontend. Plain HTML, CSS and JavaScript keep the mobile site light and support both light and dark themes.\n\nThe result matches the design Abduqodir asked for, and he can keep the site up to date himself.",
+      },
       category: 'DevLog',
       date: '2026-12-03',
       readTime: '5 min',
@@ -350,6 +363,11 @@ const DEFAULT_DATA = {
     },
     {
       id: 'b1',
+      en: {
+        title: "Bringing multiple Uzbek text-to-speech engines into FastAPI with SadoAI",
+        excerpt: "How we run OmniVoice, Kokoro ONNX, Chatterbox Uzbek and F5-TTS in one asynchronous speech pipeline.",
+        content: "Each text-to-speech model has its own audio format, GPU memory requirements and response time. Those differences were the hardest part of building a multilingual voice studio.\n\nIn SadoAI we gave the engines a common interface. FastAPI accepts a request, loads the selected model on demand and streams the resulting WAV audio back to the listener.",
+      },
       category: 'AI/ML',
       date: '2026-11-28',
       readTime: '6 min',
@@ -360,6 +378,11 @@ const DEFAULT_DATA = {
     },
     {
       id: 'b2',
+      en: {
+        title: "Keeping Telegram bots online in Docker with aiogram 3 and asyncpg",
+        excerpt: "Connection pools, graceful shutdown and UTC scheduling in the Miami Music demo bot and the Schedule bot.",
+        content: "A bot that runs around the clock has to handle dropped PostgreSQL connections. A reminder can also go out five hours late if the scheduler treats a UTC+5 time as UTC.\n\nWe store timestamps in UTC using TIMESTAMPTZ, set minimum and maximum sizes on the asyncpg pool, and close the pool in the bot’s shutdown hook.",
+      },
       category: 'Lifehack',
       date: '2026-11-18',
       readTime: '4 min',
@@ -370,6 +393,11 @@ const DEFAULT_DATA = {
     },
     {
       id: 'b3',
+      en: {
+        title: "Building real-time multiplayer for Campus Chaos with FastAPI and WebSockets",
+        excerpt: "How our React Native Expo app keeps timers in sync, delivers secret roles and gives eliminated players their own chat.",
+        content: "In a party game, everyone needs to see the timer change at the same moment. Our FastAPI RoomManager keeps a list of WebSocket connections and a server-side timer for each room.\n\nRoles such as Mafia, Doctor and Detective stay private. The server uses personal_message to send each role to the socket associated with the intended player_id.",
+      },
       category: 'Backend',
       date: '2026-11-05',
       readTime: '5 min',
@@ -380,6 +408,11 @@ const DEFAULT_DATA = {
     },
     {
       id: 'b4',
+      en: {
+        title: "Creating the iOS Liquid Glass effect with SVG displacement filters",
+        excerpt: "How SVG and CSS create refraction and sliding glass lenses in the Glisse style while keeping the page lightweight.",
+        content: "WebGL shaders can drain a phone battery quickly. We combined the SVG feTurbulence and feDisplacementMap filters with CSS backdrop-filter to create a lightweight Liquid Glass effect that runs at 60 frames per second.",
+      },
       category: 'DevLog',
       date: '2026-10-22',
       readTime: '3 min',
@@ -390,6 +423,12 @@ const DEFAULT_DATA = {
     },
     {
       id: 'b5',
+      en: {
+        title: "Recovering lost Git commits with reflog, stash and cherry-pick",
+        excerpt: "An accidental git reset --hard can hide a commit from your branch. The reflog can help you find it again.",
+        content: "After a hard reset or a mistaken rebase, hours of committed work can seem to have disappeared. Git’s reflog normally retains recent HEAD movements for 30 to 90 days.\n\n1. Run git reflog and identify the entry for the commit you want. In the example below it is HEAD@{2}. A hard reset also discards uncommitted changes, so save any work you need first.\n2. Use git stash push -m \"login-fix\" to set unfinished changes aside.\n3. Use git cherry-pick <hash> to bring a single commit across from another branch.",
+        code: "# Find the lost commit and restore it\ngit reflog\ngit reset --hard HEAD@{2}\n\n# Apply a single commit from another branch\ngit cherry-pick 8516c46",
+      },
       category: 'Lifehack',
       date: '2026-12-02',
       readTime: '4 min',
@@ -400,6 +439,11 @@ const DEFAULT_DATA = {
     },
     {
       id: 'b6',
+      en: {
+        title: "Shrinking a Docker image from 1.2 GB to 120 MB with a multi-stage build",
+        excerpt: "A Dockerfile technique for faster FastAPI and Next.js deployments to Railway or a VPS.",
+        content: "A standard python:3.12 image can take up more than a gigabyte. Adding gcc and build libraries makes the image heavier still.\n\nWith a multi-stage build, the builder installs packages into wheels or a virtual environment. The final python:3.12-slim stage receives only the prepared environment and the application code. In this example that made deployment five times faster and reduced the storage needed on the server.",
+      },
       category: 'Lifehack',
       date: '2026-11-30',
       readTime: '4 min',
@@ -410,6 +454,12 @@ const DEFAULT_DATA = {
     },
     {
       id: 'b7',
+      en: {
+        title: "PostgreSQL indexes that cut a query from two seconds to 12 milliseconds",
+        excerpt: "Reading EXPLAIN ANALYZE and choosing a B-tree, composite or partial index for a slow query.",
+        content: "On a table with 500,000 rows, a query such as WHERE status = 'active' AND user_id = 42 may scan the whole table when it lacks a suitable index.\n\nStart with EXPLAIN ANALYZE and look for a sequential scan. If your queries always use the same filter, such as is_deleted = false, consider a partial index. By indexing only matching rows, it can use three to five times less space than a full index. The example indexes confirmed bookings by user and creation date.",
+        code: "-- Inspect the slow query\nEXPLAIN ANALYZE\nSELECT * FROM bookings WHERE user_id = 42 AND status = 'confirmed';\n\n-- Index confirmed bookings by user and date\nCREATE INDEX CONCURRENTLY idx_bookings_user_confirmed\nON bookings (user_id, created_at DESC)\nWHERE status = 'confirmed';",
+      },
       category: 'Backend',
       date: '2026-11-26',
       readTime: '6 min',
@@ -420,6 +470,11 @@ const DEFAULT_DATA = {
     },
     {
       id: 'b8',
+      en: {
+        title: "JWT authentication in FastAPI with access tokens, refresh tokens and HttpOnly cookies",
+        excerpt: "What an injected script can read from localStorage and how cookie settings help protect a refresh token.",
+        content: "Many frontends store a JWT in localStorage. If an injected script runs on the site, it can read the token from that storage.\n\nUse a short-lived access token, for example 15 minutes, and keep the refresh token in a cookie with HttpOnly, Secure and SameSite=Lax. The browser includes the cookie with eligible requests, while HttpOnly keeps its value out of JavaScript.",
+      },
       category: 'Backend',
       date: '2026-11-21',
       readTime: '5 min',
@@ -430,6 +485,12 @@ const DEFAULT_DATA = {
     },
     {
       id: 'b9',
+      en: {
+        title: "Getting consistent JSON from an AI API with structured output",
+        excerpt: "Using a Pydantic schema to request typed fields from a language model.",
+        content: "A model may wrap its JSON in a Markdown code block or omit a required key. Either response can break a backend that expects a specific structure.\n\nWith structured output, you pass a Pydantic model as the response schema. It defines the fields and types the service expects, including the allowed intent and budget values in this example.",
+        code: "class LeadAnalysis(BaseModel):\n    intent: Literal[\"project\", \"consulting\", \"spam\"]\n    budget_tier: Literal[\"low\", \"medium\", \"high\"]\n    summary: str\n\n# The response follows the LeadAnalysis schema",
+      },
       category: 'AI/ML',
       date: '2026-11-15',
       readTime: '5 min',
@@ -440,6 +501,12 @@ const DEFAULT_DATA = {
     },
     {
       id: 'b10',
+      en: {
+        title: "A faster Linux terminal workflow with fzf, ripgrep and tmux",
+        excerpt: "Three tools for finding files, searching command history and keeping remote sessions alive.",
+        content: "These tools save time when searching thousands of lines of code or logs and moving between terminal sessions.\n\n• ripgrep (rg) respects .gitignore and can search a large project much faster than grep.\n• fzf adds fuzzy search to your command history through Ctrl+R.\n• tmux keeps processes and terminal windows running on the server when an SSH connection drops.",
+        code: "# Search Python files in the project for \"FastAPI\"\nrg \"FastAPI\" --type py\n\n# Start a persistent session\ntmux new -s backend\n# Reattach after reconnecting\ntmux attach -t backend",
+      },
       category: 'Lifehack',
       date: '2026-11-10',
       readTime: '3 min',
@@ -450,6 +517,12 @@ const DEFAULT_DATA = {
     },
     {
       id: 'b11',
+      en: {
+        title: "Using RAG to answer questions about your PDFs and databases",
+        excerpt: "How retrieval-augmented generation gives a model access to company documents without fine-tuning.",
+        content: "Fine-tuning costs money, and its knowledge can become dated when documents change. A RAG system splits documents into chunks, converts them to embedding vectors and stores them in PostgreSQL with pgvector.\n\nFor each question, the system retrieves the four or five closest chunks and passes them to the language model as context. This helps ground the answer in the documents and lets you refresh the knowledge base in seconds.",
+        code: "-- Retrieve the five document chunks closest to the query\nSELECT content, 1 - (embedding <=> $1::vector) AS similarity\nFROM doc_chunks\nORDER BY embedding <=> $1::vector\nLIMIT 5;",
+      },
       category: 'AI/ML',
       date: '2026-11-02',
       readTime: '6 min',
@@ -460,6 +533,11 @@ const DEFAULT_DATA = {
     },
     {
       id: 'b12',
+      en: {
+        title: "Reducing API load by 80% with Redis caching in FastAPI",
+        excerpt: "A cache-aside pattern for frequently read data that changes slowly, such as catalogs, statistics and profiles.",
+        content: "Running the same expensive PostgreSQL join on every page visit soon puts the database under pressure.\n\nCheck Redis for the key first. A cache hit can return in about a millisecond. On a miss, load the data from the database and write it to Redis with an expiration time, such as the 300 seconds in this example.",
+      },
       category: 'Backend',
       date: '2026-10-28',
       readTime: '4 min',
@@ -470,6 +548,11 @@ const DEFAULT_DATA = {
     },
     {
       id: 'b13',
+      en: {
+        title: "Running AI models four times faster on a CPU with ONNX Runtime",
+        excerpt: "Lessons from SadoAI and Kokoro ONNX on converting PyTorch models and using INT8 quantization on a small VPS.",
+        content: "For a startup, a GPU server can cost $200–$500 per month. Small and medium-sized speech and language models can also run on a CPU. In our SadoAI work, converting to ONNX and applying INT8 quantization made real-time speech synthesis possible on a four-vCPU server, with a real-time factor below 0.3.",
+      },
       category: 'AI/ML',
       date: '2026-10-18',
       readTime: '4 min',
@@ -480,6 +563,12 @@ const DEFAULT_DATA = {
     },
     {
       id: 'b14',
+      en: {
+        title: "VS Code keyboard shortcuts for faster editing and refactoring",
+        excerpt: "Edit several matches at once, jump between files and rename a symbol across a project without reaching for the mouse.",
+        content: "Small editing shortcuts can save 30 to 40 minutes over the course of a day.\n\n• Ctrl+D adds the next occurrence of the selected text so you can edit the matches together.\n• Alt+Up or Alt+Down moves the current line or selection.\n• Ctrl+P opens a file by name.\n• F2 renames a function or variable across the project using Rename Symbol.\n• Ctrl+Shift+L selects all occurrences of the current selection in the file.",
+        code: "Ctrl + D         -> Select the next match\nCtrl + Shift + L -> Select all matches\nAlt + Up / Down  -> Move the selected lines\nF2               -> Rename the symbol across the project",
+      },
       category: 'Lifehack',
       date: '2026-10-12',
       readTime: '3 min',
@@ -490,6 +579,12 @@ const DEFAULT_DATA = {
     },
     {
       id: 'b15',
+      en: {
+        title: "A zero-cost serverless CMS for abbosovm.uz with Netlify Blobs and Telegram",
+        excerpt: "Updating a static site’s content and images from Telegram without paying for a separate database or backend server.",
+        content: "For a portfolio or small business site, Netlify Functions and Netlify Blobs can read and write JSON in a fraction of a second on the free tier. This portfolio uses them in place of a separate VPS.\n\nOur bot connects to /api/telegram-webhook and accepts commands only from approved chat IDs. From Telegram on my phone, I can publish articles, add projects, post a thought or upload a new profile photo.",
+        code: "// Save a photo received from the Telegram bot to Netlify Blobs\nconst store = getStore('abbosov-portfolio-v4');\nawait store.setJSON('site-data', { ...data, profile: { ...profile, avatar: dataUrl } });",
+      },
       category: 'DevLog',
       date: '2026-10-05',
       readTime: '5 min',
@@ -500,6 +595,11 @@ const DEFAULT_DATA = {
     },
     {
       id: 'b16',
+      en: {
+        title: "Choosing Server and Client Components in the Next.js App Router",
+        excerpt: "How the placement of \"use client\" affects page speed and the size of the JavaScript bundle.",
+        content: "In the Next.js 14–16 App Router, components are Server Components by default. Putting \"use client\" at the top of a page brings that module and its imported component tree into the client bundle.\n\nKeep data loading and content that matters for search on the server. Move the client boundary down to the parts that need interaction, such as a button, a modal or a form.",
+      },
       category: 'DevLog',
       date: '2026-09-25',
       readTime: '4 min',
@@ -540,6 +640,31 @@ const DEFAULT_DATA = {
   ],
 };
 
+function mergeProjectLinks(project) {
+  const seed = DEFAULT_DATA.projects.find((item) => item.id === project.id);
+  if (!seed) return project;
+
+  const merged = { ...seed, ...project };
+  // Older snapshots stored the client's live site in the repository field.
+  if (seed.siteUrl && project.repo === seed.siteUrl) merged.repo = seed.repo;
+  if (seed.privateRepo || project.privateRepo) {
+    merged.privateRepo = true;
+    delete merged.repo;
+  }
+  return merged;
+}
+
+function mergeBlogTranslation(blog) {
+  const seed = DEFAULT_DATA.blogs.find((item) => item.id === blog.id);
+  if (!seed) return blog;
+
+  const en = {};
+  for (const [field, translation] of Object.entries(seed.en)) {
+    if (blog[field] === seed[field]) en[field] = translation;
+  }
+  return { ...blog, en: { ...en, ...blog.en } };
+}
+
 function mergeWithDefaults(parsed) {
   const src = parsed && typeof parsed === 'object' ? parsed : {};
   const deletedBlogIds = Array.isArray(src.deletedBlogIds) ? src.deletedBlogIds : [];
@@ -550,7 +675,7 @@ function mergeWithDefaults(parsed) {
     const missingSeedBlogs = DEFAULT_DATA.blogs.filter(
       (b) => !existingIds.has(b.id) && !deletedBlogIds.includes(b.id)
     );
-    mergedBlogs = [...src.blogs, ...missingSeedBlogs];
+    mergedBlogs = [...src.blogs.map(mergeBlogTranslation), ...missingSeedBlogs];
   } else {
     mergedBlogs = DEFAULT_DATA.blogs.filter((b) => !deletedBlogIds.includes(b.id));
   }
@@ -560,7 +685,7 @@ function mergeWithDefaults(parsed) {
       ...DEFAULT_DATA.profile,
       ...(src.profile && typeof src.profile === 'object' ? src.profile : {}),
     },
-    projects: Array.isArray(src.projects) && src.projects.length ? src.projects : DEFAULT_DATA.projects,
+    projects: Array.isArray(src.projects) && src.projects.length ? src.projects.map(mergeProjectLinks) : DEFAULT_DATA.projects,
     blogs: mergedBlogs,
     deletedBlogIds,
     tools: Array.isArray(src.tools) && src.tools.length ? src.tools : DEFAULT_DATA.tools,

@@ -43,12 +43,23 @@ document.addEventListener('DOMContentLoaded', () => {
   if (langBtn) {
     langBtn.addEventListener('click', () => {
       currentLang = currentLang === 'uz' ? 'en' : 'uz';
+      document.documentElement.lang = currentLang;
       document.getElementById('lbl-uz').className = currentLang === 'uz' ? 'text-accent' : 'text-zinc-400';
       document.getElementById('lbl-en').className = currentLang === 'en' ? 'text-accent' : 'text-zinc-400';
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         el.textContent = t(el.getAttribute('data-i18n'));
       });
       renderCurrentPage(true);
+      const detail = document.getElementById('detail-modal');
+      if (detail.classList.contains('flex')) {
+        if (detail.dataset.type === 'project') openProjectDetail(detail.dataset.id);
+        else openBlogDetail(detail.dataset.id);
+      }
+      if (document.getElementById('cmdk-modal').classList.contains('flex')) {
+        const input = document.getElementById('cmdk-input');
+        input.placeholder = t('search_content');
+        renderCmdkItems(input.value);
+      }
     });
   }
 

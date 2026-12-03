@@ -201,6 +201,13 @@ function renderAdminTabContent() {
             <input id="nb-excerpt" type="text" required placeholder="Qisqacha izoh..." class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white" />
             <textarea id="nb-content" rows="4" required placeholder="To‘liq matn..." class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white"></textarea>
             <textarea id="nb-code" rows="3" placeholder="Kod namunasi (ixtiyoriy)..." class="liquid-input w-full px-3.5 py-2.5 rounded-xl font-mono text-xs text-accent"></textarea>
+            <fieldset class="space-y-3">
+              <legend class="text-xs text-zinc-300">Inglizcha tarjima</legend>
+              <input id="nb-title-en" type="text" lang="en" aria-label="English title" placeholder="Title" class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white" />
+              <input id="nb-excerpt-en" type="text" lang="en" aria-label="English excerpt" placeholder="Excerpt" class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white" />
+              <textarea id="nb-content-en" rows="4" lang="en" aria-label="English article" placeholder="Full article" class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white"></textarea>
+              <textarea id="nb-code-en" rows="3" lang="en" aria-label="Code sample with English comments" placeholder="Code with English comments (if different)" class="liquid-input w-full px-3.5 py-2.5 rounded-xl font-mono text-xs text-accent"></textarea>
+            </fieldset>
             <button type="submit" class="liquid-btn-accent w-full py-2.5 rounded-xl font-bold text-xs cursor-pointer">Chop etish →</button>
           </form>
         </div>
@@ -242,8 +249,11 @@ function renderAdminTabContent() {
               <input id="np-metric" type="text" placeholder="Metric (masalan: Live)" class="liquid-input px-3.5 py-2.5 rounded-xl text-xs text-white" />
             </div>
             <input id="np-repo" type="url" placeholder="https://github.com/abbosov1/..." class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white" />
+            <label class="flex items-center gap-2 text-xs text-zinc-300"><input id="np-private" type="checkbox" /> Yopiq GitHub reposi</label>
+            <input id="np-site" type="url" aria-label="Sayt manzili" placeholder="Sayt manzili (https://...)" class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white" />
             <input id="np-stack" type="text" required placeholder="Stack (vergul bilan: Python, FastAPI)" class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white" />
             <textarea id="np-desc" rows="3" required placeholder="Qisqacha tavsif..." class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white"></textarea>
+            <textarea id="np-desc-en" rows="3" lang="en" aria-label="English project description" placeholder="English description" class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white"></textarea>
             <button type="submit" class="liquid-btn-accent w-full py-2.5 rounded-xl font-bold text-xs cursor-pointer">Loyihani qo‘shish →</button>
           </form>
         </div>
@@ -507,6 +517,12 @@ function handleAddBlog(e) {
     excerpt: document.getElementById('nb-excerpt').value.trim(),
     content: document.getElementById('nb-content').value.trim(),
     code: document.getElementById('nb-code').value.trim(),
+    en: {
+      title: document.getElementById('nb-title-en').value.trim(),
+      excerpt: document.getElementById('nb-excerpt-en').value.trim(),
+      content: document.getElementById('nb-content-en').value.trim(),
+      code: document.getElementById('nb-code-en').value.trim(),
+    },
   });
   saveData();
   showToast('Yangi maqola chop etildi!');
@@ -523,7 +539,11 @@ function deleteBlog(id) {
 
 function handleAddProject(e) {
   e.preventDefault();
-  const desc = document.getElementById('np-desc').value.trim();
+  const desc = {
+    uz: document.getElementById('np-desc').value.trim(),
+    en: document.getElementById('np-desc-en').value.trim(),
+  };
+  const privateRepo = document.getElementById('np-private').checked;
 
   appData.projects.unshift({
     id: 'p_' + Date.now(),
@@ -533,14 +553,16 @@ function handleAddProject(e) {
     metric: document.getElementById('np-metric').value.trim() || 'Active',
     status: 'Active',
     badge: document.getElementById('np-cat').value,
-    repo: document.getElementById('np-repo').value.trim(),
+    privateRepo,
+    repo: privateRepo ? '' : document.getElementById('np-repo').value.trim(),
+    siteUrl: document.getElementById('np-site').value.trim(),
     stack: document
       .getElementById('np-stack')
       .value.split(',')
       .map((s) => s.trim())
       .filter(Boolean),
-    summary: { uz: desc, en: desc },
-    details: { uz: desc, en: desc },
+    summary: desc,
+    details: desc,
   });
   saveData();
   showToast('Yangi loyiha qo‘shildi!');
