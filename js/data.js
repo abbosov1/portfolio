@@ -13,6 +13,25 @@ const DEFAULT_DATA = {
 
   projects: [
     {
+      id: 'abduqodir-ai-portfolio',
+      featured: true,
+      category: 'Web',
+      name: 'abduqodir_ai — AI Video Creator Portfolio & CMS',
+      repo: 'https://abduqodirai.netlify.app',
+      status: 'Client Production',
+      badge: 'Hidden Admin • Telegram CMS',
+      summary: {
+        uz: 'AI video yaratuvchi Abduqodir Abdujalilov uchun buyurtma asosida yaratilgan zamonaviy portfolio: yashirin /#admin paneli, Telegram Bot CMS, jonli YouTube obunachi sinxronizatsiyasi va tezkor buyurtma formasi.',
+        en: 'Custom client portfolio for AI video creator Abduqodir Abdujalilov featuring a hidden /#admin CMS, Telegram Bot management, live YouTube subscriber auto-sync, and instant inquiry alerts.',
+      },
+      details: {
+        uz: 'Saytning minimalistik dizayni, ranglar uyg‘unligi va sahifa/bo‘limlar soni aynan mijozning o‘z xohishi va talabi asosida — ortiqcha shovqinsiz, tez va konversiyaga yo‘naltirilgan formatda ishlab chiqildi. Tashqi tomondan ixcham ko‘ringani bilan, orqa fonda kuchli serverless arxitektura ishlaydi: public interfeysda umuman tugmasi bo‘lmagan yashirin /#admin boshqaruv paneli (Hero, statistika, xizmatlar, natija rasmlari, platformalar va Inbox CRUD), telefon orqali saytni boshqarish va mijoz xabarlarini darhol qabul qilish uchun Telegram Bot CMS (/sync, /inbox, /addstat, /photo1), hamda Netlify Functions + Blobs kesh yordamida YouTube obunachilarini avtomatik yangilab turuvchi jonli modul. Live: abduqodirai.netlify.app | GitHub: github.com/abbosov1/client-portfolio',
+        en: 'The clean minimalist design and exact single-page section layout were crafted strictly according to the client’s personal preferences for maximum speed and conversion. Under the hood runs a full serverless CMS on Netlify Functions & Blobs: a stealth /#admin dashboard (zero public buttons), a Telegram Bot CMS with instant client inquiry alerts and remote content updates, plus automated live YouTube subscriber syncing.',
+      },
+      stack: ['HTML5', 'CSS3', 'Vanilla JS', 'Netlify Functions', 'Netlify Blobs', 'Telegram Bot API'],
+      metric: 'Live + Bot CMS',
+    },
+    {
       id: 'sadoai',
       featured: true,
       category: 'AI/ML',
@@ -319,6 +338,16 @@ const DEFAULT_DATA = {
   ],
 
   blogs: [
+    {
+      id: 'b_abduqodir_client',
+      category: 'DevLog',
+      date: '2026-12-03',
+      readTime: '5 min',
+      title: 'Mijoz loyihasi: AI Video Creator uchun yashirin Admin Panel va Telegram Bot CMS’li portfolio',
+      excerpt: 'Abduqodir Abdujalilov (abduqodir_ai) uchun yaratilgan real buyurtma: mijoz xohishiga mos minimalistik dizayn ortida qanday kuchli serverless CMS va Telegram bot arxitekturasi ishlaydi?',
+      content: 'Yaqinda AI video yaratuvchi Abduqodir Abdujalilov (@abduqodir_ai) uchun shaxsiy portfolio platformasini ishlab chiqib, production’ga chiqardik (abduqodirai.netlify.app).\n\nLoyihaning eng muhim jihati shundaki, saytning vizual dizayni, minimalistik uslubi hamda sahifalar va bo‘limlar soni aynan mijozning o‘z xohishi va talabiga qarab belgilandi. Kontent yaratuvchiga ortiqcha murakkab menyular emas, balki tashrif buyuruvchini bir necha soniyada natijalar bilan ishontiradigan va darhol buyurtma berishga olib keladigan ixcham, tez va toza sayt kerak edi.\n\nTashqi tomondan yengil va zamonaviy ko‘ringani bilan, orqa fonda to‘liq professional boshqaruv tizimini qurdik:\n• Yashirin Admin Panel (/#admin): oddiy tashrif buyuruvchilar uchun saytda birorta ham admin tugmasi yo‘q. Faqat egasi maxfiy manzil orqali kirib Hero matnlari, statistika, xizmatlar, isbot rasmlari, platformalar va mijozlardan kelgan Inbox xabarlarni o‘zgartira oladi.\n• Telegram Bot CMS va tezkor xabarnoma: saytdagi tezkor aloqa formasidan yuborilgan har bir buyurtma soniyalar ichida egasining Telegram botiga tushadi. Bundan tashqari, egasi kompyuterga o‘tirmasdan ham Telegram bot orqali (/sync, /addstat, /addservice, /photo1) saytdagi ma’lumot va rasmlarni yangilashi mumkin.\n• Avtomatik YouTube obunachi sinxronizatsiyasi: Netlify Functions va 1 soatlik Netlify Blobs kesh orqali YouTube kanaldagi obunachilar soni saytda qo‘lda kiritmasdan avtomatik yangilanib turadi.\n• Toza modulli arxitektura: hech qanday og‘ir freymvorksiz, sof HTML/CSS/JS modullarga ajratilgan, Light/Dark rejimli va mobil qurilmalarda chaqmoqdek tez ochiladigan kod.\n\nNatija — mijoz xohlaganidek didli va ixcham dizayn, hamda dasturchisiz ham yillar davomida oson boshqariladigan kuchli serverless tizim!',
+      code: `// Netlify Function: Live YouTube Sync + Blobs Cache\nexport async function getLiveSocialStats({ forceRefresh = false } = {}) {\n  const cached = await store.get('social-stats-cache', { type: 'json' });\n  if (!forceRefresh && cached && Date.now() - cached.updatedAt < 3600_000) {\n    return { ...cached, fromCache: true };\n  }\n  const youtube = await fetchYouTubeSubscribers('AbduqodirAI');\n  const result = { youtube, updatedAt: Date.now() };\n  await store.setJSON('social-stats-cache', result);\n  return result;\n}`,
+    },
     {
       id: 'b1',
       category: 'AI/ML',
