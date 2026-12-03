@@ -16,14 +16,14 @@ const DEFAULT_DATA = {
       id: 'abduqodir-ai-portfolio',
       featured: true,
       category: 'Web',
-      name: 'abduqodir_ai — AI Video Creator Portfolio & CMS',
+      name: 'abduqodir_ai',
       repo: 'https://github.com/abbosov1/client-portfolio',
       siteUrl: 'https://abduqodirai.netlify.app',
       status: 'Client Production',
       badge: 'Hidden Admin • Telegram CMS',
       summary: {
-        uz: 'AI video yaratuvchi Abduqodir Abdujalilov uchun buyurtma asosida yaratilgan zamonaviy portfolio: yashirin /#admin paneli, Telegram Bot CMS, jonli YouTube obunachi sinxronizatsiyasi va tezkor buyurtma formasi.',
-        en: 'Custom client portfolio for AI video creator Abduqodir Abdujalilov featuring a hidden /#admin CMS, Telegram Bot management, live YouTube subscriber auto-sync, and instant inquiry alerts.',
+        uz: 'AI video yaratuvchi abduqodir_ai uchun buyurtma asosida yaratilgan zamonaviy portfolio: yashirin /#admin paneli, Telegram Bot CMS, jonli YouTube obunachi sinxronizatsiyasi va tezkor buyurtma formasi.',
+        en: 'Custom client portfolio for AI video creator abduqodir_ai featuring a hidden /#admin CMS, Telegram Bot management, live YouTube subscriber auto-sync, and instant inquiry alerts.',
       },
       details: {
         uz: 'Saytning minimalistik dizayni, ranglar uyg‘unligi va sahifa/bo‘limlar soni aynan mijozning o‘z xohishi va talabi asosida — ortiqcha shovqinsiz, tez va konversiyaga yo‘naltirilgan formatda ishlab chiqildi. Tashqi tomondan ixcham ko‘ringani bilan, orqa fonda kuchli serverless arxitektura ishlaydi: public interfeysda umuman tugmasi bo‘lmagan yashirin /#admin boshqaruv paneli (Hero, statistika, xizmatlar, natija rasmlari, platformalar va Inbox CRUD), telefon orqali saytni boshqarish va mijoz xabarlarini darhol qabul qilish uchun Telegram Bot CMS (/sync, /inbox, /addstat, /photo1), hamda Netlify Functions + Blobs kesh yordamida YouTube obunachilarini avtomatik yangilab turuvchi jonli modul. Live: abduqodirai.netlify.app | GitHub: github.com/abbosov1/client-portfolio',
@@ -349,16 +349,16 @@ const DEFAULT_DATA = {
     {
       id: 'b_abduqodir_client',
       en: {
-        title: "A portfolio and Telegram CMS for AI video creator Abduqodir Abdujalilov",
-        excerpt: "Abduqodir wanted visitors to see his work and send a brief within seconds. A serverless CMS lets him manage the portfolio and answer inquiries from his phone.",
-        content: "We built and launched a portfolio for AI video creator Abduqodir Abdujalilov (@abduqodir_ai) at abduqodirai.netlify.app.\n\nAbduqodir chose the visual style, the number of pages and the sections. He wanted a fast, compact site where visitors could see his work and send an inquiry in a few seconds. That shaped both the navigation and the order of the content.\n\nBehind the portfolio, four features support his day-to-day work.\n\n• Admin dashboard. At /#admin, the owner can edit the introductory text, statistics, services, results images and platform listings, and manage messages in the inbox. Visitors see no admin controls.\n• Telegram CMS. Each inquiry reaches the owner through his Telegram bot within seconds. Commands such as /sync, /addstat, /addservice and /photo1 let him update content and images from his phone.\n• YouTube subscriber count. A Netlify Function fetches the channel’s subscriber count and caches it in Netlify Blobs for an hour. The site updates the figure automatically.\n• Modular frontend. Plain HTML, CSS and JavaScript keep the mobile site light and support both light and dark themes.\n\nThe result matches the design Abduqodir asked for, and he can keep the site up to date himself.",
+        title: "A portfolio and Telegram CMS for AI video creator abduqodir_ai",
+        excerpt: "abduqodir_ai wanted visitors to see his work and send a brief within seconds. A serverless CMS lets him manage the portfolio and answer inquiries from his phone.",
+        content: "We built and launched a portfolio for AI video creator abduqodir_ai at abduqodirai.netlify.app.\n\nAbduqodir chose the visual style, the number of pages and the sections. He wanted a fast, compact site where visitors could see his work and send an inquiry in a few seconds. That shaped both the navigation and the order of the content.\n\nBehind the portfolio, four features support his day-to-day work.\n\n• Admin dashboard. At /#admin, the owner can edit the introductory text, statistics, services, results images and platform listings, and manage messages in the inbox. Visitors see no admin controls.\n• Telegram CMS. Each inquiry reaches the owner through his Telegram bot within seconds. Commands such as /sync, /addstat, /addservice and /photo1 let him update content and images from his phone.\n• YouTube subscriber count. A Netlify Function fetches the channel’s subscriber count and caches it in Netlify Blobs for an hour. The site updates the figure automatically.\n• Modular frontend. Plain HTML, CSS and JavaScript keep the mobile site light and support both light and dark themes.\n\nThe result matches the design abduqodir_ai asked for, and he can keep the site up to date himself.",
       },
       category: 'DevLog',
       date: '2026-12-03',
       readTime: '5 min',
       title: 'Mijoz loyihasi: AI Video Creator uchun yashirin Admin Panel va Telegram Bot CMS’li portfolio',
-      excerpt: 'Abduqodir Abdujalilov (abduqodir_ai) uchun yaratilgan real buyurtma: mijoz xohishiga mos minimalistik dizayn ortida qanday kuchli serverless CMS va Telegram bot arxitekturasi ishlaydi?',
-      content: 'Yaqinda AI video yaratuvchi Abduqodir Abdujalilov (@abduqodir_ai) uchun shaxsiy portfolio platformasini ishlab chiqib, production’ga chiqardik (abduqodirai.netlify.app).\n\nLoyihaning eng muhim jihati shundaki, saytning vizual dizayni, minimalistik uslubi hamda sahifalar va bo‘limlar soni aynan mijozning o‘z xohishi va talabiga qarab belgilandi. Kontent yaratuvchiga ortiqcha murakkab menyular emas, balki tashrif buyuruvchini bir necha soniyada natijalar bilan ishontiradigan va darhol buyurtma berishga olib keladigan ixcham, tez va toza sayt kerak edi.\n\nTashqi tomondan yengil va zamonaviy ko‘ringani bilan, orqa fonda to‘liq professional boshqaruv tizimini qurdik:\n• Yashirin Admin Panel (/#admin): oddiy tashrif buyuruvchilar uchun saytda birorta ham admin tugmasi yo‘q. Faqat egasi maxfiy manzil orqali kirib Hero matnlari, statistika, xizmatlar, isbot rasmlari, platformalar va mijozlardan kelgan Inbox xabarlarni o‘zgartira oladi.\n• Telegram Bot CMS va tezkor xabarnoma: saytdagi tezkor aloqa formasidan yuborilgan har bir buyurtma soniyalar ichida egasining Telegram botiga tushadi. Bundan tashqari, egasi kompyuterga o‘tirmasdan ham Telegram bot orqali (/sync, /addstat, /addservice, /photo1) saytdagi ma’lumot va rasmlarni yangilashi mumkin.\n• Avtomatik YouTube obunachi sinxronizatsiyasi: Netlify Functions va 1 soatlik Netlify Blobs kesh orqali YouTube kanaldagi obunachilar soni saytda qo‘lda kiritmasdan avtomatik yangilanib turadi.\n• Toza modulli arxitektura: hech qanday og‘ir freymvorksiz, sof HTML/CSS/JS modullarga ajratilgan, Light/Dark rejimli va mobil qurilmalarda chaqmoqdek tez ochiladigan kod.\n\nNatija — mijoz xohlaganidek didli va ixcham dizayn, hamda dasturchisiz ham yillar davomida oson boshqariladigan kuchli serverless tizim!',
+      excerpt: 'abduqodir_ai uchun yaratilgan real buyurtma: mijoz xohishiga mos minimalistik dizayn ortida qanday kuchli serverless CMS va Telegram bot arxitekturasi ishlaydi?',
+      content: 'Yaqinda AI video yaratuvchi abduqodir_ai uchun shaxsiy portfolio platformasini ishlab chiqib, production’ga chiqardik (abduqodirai.netlify.app).\n\nLoyihaning eng muhim jihati shundaki, saytning vizual dizayni, minimalistik uslubi hamda sahifalar va bo‘limlar soni aynan mijozning o‘z xohishi va talabiga qarab belgilandi. Kontent yaratuvchiga ortiqcha murakkab menyular emas, balki tashrif buyuruvchini bir necha soniyada natijalar bilan ishontiradigan va darhol buyurtma berishga olib keladigan ixcham, tez va toza sayt kerak edi.\n\nTashqi tomondan yengil va zamonaviy ko‘ringani bilan, orqa fonda to‘liq professional boshqaruv tizimini qurdik:\n• Yashirin Admin Panel (/#admin): oddiy tashrif buyuruvchilar uchun saytda birorta ham admin tugmasi yo‘q. Faqat egasi maxfiy manzil orqali kirib Hero matnlari, statistika, xizmatlar, isbot rasmlari, platformalar va mijozlardan kelgan Inbox xabarlarni o‘zgartira oladi.\n• Telegram Bot CMS va tezkor xabarnoma: saytdagi tezkor aloqa formasidan yuborilgan har bir buyurtma soniyalar ichida egasining Telegram botiga tushadi. Bundan tashqari, egasi kompyuterga o‘tirmasdan ham Telegram bot orqali (/sync, /addstat, /addservice, /photo1) saytdagi ma’lumot va rasmlarni yangilashi mumkin.\n• Avtomatik YouTube obunachi sinxronizatsiyasi: Netlify Functions va 1 soatlik Netlify Blobs kesh orqali YouTube kanaldagi obunachilar soni saytda qo‘lda kiritmasdan avtomatik yangilanib turadi.\n• Toza modulli arxitektura: hech qanday og‘ir freymvorksiz, sof HTML/CSS/JS modullarga ajratilgan, Light/Dark rejimli va mobil qurilmalarda chaqmoqdek tez ochiladigan kod.\n\nNatija — mijoz xohlaganidek didli va ixcham dizayn, hamda dasturchisiz ham yillar davomida oson boshqariladigan kuchli serverless tizim!',
       code: `// Netlify Function: Live YouTube Sync + Blobs Cache\nexport async function getLiveSocialStats({ forceRefresh = false } = {}) {\n  const cached = await store.get('social-stats-cache', { type: 'json' });\n  if (!forceRefresh && cached && Date.now() - cached.updatedAt < 3600_000) {\n    return { ...cached, fromCache: true };\n  }\n  const youtube = await fetchYouTubeSubscribers('AbduqodirAI');\n  const result = { youtube, updatedAt: Date.now() };\n  await store.setJSON('social-stats-cache', result);\n  return result;\n}`,
     },
     {
@@ -640,14 +640,37 @@ const DEFAULT_DATA = {
   ],
 };
 
+// Update the client credit in snapshots saved before the handle was adopted.
+function clientCredit(text) {
+  return typeof text === 'string'
+    ? text.replace(/\bAbduqodir\b(?: Abdujalilov)?(?: \(@?abduqodir_ai\))?/g, 'abduqodir_ai')
+    : text;
+}
+
+function updateClientText(fields, keys) {
+  const updated = { ...fields };
+  for (const key of keys) {
+    if (typeof updated[key] === 'string') updated[key] = clientCredit(updated[key]);
+  }
+  return updated;
+}
+
 function mergeProjectLinks(project) {
   const seed = DEFAULT_DATA.projects.find((item) => item.id === project.id);
   if (!seed) return project;
 
   const merged = { ...seed, ...project };
+  if (project.id === 'abduqodir-ai-portfolio') {
+    if (merged.name === 'abduqodir_ai — AI Video Creator Portfolio & CMS') merged.name = seed.name;
+    for (const key of ['summary', 'details']) {
+      merged[key] = typeof merged[key] === 'string'
+        ? clientCredit(merged[key])
+        : updateClientText(merged[key], ['uz', 'en']);
+    }
+  }
   // Older snapshots stored the client's live site in the repository field.
   if (seed.siteUrl && project.repo === seed.siteUrl) merged.repo = seed.repo;
-  if (seed.privateRepo || project.privateRepo) {
+  if (merged.privateRepo) {
     merged.privateRepo = true;
     delete merged.repo;
   }
@@ -658,6 +681,10 @@ function mergeBlogTranslation(blog) {
   const seed = DEFAULT_DATA.blogs.find((item) => item.id === blog.id);
   if (!seed) return blog;
 
+  if (blog.id === 'b_abduqodir_client') {
+    const fields = ['title', 'excerpt', 'content'];
+    blog = { ...updateClientText(blog, fields), en: updateClientText(blog.en, fields) };
+  }
   const en = {};
   for (const [field, translation] of Object.entries(seed.en)) {
     if (blog[field] === seed[field]) en[field] = translation;
@@ -744,22 +771,27 @@ async function fetchRemoteData() {
   return false;
 }
 
-async function syncAdminDataToServer() {
+let pendingAdminSave = Promise.resolve();
+
+function syncAdminDataToServer() {
   const email = sessionStorage.getItem('abbosov_admin_email');
   const password = sessionStorage.getItem('abbosov_admin_pass');
   if (!email || !password) return false;
 
-  try {
-    const res = await fetch('/api/admin', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'sync', email, password, data: appData }),
-    });
-    if (res.ok) return true;
-  } catch (e) {
-    // Offline/local mode fallback
-  }
-  return false;
+  const body = JSON.stringify({ action: 'sync', email, password, data: appData });
+  pendingAdminSave = pendingAdminSave.then(async () => {
+    try {
+      const res = await fetch('/api/admin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body,
+      });
+      return res.ok;
+    } catch {
+      return false;
+    }
+  });
+  return pendingAdminSave;
 }
 
 function saveData() {
@@ -769,6 +801,6 @@ function saveData() {
     console.warn('localStorage save error:', e);
   }
   if (typeof isAdminAuth !== 'undefined' && isAdminAuth) {
-    syncAdminDataToServer();
+    return syncAdminDataToServer();
   }
 }

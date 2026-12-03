@@ -187,28 +187,29 @@ function renderAdminTabContent() {
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="stagger-item lg:col-span-5 glass-card rounded-[24px] p-6">
           <h3 class="font-display font-bold text-lg text-white mb-4">Yangi Maqola / Lifehack qo‘shish</h3>
-          <form onsubmit="handleAddBlog(event)" class="space-y-3">
-            <input id="nb-title" type="text" required placeholder="Sarlavha..." class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white" />
+          <form id="entry-form" data-edit-title="Maqolani tahrirlash" onsubmit="handleSaveBlog(event)" class="space-y-3">
+            <input id="nb-title" name="title" type="text" required placeholder="Sarlavha..." class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white" />
             <div class="grid grid-cols-2 gap-3">
-              <select id="nb-cat" class="liquid-input px-3.5 py-2.5 rounded-xl text-xs text-white">
+              <select id="nb-cat" name="category" class="liquid-input px-3.5 py-2.5 rounded-xl text-xs text-white">
                 <option value="Lifehack">Lifehack</option>
                 <option value="AI/ML">AI/ML</option>
                 <option value="Backend">Backend</option>
                 <option value="DevLog">DevLog</option>
               </select>
-              <input id="nb-time" type="text" value="4 min" class="liquid-input px-3.5 py-2.5 rounded-xl text-xs text-white" />
+              <input id="nb-time" name="readTime" type="text" value="4 min" class="liquid-input px-3.5 py-2.5 rounded-xl text-xs text-white" />
             </div>
-            <input id="nb-excerpt" type="text" required placeholder="Qisqacha izoh..." class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white" />
-            <textarea id="nb-content" rows="4" required placeholder="To‘liq matn..." class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white"></textarea>
-            <textarea id="nb-code" rows="3" placeholder="Kod namunasi (ixtiyoriy)..." class="liquid-input w-full px-3.5 py-2.5 rounded-xl font-mono text-xs text-accent"></textarea>
+            <input id="nb-excerpt" name="excerpt" type="text" required placeholder="Qisqacha izoh..." class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white" />
+            <textarea id="nb-content" name="content" rows="4" required placeholder="To‘liq matn..." class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white"></textarea>
+            <textarea id="nb-code" name="code" rows="3" placeholder="Kod namunasi (ixtiyoriy)..." class="liquid-input w-full px-3.5 py-2.5 rounded-xl font-mono text-xs text-accent"></textarea>
             <fieldset class="space-y-3">
               <legend class="text-xs text-zinc-300">Inglizcha tarjima</legend>
-              <input id="nb-title-en" type="text" lang="en" aria-label="English title" placeholder="Title" class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white" />
-              <input id="nb-excerpt-en" type="text" lang="en" aria-label="English excerpt" placeholder="Excerpt" class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white" />
-              <textarea id="nb-content-en" rows="4" lang="en" aria-label="English article" placeholder="Full article" class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white"></textarea>
-              <textarea id="nb-code-en" rows="3" lang="en" aria-label="Code sample with English comments" placeholder="Code with English comments (if different)" class="liquid-input w-full px-3.5 py-2.5 rounded-xl font-mono text-xs text-accent"></textarea>
+              <input id="nb-title-en" name="en.title" type="text" lang="en" aria-label="English title" placeholder="Title" class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white" />
+              <input id="nb-excerpt-en" name="en.excerpt" type="text" lang="en" aria-label="English excerpt" placeholder="Excerpt" class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white" />
+              <textarea id="nb-content-en" name="en.content" rows="4" lang="en" aria-label="English article" placeholder="Full article" class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white"></textarea>
+              <textarea id="nb-code-en" name="en.code" rows="3" lang="en" aria-label="Code sample with English comments" placeholder="Code with English comments (if different)" class="liquid-input w-full px-3.5 py-2.5 rounded-xl font-mono text-xs text-accent"></textarea>
             </fieldset>
             <button type="submit" class="liquid-btn-accent w-full py-2.5 rounded-xl font-bold text-xs cursor-pointer">Chop etish →</button>
+            <button type="button" hidden onclick="setAdminTab(adminTab)" class="liquid-btn w-full py-2.5 rounded-xl text-xs">Bekor qilish</button>
           </form>
         </div>
 
@@ -221,7 +222,7 @@ function renderAdminTabContent() {
                 <div class="font-mono text-[10px] text-accent">${escapeHTML(b.category)} • ${escapeHTML(b.date)}</div>
                 <div class="font-semibold text-sm text-white truncate">${escapeHTML(b.title)}</div>
               </div>
-              <button type="button" onclick="deleteBlog('${b.id}')" class="liquid-btn px-3 py-1.5 rounded-xl font-mono text-[11px] text-rose-300 shrink-0 cursor-pointer">O‘chirish</button>
+              ${renderEntryActions('blogs', b.id)}
             </div>
           `
             )
@@ -236,25 +237,28 @@ function renderAdminTabContent() {
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="stagger-item lg:col-span-5 glass-card rounded-[24px] p-6">
           <h3 class="font-display font-bold text-lg text-white mb-4">Yangi Loyiha qo‘shish</h3>
-          <form onsubmit="handleAddProject(event)" class="space-y-3">
-            <input id="np-name" type="text" required placeholder="Loyiha nomi..." class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white" />
+          <form id="entry-form" data-edit-title="Loyihani tahrirlash" onsubmit="handleSaveProject(event)" class="space-y-3">
+            <input id="np-name" name="name" type="text" required placeholder="Loyiha nomi..." class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white" />
             <div class="grid grid-cols-2 gap-3">
-              <select id="np-cat" class="liquid-input px-3.5 py-2.5 rounded-xl text-xs text-white">
+              <select id="np-cat" name="category" class="liquid-input px-3.5 py-2.5 rounded-xl text-xs text-white">
                 <option value="AI/ML">AI/ML</option>
                 <option value="Backend">Backend</option>
                 <option value="Web">Web</option>
                 <option value="Mobile">Mobile</option>
                 <option value="Bots">Bots</option>
               </select>
-              <input id="np-metric" type="text" placeholder="Metric (masalan: Live)" class="liquid-input px-3.5 py-2.5 rounded-xl text-xs text-white" />
+              <input id="np-metric" name="metric" type="text" placeholder="Metric (masalan: Live)" class="liquid-input px-3.5 py-2.5 rounded-xl text-xs text-white" />
             </div>
-            <input id="np-repo" type="url" placeholder="https://github.com/abbosov1/..." class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white" />
-            <label class="flex items-center gap-2 text-xs text-zinc-300"><input id="np-private" type="checkbox" /> Yopiq GitHub reposi</label>
-            <input id="np-site" type="url" aria-label="Sayt manzili" placeholder="Sayt manzili (https://...)" class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white" />
-            <input id="np-stack" type="text" required placeholder="Stack (vergul bilan: Python, FastAPI)" class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white" />
-            <textarea id="np-desc" rows="3" required placeholder="Qisqacha tavsif..." class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white"></textarea>
-            <textarea id="np-desc-en" rows="3" lang="en" aria-label="English project description" placeholder="English description" class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white"></textarea>
+            <input id="np-repo" name="repo" type="url" placeholder="https://github.com/abbosov1/..." class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white" />
+            <label class="flex items-center gap-2 text-xs text-zinc-300"><input id="np-private" name="privateRepo" type="checkbox" /> Yopiq GitHub reposi</label>
+            <input id="np-site" name="siteUrl" type="url" aria-label="Sayt manzili" placeholder="Sayt manzili (https://...)" class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white" />
+            <input id="np-stack" name="stack" type="text" required placeholder="Stack (vergul bilan: Python, FastAPI)" class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white" />
+            <textarea id="np-desc" name="summary.uz" rows="3" required placeholder="Qisqacha tavsif..." class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white"></textarea>
+            <textarea id="np-desc-en" name="summary.en" rows="3" lang="en" aria-label="English project description" placeholder="English description" class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white"></textarea>
+            <textarea id="np-details" name="details.uz" rows="3" aria-label="Loyiha tafsilotlari" placeholder="Loyiha tafsilotlari" class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white"></textarea>
+            <textarea id="np-details-en" name="details.en" rows="3" lang="en" aria-label="English project details" placeholder="English project details" class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white"></textarea>
             <button type="submit" class="liquid-btn-accent w-full py-2.5 rounded-xl font-bold text-xs cursor-pointer">Loyihani qo‘shish →</button>
+            <button type="button" hidden onclick="setAdminTab(adminTab)" class="liquid-btn w-full py-2.5 rounded-xl text-xs">Bekor qilish</button>
           </form>
         </div>
 
@@ -267,7 +271,7 @@ function renderAdminTabContent() {
                 <div class="font-mono text-[10px] text-accent">${escapeHTML(p.category)} • ${escapeHTML(p.metric || '')}</div>
                 <div class="font-semibold text-sm text-white truncate">${escapeHTML(p.name)}</div>
               </div>
-              <button type="button" onclick="deleteProject('${p.id}')" class="liquid-btn px-3 py-1.5 rounded-xl font-mono text-[11px] text-rose-300 shrink-0 cursor-pointer">O‘chirish</button>
+              ${renderEntryActions('projects', p.id)}
             </div>
           `
             )
@@ -282,10 +286,11 @@ function renderAdminTabContent() {
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="stagger-item lg:col-span-5 glass-card rounded-[24px] p-6">
           <h3 class="font-display font-bold text-lg text-white mb-4">Yangi Fikr qo‘shish</h3>
-          <form onsubmit="handleAddThought(event)" class="space-y-3">
-            <input id="nth-tag" type="text" required placeholder="Teg (masalan: AI, Backend)" class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white" />
-            <textarea id="nth-text" rows="4" required placeholder="Fikringiz..." class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white"></textarea>
+          <form id="entry-form" data-edit-title="Fikrni tahrirlash" onsubmit="handleSaveThought(event)" class="space-y-3">
+            <input id="nth-tag" name="tag" type="text" required placeholder="Teg (masalan: AI, Backend)" class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white" />
+            <textarea id="nth-text" name="text" rows="4" required placeholder="Fikringiz..." class="liquid-input w-full px-3.5 py-2.5 rounded-xl text-xs text-white"></textarea>
             <button type="submit" class="liquid-btn-accent w-full py-2.5 rounded-xl font-bold text-xs cursor-pointer">Qo‘shish →</button>
+            <button type="button" hidden onclick="setAdminTab(adminTab)" class="liquid-btn w-full py-2.5 rounded-xl text-xs">Bekor qilish</button>
           </form>
         </div>
 
@@ -298,7 +303,7 @@ function renderAdminTabContent() {
                 <div class="font-mono text-[10px] text-accent">#${escapeHTML(th.tag)} • ${escapeHTML(th.date)}</div>
                 <p class="text-xs text-zinc-200 mt-1">${escapeHTML(th.text)}</p>
               </div>
-              <button type="button" onclick="deleteThought('${th.id}')" class="liquid-btn px-3 py-1 rounded-xl font-mono text-[11px] text-rose-300 shrink-0 cursor-pointer">✕</button>
+              ${renderEntryActions('thoughts', th.id)}
             </div>
           `
             )
@@ -506,14 +511,63 @@ function handleSaveProfile(e) {
 }
 
 /* CRUD Handlers */
-function handleAddBlog(e) {
+function renderEntryActions(collection, id) {
+  const remove = { blogs: 'deleteBlog', projects: 'deleteProject', thoughts: 'deleteThought' }[collection];
+  return `<div class="flex flex-wrap justify-end gap-2" data-id="${escapeHTML(id)}">
+    <button type="button" onclick="editAdminEntry('${collection}', this.parentElement.dataset.id)" class="liquid-btn px-3 py-1.5 rounded-xl font-mono text-xs text-accent">Tahrirlash</button>
+    <button type="button" onclick="${remove}(this.parentElement.dataset.id)" class="liquid-btn px-3 py-1.5 rounded-xl font-mono text-xs text-rose-300">O‘chirish</button>
+  </div>`;
+}
+
+function editAdminEntry(collection, id) {
+  const item = appData[collection].find((entry) => entry.id === id);
+  const form = document.getElementById('entry-form');
+  if (!item || !form) return;
+
+  for (const control of form.elements) {
+    if (!control.name) continue;
+    const [field, lang] = control.name.split('.');
+    let value = item[field];
+    if (lang) {
+      value = typeof value === 'string' && lang === 'uz' ? value : value?.[lang];
+    }
+    if (control.type === 'checkbox') {
+      control.checked = Boolean(value);
+    } else {
+      if (control.tagName === 'SELECT' && value && !Array.from(control.options).some(o => o.value === value)) {
+        control.add(new Option(value, value));
+      }
+      control.value = Array.isArray(value) ? value.join(', ') : value ?? '';
+    }
+  }
+  form.dataset.editId = id;
+  form.previousElementSibling.textContent = form.dataset.editTitle;
+  form.querySelector('[type="submit"]').textContent = 'Saqlash';
+  form.querySelector('[type="button"]').hidden = false;
+  form.elements[0].focus();
+}
+
+async function saveAdminEntry(form, entries, fields, defaults, createdMessage) {
+  const id = form.dataset.editId;
+  if (id) {
+    const entry = entries.find((item) => item.id === id);
+    if (!entry) return showToast('Yozuv topilmadi', 'error');
+    Object.assign(entry, fields);
+  } else {
+    entries.unshift({ ...defaults, ...fields });
+  }
+  const saved = saveData();
+  renderCurrentPage(true);
+  if (await saved) showToast(id ? 'O‘zgarishlar saqlandi' : createdMessage);
+  else showToast('Serverga saqlab bo‘lmadi. Ulanishni tekshiring.', 'error');
+}
+
+function handleSaveBlog(e) {
   e.preventDefault();
-  appData.blogs.unshift({
-    id: 'b_' + Date.now(),
+  saveAdminEntry(e.currentTarget, appData.blogs, {
     title: document.getElementById('nb-title').value.trim(),
     category: document.getElementById('nb-cat').value,
     readTime: document.getElementById('nb-time').value.trim() || '4 min',
-    date: new Date().toISOString().slice(0, 10),
     excerpt: document.getElementById('nb-excerpt').value.trim(),
     content: document.getElementById('nb-content').value.trim(),
     code: document.getElementById('nb-code').value.trim(),
@@ -523,10 +577,7 @@ function handleAddBlog(e) {
       content: document.getElementById('nb-content-en').value.trim(),
       code: document.getElementById('nb-code-en').value.trim(),
     },
-  });
-  saveData();
-  showToast('Yangi maqola chop etildi!');
-  renderCurrentPage(true);
+  }, { id: 'b_' + Date.now(), date: new Date().toISOString().slice(0, 10) }, 'Yangi maqola chop etildi!');
 }
 
 function deleteBlog(id) {
@@ -537,7 +588,7 @@ function deleteBlog(id) {
   renderCurrentPage(true);
 }
 
-function handleAddProject(e) {
+function handleSaveProject(e) {
   e.preventDefault();
   const desc = {
     uz: document.getElementById('np-desc').value.trim(),
@@ -545,14 +596,10 @@ function handleAddProject(e) {
   };
   const privateRepo = document.getElementById('np-private').checked;
 
-  appData.projects.unshift({
-    id: 'p_' + Date.now(),
-    featured: true,
+  saveAdminEntry(e.currentTarget, appData.projects, {
     name: document.getElementById('np-name').value.trim(),
     category: document.getElementById('np-cat').value,
     metric: document.getElementById('np-metric').value.trim() || 'Active',
-    status: 'Active',
-    badge: document.getElementById('np-cat').value,
     privateRepo,
     repo: privateRepo ? '' : document.getElementById('np-repo').value.trim(),
     siteUrl: document.getElementById('np-site').value.trim(),
@@ -562,11 +609,11 @@ function handleAddProject(e) {
       .map((s) => s.trim())
       .filter(Boolean),
     summary: desc,
-    details: desc,
-  });
-  saveData();
-  showToast('Yangi loyiha qo‘shildi!');
-  renderCurrentPage(true);
+    details: {
+      uz: document.getElementById('np-details').value.trim() || desc.uz,
+      en: document.getElementById('np-details-en').value.trim() || desc.en,
+    },
+  }, { id: 'p_' + Date.now(), featured: true, status: 'Active', badge: document.getElementById('np-cat').value }, 'Yangi loyiha qo‘shildi!');
 }
 
 function deleteProject(id) {
@@ -576,17 +623,12 @@ function deleteProject(id) {
   renderCurrentPage(true);
 }
 
-function handleAddThought(e) {
+function handleSaveThought(e) {
   e.preventDefault();
-  appData.thoughts.unshift({
-    id: 'th_' + Date.now(),
-    date: new Date().toISOString().slice(0, 10),
+  saveAdminEntry(e.currentTarget, appData.thoughts, {
     tag: document.getElementById('nth-tag').value.trim(),
     text: document.getElementById('nth-text').value.trim(),
-  });
-  saveData();
-  showToast('Fikr qo‘shildi!');
-  renderCurrentPage(true);
+  }, { id: 'th_' + Date.now(), date: new Date().toISOString().slice(0, 10) }, 'Fikr qo‘shildi!');
 }
 
 function deleteThought(id) {
