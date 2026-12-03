@@ -515,6 +515,7 @@ function handleAddBlog(e) {
 
 function deleteBlog(id) {
   appData.blogs = appData.blogs.filter((b) => b.id !== id);
+  appData.deletedBlogIds = Array.from(new Set([...(appData.deletedBlogIds || []), id]));
   saveData();
   showToast('Maqola o‘chirildi');
   renderCurrentPage(true);

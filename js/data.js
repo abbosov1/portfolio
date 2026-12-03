@@ -388,6 +388,126 @@ const DEFAULT_DATA = {
       content: 'WebGL shaderlar mobil qurilmalarda batareyani tez tugatadi. Buning o‘rniga SVG feTurbulence + feDisplacementMap + CSS backdrop-filter kombinatsiyasi orqali yengil, 60 FPS tezlikda ishlaydigan Liquid Glass effektini olish mumkin.',
       code: `.liquid-pill-lens {\n  backdrop-filter: url(#liquid-glass-filter) blur(14px) saturate(220%);\n  transition: transform 0.58s cubic-bezier(0.32, 1.18, 0.36, 1);\n}`,
     },
+    {
+      id: 'b5',
+      category: 'Lifehack',
+      date: '2026-12-02',
+      readTime: '4 min',
+      title: 'Git lifehacklari: reflog, stash va cherry-pick bilan yo‘qolgan kodni 5 soniyada qaytarish',
+      excerpt: 'Tasodifan git reset --hard qilib yubordingizmi? Vahimaga tushmang — Git ichida deyarli hech narsa darhol o‘chib ketmaydi.',
+      content: 'Ko‘pchilik dasturchilar git reset --hard yoki noto‘g‘ri rebase qilganda soatlab yozgan kodi yo‘qoldi deb o‘ylaydi. Aslida Git barcha HEAD harakatlarini 30–90 kun davomida reflog jurnalida saqlaydi.\n\n1) git reflog orqali oldingi commit hash’ini toping va git reset --hard HEAD@{2} bilan bir soniyada qaytaring.\n2) Yarim qolgan ishni vaqtincha yashirish uchun git stash push -m "login-fix" ishlating.\n3) Boshqa branch’dagi faqat bitta kerakli commitni olish uchun git cherry-pick <hash> yetarli.',
+      code: `# Yo'qolgan commitni topish va qaytarish\ngit reflog\ngit reset --hard HEAD@{2}\n\n# Faqat 1 ta commitni boshqa branchdan olish\ngit cherry-pick 8516c46`,
+    },
+    {
+      id: 'b6',
+      category: 'Lifehack',
+      date: '2026-11-30',
+      readTime: '4 min',
+      title: 'Docker image hajmini 1.2GB dan 120MB gacha kichraytirish (Multi-Stage Build)',
+      excerpt: 'FastAPI va Next.js loyihalarni Railway/VPS ga soniyalar ichida deploy qilish uchun eng samarali Dockerfile lifehacki.',
+      content: 'Oddiy python:3.12 image’i 1GB dan oshadi, ustiga gcc va build kutubxonalari qo‘shilsa container juda og‘irlashib ketadi.\n\nYechim — Multi-Stage Build: 1-bosqichda (builder) barcha paketlarni wheel yoki virtual environment’ga o‘rnatasiz, 2-bosqichda esa python:3.12-slim ichiga faqat tayyor .venv va ilova kodini ko‘chirasiz. Natija: deploy 5x tezlashadi va server xotirasi tejaladi.',
+      code: `FROM python:3.12-slim AS builder\nWORKDIR /app\nRUN python -m venv /opt/venv\nENV PATH="/opt/venv/bin:$PATH"\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\n\nFROM python:3.12-slim\nCOPY --from=builder /opt/venv /opt/venv\nENV PATH="/opt/venv/bin:$PATH"\nWORKDIR /app\nCOPY . .\nCMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]`,
+    },
+    {
+      id: 'b7',
+      category: 'Backend',
+      date: '2026-11-26',
+      readTime: '6 min',
+      title: 'PostgreSQL indekslari: sekin so‘rovni 2 sekunddan 12 millisekundga tushirish',
+      excerpt: 'EXPLAIN ANALYZE qanday o‘qiladi, qachon B-Tree, qachon Composite Index va qachon Partial Index ishlatish kerak?',
+      content: 'Jadvalda 500 000 qator bo‘lganda WHERE status = \'active\' AND user_id = 42 kabi so‘rov index’siz Seq Scan qiladi va butun jadvalni aylanib chiqadi.\n\nEng avval so‘rov oldiga EXPLAIN ANALYZE qo‘yib, qayerda Seq Scan ketayotganini ko‘ring. Agar doim bitta filtr (masalan is_deleted = false) ishlatilsa, Partial Index yarating — u oddiy indeksdan 3–5 barobar kam joy egallaydi va chaqmoqdek ishlaydi.',
+      code: `-- Sekin so'rovni tekshirish\nEXPLAIN ANALYZE\nSELECT * FROM bookings WHERE user_id = 42 AND status = 'confirmed';\n\n-- Tezkor Partial Composite Index\nCREATE INDEX CONCURRENTLY idx_bookings_user_confirmed\nON bookings (user_id, created_at DESC)\nWHERE status = 'confirmed';`,
+    },
+    {
+      id: 'b8',
+      category: 'Backend',
+      date: '2026-11-21',
+      readTime: '5 min',
+      title: 'FastAPI’da xavfsiz JWT Auth: Access + Refresh Token va HttpOnly Cookie',
+      excerpt: 'Tokenni localStorage’da saqlash nega XSS hujumiga ochiq va HttpOnly + SameSite=Lax cookie bilan buni qanday yopish mumkin?',
+      content: 'Ko‘p frontend loyihalarda JWT token localStorage’ga yoziladi. Lekin saytga birorta zararli JS skript (XSS) tushsa, u localStorage’dagi barcha tokenlarni osongina o‘g‘irlaydi.\n\nXavfsiz arxitektura: Access tokenni qisqa umrli (15 daqiqa) qiling, Refresh tokenni esa HttpOnly, Secure va SameSite=Lax cookie’da saqlang. Brauzer uni har so‘rovda avtomatik yuboradi, JavaScript esa unga umuman kira olmaydi.',
+      code: `response.set_cookie(\n    key="refresh_token",\n    value=refresh_jwt,\n    httponly=True,\n    secure=True,\n    samesite="lax",\n    max_age=60 * 60 * 24 * 7\n)`,
+    },
+    {
+      id: 'b9',
+      category: 'AI/ML',
+      date: '2026-11-15',
+      readTime: '5 min',
+      title: 'Structured Output (JSON Schema) bilan AI API’dan 100% barqaror javob olish',
+      excerpt: 'LLM dan “iltimos faqat JSON qaytar” deb so‘rash o‘rniga Pydantic Schema bilan qat’iy tiplangan javob olish usuli.',
+      content: 'AI bilan production servis qurganda eng ko‘p uchraydigan bug — model JSON atrofiga ```json ... ``` qo‘shib yuborishi yoki birorta kalitni tushirib qoldirishi natijasida backend crash bo‘lishidir.\n\nYechim — Structured Output: Pydantic modelini to‘g‘ridan-to‘g‘ri API schema sifatida uzatasiz. Shunda model faqat siz belgilagan maydonlar va tiplarda javob berishga majbur bo‘ladi.',
+      code: `class LeadAnalysis(BaseModel):\n    intent: Literal["project", "consulting", "spam"]\n    budget_tier: Literal["low", "medium", "high"]\n    summary: str\n\n# Model har doim aynan LeadAnalysis sxemasida javob qaytaradi`,
+    },
+    {
+      id: 'b10',
+      category: 'Lifehack',
+      date: '2026-11-10',
+      readTime: '3 min',
+      title: 'Linux terminalda 3x tezroq ishlash: fzf, ripgrep (rg) va tmux lifehacklari',
+      excerpt: 'Har kuni minglab qator kod va loglar ichidan kerakli fayl yoki buyruqni 1 soniyada topish uchun 3 ta eng zo‘r vosita.',
+      content: 'Standart grep va Ctrl+R o‘rniga zamonaviy CLI vositalarni o‘rnatsangiz, terminaldagi tezligingiz keskin oshadi:\n\n• ripgrep (rg): .gitignore ni avtomatik hurmat qiladi va katta loyihalarda grep’dan 10x tezroq qidiradi.\n• fzf: Ctrl+R bosganda barcha buyruqlar tarixidan fuzzy-search qiladi.\n• tmux: SSH uzilib qolsa ham serverdagi jarayonlar va oynalaringiz o‘chib ketmaydi.',
+      code: `# Loyiha ichida "FastAPI" so'zini 0.05 soniyada topish\nrg "FastAPI" --type py\n\n# SSH sessiyani saqlab qolish\ntmux new -s backend\n# Qayta ulanish:\ntmux attach -t backend`,
+    },
+    {
+      id: 'b11',
+      category: 'AI/ML',
+      date: '2026-11-02',
+      readTime: '6 min',
+      title: 'RAG (Retrieval-Augmented Generation): O‘z PDF va bazangiz bilan gaplashuvchi AI',
+      excerpt: 'Modelni qaytadan o‘qitmasdan (fine-tune qilmasdan) unga kompaniya hujjatlari asosida aniq javob berishni qanday o‘rgatish mumkin?',
+      content: 'Fine-tuning qimmat va yangi ma’lumot qo‘shilganda eskirib qoladi. RAG arxitekturasida esa hujjatlar kichik bo‘laklarga (chunk) bo‘linadi, embedding vektorga aylantirilib PostgreSQL (pgvector) ga saqlanadi.\n\nFoydalanuvchi savol berganda eng yaqin 4–5 ta bo‘lak topiladi va LLM’ga kontekst sifatida uzatiladi. Natija: minimal xato (hallucination) va soniyalar ichida yangilanadigan bilim bazasi.',
+      code: `-- pgvector bilan eng yaqin 5 ta hujjat bo'lagini topish\nSELECT content, 1 - (embedding <=> $1::vector) AS similarity\nFROM doc_chunks\nORDER BY embedding <=> $1::vector\nLIMIT 5;`,
+    },
+    {
+      id: 'b12',
+      category: 'Backend',
+      date: '2026-10-28',
+      readTime: '4 min',
+      title: 'Redis Caching bilan API yuklamasini 80% ga kamaytirish (FastAPI)',
+      excerpt: 'Tez-tez o‘qiladigan, lekin kam o‘zgaradigan endpointlarni (katalog, statistika, profil) Redis’da keshlash pattern’i.',
+      content: 'Har bir sahifa ochilganda PostgreSQL’ga bir xil og‘ir JOIN so‘rovini yuborish serverni tez charchatadi.\n\nCache-Aside pattern’i juda oddiy: avval Redis’dan kalit bo‘yicha tekshiring. Bor bo‘lsa — 1 ms da qaytaring; yo‘q bo‘lsa — bazadan olib, TTL (masalan 300 soniya) bilan Redis’ga yozib qo‘ying.',
+      code: `async def get_catalog_cached(redis, db):\n    cached = await redis.get("catalog:v1")\n    if cached:\n        return json.loads(cached)\n    rows = await db.fetch_catalog()\n    await redis.setex("catalog:v1", 300, json.dumps(rows))\n    return rows`,
+    },
+    {
+      id: 'b13',
+      category: 'AI/ML',
+      date: '2026-10-18',
+      readTime: '4 min',
+      title: 'ONNX Runtime: AI modellarni qimmat GPU’siz, oddiy CPU’da 4x tezlatish',
+      excerpt: 'SadoAI (Kokoro ONNX) tajribasidan: PyTorch modelini ONNX formatiga o‘tkazish va INT8 quantization orqali arzon VPS’da ishlatish.',
+      content: 'Ko‘p startaplarda GPU server oyiga $200–$500 turadi. Vaholanki, kichik va o‘rta TTS/NLP modellarini ONNX Runtime’ga o‘tkazib, INT8 quantization qilinsa, oddiy 4 vCPU serverda ham real-time (RTF < 0.3) tezlikda ishlaydi.',
+      code: `import onnxruntime as ort\n\nsess_opts = ort.SessionOptions()\nsess_opts.intra_op_num_threads = 4\nsess_opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL\nsession = ort.InferenceSession("model_int8.onnx", sess_opts, providers=["CPUExecutionProvider"])`,
+    },
+    {
+      id: 'b14',
+      category: 'Lifehack',
+      date: '2026-10-12',
+      readTime: '3 min',
+      title: 'Kod yozish tezligini oshiruvchi 6 ta VS Code / IDE lifehacki',
+      excerpt: 'Sichqonchaga tegmasdan bir nechta qatorni baravar tahrirlash, fayllar aro sakrash va refaktoring qilish sirlari.',
+      content: 'Har kuni kichik harakatlardan 30–40 daqiqa tejash mumkin:\n\n• Ctrl+D — bir xil so‘zlarni ketma-ket belgilab baravar o‘zgartirish.\n• Alt + ↑ / ↓ — qatorni yoki blokni yuqoriga/pastga ko‘chirish.\n• Ctrl+P — fayl nomini yozib darhol ochish.\n• F2 — funksiya yoki o‘zgaruvchini butun loyiha bo‘ylab xavfsiz qayta nomlash (Rename Symbol).\n• Ctrl+Shift+L — fayldagi barcha mos keluvchi so‘zlarni bir zarbda tanlash.',
+      code: `Ctrl + D         -> Keyingi mos so'zni qo'shib belgilash\nCtrl + Shift + L -> Barcha mos so'zlarni birga tanlash\nAlt + Up / Down  -> Qatorni ko'chirish\nF2               -> Butun loyihada Rename Symbol`,
+    },
+    {
+      id: 'b15',
+      category: 'DevLog',
+      date: '2026-10-05',
+      readTime: '5 min',
+      title: 'Netlify Blobs + Telegram Bot = $0 ga Serverless CMS (abbosovm.uz arxitekturasi)',
+      excerpt: 'Alohida backend server va baza sotib olmasdan, Telegram bot orqali statik saytning ma’lumotlari va rasmini jonli yangilash.',
+      content: 'Portfolio va kichik biznes saytlari uchun alohida VPS ijaraga olish shart emas. Netlify Functions + Netlify Blobs bepul tarifida JSON ma’lumotlarni soniyaning ulushlarida o‘qish va yozish mumkin.\n\nTelegram Webhook’ni /api/telegram-webhook funksiyasiga ulab, faqat o‘z Chat ID ingizga ruxsat bersangiz — telefoningizdagi Telegram’dan turib saytga maqola, loyiha, fikr va hatto yangi avatar yuklay olasiz!',
+      code: `// Telegram botdan rasm kelganda Netlify Blobs ga saqlash\nconst store = getStore('abbosov-portfolio-v4');\nawait store.setJSON('site-data', { ...data, profile: { ...profile, avatar: dataUrl } });`,
+    },
+    {
+      id: 'b16',
+      category: 'DevLog',
+      date: '2026-09-25',
+      readTime: '4 min',
+      title: 'Next.js App Router: Server va Client Componentlarni to‘g‘ri ajratish qoidalari',
+      excerpt: 'Har fayl tepasiga "use client" yozish nega saytni sekinlashtiradi va bundle hajmini 2x kamaytirish usuli.',
+      content: 'Next.js 14–16 da barcha komponentlar sukut bo‘yicha Server Component hisoblanadi. Agar sahifa boshiga "use client" qo‘yib yuborsangiz, butun daraxt brauzerga JS sifatida yuklanadi.\n\nOltin qoida: ma’lumot yuklash va SEO qismlarini Server Component’da qoldiring, "use client" ni esa faqat haqiqatan interaktiv bo‘lgan kichik tugma, modal yoki forma komponentlariga tushiring.',
+      code: `// page.tsx (Server Component — 0 KB client JS)\nexport default async function Page() {\n  const projects = await db.project.findMany();\n  return <ProjectFilterClient initialProjects={projects} />;\n}`,
+    },
   ],
 
   tools: [
@@ -422,13 +542,27 @@ const DEFAULT_DATA = {
 
 function mergeWithDefaults(parsed) {
   const src = parsed && typeof parsed === 'object' ? parsed : {};
+  const deletedBlogIds = Array.isArray(src.deletedBlogIds) ? src.deletedBlogIds : [];
+
+  let mergedBlogs;
+  if (Array.isArray(src.blogs) && src.blogs.length) {
+    const existingIds = new Set(src.blogs.map((b) => b.id));
+    const missingSeedBlogs = DEFAULT_DATA.blogs.filter(
+      (b) => !existingIds.has(b.id) && !deletedBlogIds.includes(b.id)
+    );
+    mergedBlogs = [...src.blogs, ...missingSeedBlogs];
+  } else {
+    mergedBlogs = DEFAULT_DATA.blogs.filter((b) => !deletedBlogIds.includes(b.id));
+  }
+
   return {
     profile: {
       ...DEFAULT_DATA.profile,
       ...(src.profile && typeof src.profile === 'object' ? src.profile : {}),
     },
     projects: Array.isArray(src.projects) && src.projects.length ? src.projects : DEFAULT_DATA.projects,
-    blogs: Array.isArray(src.blogs) && src.blogs.length ? src.blogs : DEFAULT_DATA.blogs,
+    blogs: mergedBlogs,
+    deletedBlogIds,
     tools: Array.isArray(src.tools) && src.tools.length ? src.tools : DEFAULT_DATA.tools,
     thoughts: Array.isArray(src.thoughts) && src.thoughts.length ? src.thoughts : DEFAULT_DATA.thoughts,
     inbox: Array.isArray(src.inbox) ? src.inbox : DEFAULT_DATA.inbox,

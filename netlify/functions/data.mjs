@@ -16,6 +16,7 @@ export default async (req) => {
       profile: data.profile || null,
       projects: data.projects || null,
       blogs: data.blogs || null,
+      deletedBlogIds: data.deletedBlogIds || [],
       tools: data.tools || null,
       thoughts: data.thoughts || null,
     };
