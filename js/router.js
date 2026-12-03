@@ -2,6 +2,8 @@
    Client-Side SPA Router
 ============================================================================ */
 
+const homePageTitle = document.title;
+
 function renderCurrentPage(instantNav = false) {
   const root = document.getElementById('page-root');
   const crumb = document.getElementById('route-crumb');
@@ -23,7 +25,7 @@ function renderCurrentPage(instantNav = false) {
   };
 
   const routeTitles = {
-    '/': 'Abbosov Muhammadjon (Muhammadjon Abbosov) — Middle Full-Stack & Python Backend Developer | abbosovm.uz',
+    '/': homePageTitle,
     '/projects': `${t('nav_projects')} — Abbosov Muhammadjon | Python, AI/ML, Web & Mobile | abbosovm.uz`,
     '/blog': 'Blog & Lifehacks — Abbosov Muhammadjon | abbosovm.uz',
     '/tools': 'Tools & Stack — Abbosov Muhammadjon | Python, FastAPI, Next.js | abbosovm.uz',
