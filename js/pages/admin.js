@@ -618,6 +618,7 @@ function handleSaveProject(e) {
 
 function deleteProject(id) {
   appData.projects = appData.projects.filter((p) => p.id !== id);
+  appData.deletedProjectIds = Array.from(new Set([...(appData.deletedProjectIds || []), id]));
   saveData();
   showToast('Loyiha o‘chirildi');
   renderCurrentPage(true);

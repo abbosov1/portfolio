@@ -13,6 +13,103 @@ const DEFAULT_DATA = {
 
   projects: [
     {
+      id: 'bigsummarizer',
+      featured: true,
+      category: 'AI/ML',
+      name: 'BigSummarizer — Open-Source Document Intelligence',
+      repo: 'https://github.com/abbosov1/BigSummarizer',
+      status: 'Open-Source • Active',
+      badge: 'Local AI • RAG & PEFT',
+      summary: {
+        uz: '100% ochiq kodli va lokal ishlaydigan AI Document Intelligence platformasi: yuzlab sahifali hujjatlarni xulosalash, solishtirish va RAG savol-javob tizimi.',
+        en: '100% open-source, self-hosted AI Document Intelligence platform turning hundreds of pages into source-grounded summaries, multi-document comparisons, and local RAG Q&A.',
+      },
+      details: {
+        uz: 'Modellar va datasetlar lokal keshlangach, butun AI pipeline internetsiz ham ishlaydi. Benchmark-driven yondashuv: ochiq og‘irlikli modellar avval baholanadi, LoRA/PEFT fine-tuning esa faqat tasdiqlangan metrika oshgandagina qabul qilinadi. Argon2id autentifikatsiya, foydalanuvchi darajasidagi izolyatsiya, magic-byte tekshiruv, SSRF va RAG prompt-injection himoyasi, PostgreSQL 16 + pgvector, Valkey, Caddy, Prometheus/Grafana va OpenTelemetry bilan to‘liq Docker monorepo.',
+        en: 'Offline-capable once models and datasets are cached locally. Follows a benchmark-driven ML workflow where LoRA/PEFT fine-tuning is accepted only on verified metric gains. Built as a containerized monorepo with Next.js, FastAPI, PyTorch, Hugging Face Transformers, PostgreSQL 16 + pgvector, Valkey, Caddy, Prometheus/Grafana, OpenTelemetry, Argon2id auth, and RAG prompt-injection defenses.',
+      },
+      stack: ['Next.js', 'FastAPI', 'PyTorch', 'Transformers', 'pgvector', 'Docker'],
+      metric: '100% Local AI',
+    },
+    {
+      id: 'uzbek-sentiment-intelligence',
+      featured: true,
+      category: 'AI/ML',
+      name: 'Uzbek Sentiment Intelligence',
+      repo: 'https://github.com/abbosov1/uzbek-sentiment-intelligence',
+      siteUrl: 'https://abbosov-uzbek-sentiment-intelligence.static.hf.space/',
+      status: 'Live Demo + Platform',
+      badge: 'Uzbek NLP • Live HF',
+      summary: {
+        uz: 'O‘zbekcha mijoz sharhlarini ijobiy, salbiy va neytral guruhlarga ajratuvchi NLP platformasi: brauzerda ishlaydigan bepul jonli demo hamda CSV/Excel/PDF eksportli to‘liq Docker tizimi.',
+        en: 'Uzbek customer review sentiment analysis platform classifying positive, negative, and neutral feedback with a live zero-cost browser demo on Hugging Face Spaces and a full multi-workspace Docker stack.',
+      },
+      details: {
+        uz: '656 515 ta yozuv audit qilinib, 379 321+ korpus yozuvida o‘qitilgan usi-cpu-v002 modeli ichki testda 86.73% accuracy va 0.832 Macro F1 natija beradi. Ommaviy demo to‘g‘ridan-to‘g‘ri brauzerda ishlaydi, to‘liq platforma esa Next.js, FastAPI, PostgreSQL va Redis asosida workspace rollari (owner/analyst/viewer), dataset versiyalash, human-in-the-loop tuzatish, bekor qilish/qayta urinish va CSV/XLSX/PDF hisobotlarni qo‘llab-quvvatlaydi.',
+        en: 'Audited 656,515 records and trained the production usi-cpu-v002 CPU model on 379,321+ corpus entries, achieving 86.73% accuracy and 0.832 Macro F1 on internal evaluation. Ships both a standalone browser demo on Hugging Face Spaces and a full Next.js + FastAPI + PostgreSQL + Redis platform with RBAC workspaces, human-in-the-loop corrections, resumable batch workers, and CSV/XLSX/PDF exports.',
+      },
+      stack: ['Python', 'FastAPI', 'Next.js', 'TypeScript', 'PostgreSQL', 'Redis'],
+      metric: '86.7% Acc • Live',
+    },
+    {
+      id: 'tashkent-real-estate',
+      featured: true,
+      category: 'AI/ML',
+      name: 'Tashkent Real Estate Price Prediction',
+      repo: 'https://github.com/abbosov1/tashkent-real-estate-price-predict',
+      status: 'End-to-End ML',
+      badge: 'CatBoost • Conformal ML',
+      summary: {
+        uz: 'Toshkentning barcha 12 tumani bo‘yicha ko‘chmas mulk narxini USD/UZS da bashorat qiluvchi, 80%/90% ishonch oralig‘i va TreeSHAP tushuntirishini beruvchi end-to-end ML tizimi.',
+        en: 'End-to-end ML valuation system for Tashkent residential properties across all 12 districts with CatBoost, locally-adaptive split conformal prediction intervals, and exact TreeSHAP explainability.',
+      },
+      details: {
+        uz: '9 ta portal huquqiy audit qilinib, Realt24.uz, Tashkent Etagi va Markaziy Bank (CBU) rasmiy kursi asosida 3 133 ta toza e’lon yig‘ildi. Fazoviy deduplikatsiya, 27 ta leakage-free xususiyat, StratifiedGroupKFold va Optuna bilan sozlangan CatBoost Regressor (Val MAPE 9.96%, Locked Test MedAE $6,097, ±15% ichida 76.7%). Split Conformal Prediction 80%/90% narx oralig‘ini, TreeSHAP har bir omil ta’sirini ko‘rsatadi; FastAPI REST API va 5 sahifali Streamlit + MapLibre ilovasida ishlaydi.',
+        en: 'Legally audited 9 Uzbek portals and built a 3,133-listing cleaned dataset from Realt24.uz, Tashkent Etagi, and daily CBU USD/UZS rates with spatial deduplication and 27 leakage-free features. Tuned CatBoost Regressor achieves 9.96% Val MAPE and 76.7% within ±15% on the locked test set, paired with calibrated 80%/90% conformal intervals, TreeSHAP attributions, a FastAPI backend, and a 5-page Streamlit + MapLibre dashboard.',
+      },
+      stack: ['Python', 'CatBoost', 'TreeSHAP', 'FastAPI', 'Streamlit', 'Docker'],
+      metric: '9.96% Val MAPE',
+    },
+    {
+      id: 'ibodat-hamrohi',
+      featured: true,
+      category: 'Mobile',
+      name: 'Ibodat Hamrohi — Offline Islamic Companion',
+      privateRepo: true,
+      status: 'v0.3.0 • Offline',
+      badge: 'React Native • Expo 54',
+      summary: {
+        uz: 'O‘zbek tilidagi 100% oflayn mobil ilova (Android/iOS + brauzer): 604 sahifalik rangli Mushaf, namoz vaqtlari, Qibla kompasi, 99 ism, tajvid audiosi, hadislar va tizim vidjetlari.',
+        en: '100% offline Uzbek Islamic companion app for Android, iOS, and browser built with React Native, Expo SDK 54, TypeScript, and embedded SQLite — featuring a 604-page Mushaf, prayer timetables, Qibla, and native widgets.',
+      },
+      details: {
+        uz: 'Birinchi ochilishda ichki SQLite bazasini qurilmaga ko‘chiradi va internetsiz ishlaydi. 83 668 ta glif hududi bilan 604 sahifalik Mushafda oyat ustiga bosib tarjima, izoh, qayd va xatcho‘p qo‘yish, kirill/lotin qidiruv, Islom.uz 2026 bo‘yicha 13 shahar namoz jadvali va Hanafiy kalibratsiya (maksimal farq 1 daqiqa), 99 ism yodlash kartochkalari, qazo/tasbeh kundaligi, Android & iOS WidgetKit vidjetlari hamda iOS 26 Liquid Glass boshqaruv elementlari mavjud.',
+        en: 'Ships an embedded SQLite database for full offline operation across 604 Mushaf pages with 83,668 glyph hit-regions for tap-to-translate, bookmarks, and notes. Includes Cyrillic/Latin search, 2026 Islom.uz prayer timetables for 13 Uzbekistan cities with Hanafi calibration, Qibla compass, 99 Names spaced cards, Tajweed audio, Hadith, Android/iOS WidgetKit widgets, and iOS 26 Liquid Glass controls.',
+      },
+      stack: ['React Native', 'Expo SDK 54', 'TypeScript', 'SQLite', 'WidgetKit', 'Swift'],
+      metric: '604-Page Mushaf',
+    },
+    {
+      id: 'semantic-faq-search',
+      featured: false,
+      category: 'AI/ML',
+      name: 'Semantic FAQ Search — Browser NLP',
+      repo: 'https://huggingface.co/spaces/abbosov/NLP',
+      siteUrl: 'https://abbosov-nlp.static.hf.space/',
+      status: 'Live HF Space',
+      badge: 'MiniLM • In-Browser AI',
+      summary: {
+        uz: 'all-MiniLM-L6-v2 modeli asosida 100% brauzerda ishlaydigan semantik FAQ qidiruv tizimi — serversiz, Hugging Face Spaces’da jonli demo.',
+        en: '100% in-browser semantic FAQ search powered by all-MiniLM-L6-v2 embeddings, deployed as a live static demo on Hugging Face Spaces.',
+      },
+      details: {
+        uz: 'Oldindan hisoblangan FAQ embeddinglari (faq_embeddings.json) va brauzer ichidagi Transformers inference orqali foydalanuvchi savoliga ma’no jihatidan eng yaqin javoblarni topib beradi. Hech qanday backend server talab qilmaydi va Hugging Face Spaces’da doimiy ishlaydi.',
+        en: 'Matches user queries by semantic meaning against precomputed FAQ embeddings right inside the browser without requiring a backend server, hosted live on Hugging Face Spaces.',
+      },
+      stack: ['JavaScript', 'all-MiniLM-L6-v2', 'Embeddings', 'Transformers.js', 'HF Spaces'],
+      metric: 'Live HF Demo',
+    },
+    {
       id: 'abduqodir-ai-portfolio',
       featured: true,
       category: 'Web',
@@ -341,11 +438,75 @@ const DEFAULT_DATA = {
         en: 'Serves as the public developer landing card on github.com/abbosov1.',
       },
       stack: ['Markdown', 'GitHub Actions', 'Profile Stats'],
-      metric: '17 Public Repos',
+      metric: '20+ Repos',
     },
   ],
 
   blogs: [
+    {
+      id: 'b_bigsummarizer',
+      en: {
+        title: "BigSummarizer: Building a 100% open-source local Document Intelligence platform",
+        excerpt: "How we architected an offline-capable summarization, multi-document comparison, and RAG platform with FastAPI, Next.js, PyTorch, pgvector, and benchmark-gated LoRA.",
+        content: "Most document AI tools rely on external cloud services, which creates privacy and control risks for sensitive files. BigSummarizer was designed from day one to run completely self-hosted on your own infrastructure.\n\nOnce open-weight models and datasets are cached locally, the entire pipeline — document parsing, chunking, summarization, embeddings, and RAG Q&A — runs offline on your own hardware.\n\nKey architectural choices in the monorepo:\n• Modular FastAPI + Next.js stack: Next.js + TypeScript + shadcn/ui on the frontend, async FastAPI + SQLAlchemy + Alembic on the backend, and PostgreSQL 16 + pgvector + Valkey for vector search and caching.\n• Benchmark-driven AI: pretrained open-weight models are benchmarked first; LoRA/PEFT fine-tuning is only promoted when verified metrics improve.\n• Security & observability by default: Argon2id password hashing, user-level data isolation, magic-byte file verification, SSRF & RAG prompt-injection defenses, plus Caddy, Prometheus, Grafana, and OpenTelemetry in Docker Compose.",
+        code: `# Benchmark-gated PEFT/LoRA promotion check\nif eval_metrics["rougeL"] > baseline["rougeL"] and eval_metrics["faithfulness"] >= baseline["faithfulness"]:\n    registry.promote_adapter(adapter_path, stage="production")\nelse:\n    logger.info("Keeping pretrained baseline — fine-tuned adapter did not beat benchmark")`,
+      },
+      category: 'AI/ML',
+      date: '2026-12-14',
+      readTime: '6 min',
+      title: 'BigSummarizer: 100% ochiq kodli lokal Document Intelligence platformasi',
+      excerpt: 'Yuzlab sahifali hujjatlarni xulosalash, solishtirish va RAG savol-javobini FastAPI, Next.js, PyTorch va pgvector bilan internetsiz ishlash darajasida qurish.',
+      content: 'Ko‘pchilik hujjat tahlili AI vositalari tashqi bulut servislariga bog‘langan — bu esa maxfiy hujjatlar uchun xavfsizlik va nazorat muammosini keltirib chiqaradi. BigSummarizer birinchi kundan to‘liq self-hosted va mustaqil ishlash tamoyili asosida qurildi.\n\nOchiq og‘irlikli modellar va datasetlar bir marta lokal keshlangach, butun AI pipeline — hujjatni parslash, bo‘laklash (chunking), xulosalash, embedding va RAG savol-javob — internetsiz ham ishlaydi.\n\nMonorepo arxitekturasidagi asosiy qarorlar:\n• Next.js + FastAPI + pgvector: frontendda Next.js, TypeScript va shadcn/ui; backendda asinxron FastAPI, SQLAlchemy va Alembic; ma’lumotlar qatlamida PostgreSQL 16 + pgvector va Valkey.\n• Benchmark-driven AI: avval tayyor ochiq modellar benchmark qilinadi, LoRA/PEFT fine-tuning esa faqat tasdiqlangan metrika yaxshilangandagina qabul qilinadi.\n• Xavfsizlik va kuzatuv: Argon2id parol xeshlash, foydalanuvchi darajasidagi izolyatsiya, fayllarni magic-byte bo‘yicha tekshirish, SSRF hamda RAG prompt-injection himoyasi, Docker Compose ichida Caddy, Prometheus, Grafana va OpenTelemetry.',
+      code: `# Benchmark orqali LoRA/PEFT adapterni tasdiqlash\nif eval_metrics["rougeL"] > baseline["rougeL"] and eval_metrics["faithfulness"] >= baseline["faithfulness"]:\n    registry.promote_adapter(adapter_path, stage="production")\nelse:\n    logger.info("Baseline saqlab qolindi — yangi adapter benchmarkdan o'ta olmadi")`,
+    },
+    {
+      id: 'b_uzbek_sentiment',
+      en: {
+        title: "Uzbek Sentiment Intelligence: Training an 86.7% accuracy Uzbek review model and shipping a browser demo",
+        excerpt: "Auditing 656,515 records, improving Macro F1 on Uzbek customer reviews, handling sarcasm with human-in-the-loop review, and deploying on Hugging Face Spaces + Docker.",
+        content: "Analyzing Uzbek customer reviews is challenging because real-world feedback mixes Latin and Cyrillic scripts, informal phrasing, sarcasm, and negation. For Uzbek Sentiment Intelligence, we audited 656,515 records across two sources and trained the production CPU model (usi-cpu-v002) on 379,321 corpus records plus 378 targeted training examples.\n\nOn the 3,000-sample internal test set, the model reached 86.73% accuracy and 0.832 Macro F1 (up from 0.821). Equally important, we tested on an out-of-domain 1,800-review restaurant and healthcare benchmark (0.588 Macro F1), documenting where the model over-predicts positive labels and where human review is essential.\n\nTo make the project immediately usable, we shipped two modes:\n• Zero-cost public browser demo on Hugging Face Spaces (abbosov-uzbek-sentiment-intelligence.static.hf.space): runs inference right in the browser with CSV/Excel import and export even when our server is offline.\n• Full Dockerized platform (Next.js + FastAPI + PostgreSQL + Redis): multi-workspace RBAC (owner/analyst/viewer), dataset versioning, resumable/cancellable batch workers, human-in-the-loop corrections, and PDF/CSV/XLSX reporting.",
+        code: `# Batch inference worker with cancellation checkpoint\nfor idx, row in enumerate(dataset_rows):\n    if await redis.get(f"job:{job_id}:cancelled"):\n        await save_partial_results(job_id, results)\n        return {"status": "cancelled", "processed": idx}\n    pred = model.predict_proba(row["text"])\n    results.append({"row": idx, "label": pred.label, "confidence": pred.score})`,
+      },
+      category: 'AI/ML',
+      date: '2026-12-13',
+      readTime: '6 min',
+      title: 'Uzbek Sentiment Intelligence: 86.7% aniqlikdagi o‘zbekcha sharh tahlili modeli va jonli demo',
+      excerpt: '656 mingdan ortiq yozuvni audit qilish, Macro F1 ni oshirish, kinoya va inkorli sharhlarda human-in-the-loop tekshiruvi hamda Hugging Face Spaces + Docker deploy tajribasi.',
+      content: 'O‘zbek tilidagi mijoz sharhlarini tahlil qilishda lotin-kirill aralashuvi, norasmiy uslub, kinoya va inkorli gaplar katta qiyinchilik tug‘diradi. Uzbek Sentiment Intelligence loyihasida ikki manbadan 656 515 ta yozuv tekshirildi va production CPU modeli (usi-cpu-v002) 379 321 ta korpus yozuvi hamda 378 ta maqsadli misol asosida o‘qitildi.\n\nNatijada 3 000 ta ichki test misolida 86.73% accuracy va 0.832 Macro F1 (avvalgi 0.821 dan o‘sish) olindi. Bundan tashqari, restoran va tibbiy xizmatga oid 1 800 ta tashqi misolda ham tekshirilib (0.588 Macro F1), kinoya va inkorli matnlarda inson tuzatishi (human-in-the-loop) uchun alohida ish oqimi yaratildi.\n\nLoyiha ikki rejimda ishlaydi:\n• Hugging Face Spaces’dagi bepul brauzer demosi (abbosov-uzbek-sentiment-intelligence.static.hf.space): server o‘chiq bo‘lganda ham brauzerning o‘zida yakka matn va CSV/Excel fayllarni tahlil qilib beradi.\n• To‘liq Docker platforma (Next.js + FastAPI + PostgreSQL + Redis): owner/analyst/viewer rollari, dataset versiyalari, tahlilni bekor qilib tayyor qismini saqlash, inson tuzatishi va CSV/XLSX/PDF eksport.',
+      code: `# Tahlilni o'rtada bekor qilish va tayyor qatorlarni saqlash\nfor idx, row in enumerate(dataset_rows):\n    if await redis.get(f"job:{job_id}:cancelled"):\n        await save_partial_results(job_id, results)\n        return {"status": "cancelled", "processed": idx}\n    pred = model.predict_proba(row["text"])\n    results.append({"row": idx, "label": pred.label, "confidence": pred.score})`,
+    },
+    {
+      id: 'b_ibodat_hamrohi',
+      en: {
+        title: "Ibodat Hamrohi v0.3.0: Engineering a 100% offline 604-page Mushaf app in React Native & Expo 54",
+        excerpt: "Bundling SQLite databases, mapping 83,668 glyph hit-regions for tap-to-translate, calibrating prayer times for 13 Uzbekistan cities, and adding iOS 26 Liquid Glass & WidgetKit.",
+        content: "Building a religious companion app for daily use means one thing above all: it must work reliably without an internet connection. Ibodat Hamrohi v0.3.0 is built with React Native, Expo SDK 54, TypeScript, and two local SQLite databases — read-only static_content.db for Quran, translations, Hadith, and timetables, and user_data.db for bookmarks, notes, and worship logs.\n\nSome of the most interesting engineering details:\n• 604-page interactive Mushaf: day and night color pages share exact geometry, with 83,668 glyph records merged into ayah tap-regions so users can tap any verse for Uzbek translation, notes, or bookmarks.\n• Prayer timetable calibration: combines the 2026 Islom.uz schedules for Tashkent and 12 other Uzbekistan cities with seasonal Hanafi angle calibration in the adhan engine (max 1-minute deviation across 4,745 city-days).\n• Native polish & browser bundle: Android and iOS home/lock-screen widgets (WidgetKit), iOS 26 Liquid Glass controls with reduced-transparency fallbacks, plus a standalone offline HTML browser build.",
+        code: `// Merge glyph boxes into ayah tap-regions for a 604-page Mushaf\nfunction hitTestAyah(pageRegions: AyahRegion[], x: number, y: number) {\n  return pageRegions.find(\n    (r) => x >= r.minX && x <= r.maxX && y >= r.minY && y <= r.maxY\n  ) ?? null;\n}`,
+      },
+      category: 'DevLog',
+      date: '2026-12-08',
+      readTime: '5 min',
+      title: 'Ibodat Hamrohi v0.3.0: React Native va Expo 54’da 100% oflayn 604 sahifalik Mushaf ilovasi',
+      excerpt: 'Ichki SQLite bazalari, 83 668 ta glif hududi orqali oyat tanlash, 13 shahar namoz vaqti kalibratsiyasi, WidgetKit va iOS 26 Liquid Glass tajribasi.',
+      content: 'Kundalik ishlatiladigan ilovada eng muhim talab — internet o‘chirilganda ham bir soniyada ochilishi va to‘liq ishlashidir. Ibodat Hamrohi v0.3.0 React Native, Expo SDK 54 va TypeScript asosida ikkita lokal SQLite bazasi bilan qurildi: o‘qish rejimida ochiladigan static_content.db va foydalanuvchi qaydlari uchun user_data.db.\n\nLoyihadagi eng qiziqarli muhandislik yechimlari:\n• 604 sahifalik interaktiv Mushaf: kunduzgi va tungi sahifalar bir xil geometriyada, 83 668 ta glif yozuvi satr va oyat bo‘yicha birlashtirilgan — istalgan oyat ustiga bosib o‘zbekcha tarjima, izoh, xatcho‘p yoki qayd qo‘shish mumkin.\n• 13 shahar namoz vaqtlari kalibratsiyasi: Islom.uz 2026 jadvali hamda Hanafiy hisobida mavsumiy burchaklar moslashtirildi (4 745 shahar-kun bo‘yicha eng katta tafovut 1 daqiqa).\n• Native vidjetlar va Liquid Glass: Android/iOS bosh va qulf ekrani vidjetlari (WidgetKit), iOS 26 Liquid Glass tugmalari hamda kompyuterda internetsiz ochiladigan brauzer talqini.',
+      code: `// 604 sahifalik Mushafda bosilgan koordinata bo'yicha oyatni topish\nfunction hitTestAyah(pageRegions: AyahRegion[], x: number, y: number) {\n  return pageRegions.find(\n    (r) => x >= r.minX && x <= r.maxX && y >= r.minY && y <= r.maxY\n  ) ?? null;\n}`,
+    },
+    {
+      id: 'b_tashkent_realestate',
+      en: {
+        title: "Tashkent Real Estate Price Prediction: CatBoost, Conformal Intervals, and TreeSHAP across 12 districts",
+        excerpt: "How we audited 9 Uzbek portals, deduplicated multi-agency listings, built 27 leakage-free features, and calibrated 80%/90% price intervals in FastAPI + Streamlit.",
+        content: "Predicting real estate prices in Tashkent is far more than fitting a regressor to scraped CSVs. Listings mix USD and UZS currencies, agencies repost the same apartment multiple times, and buyers need an honest price range rather than a single overconfident number.\n\nWe started with a strict legal audit of 9 portals and collected 3,742 raw listings from permitted sources (Realt24.uz and Tashkent Etagi) alongside daily Central Bank of Uzbekistan (CBU) USD/UZS rates. Connected-component spatial deduplication removed identical copies and grouped relistings into 2,632 unique property clusters so StratifiedGroupKFold had zero group leakage between train, validation, and locked test splits.\n\nResults on our tuned CatBoost Regressor (v1.1.0, 27 leakage-free features):\n• Validation MAPE: 9.96% ($14,256 MAE) | Locked Test: MedAE $6,097, 76.7% within ±15%.\n• Locally-Adaptive Split Conformal Prediction: 88.98% empirical coverage at the 90% target on untouched test data.\n• Exact TreeSHAP explainability exposed via FastAPI (/predict, /predict/batch) and a 5-page Streamlit + MapLibre dashboard.",
+        code: `# Locally-adaptive split conformal prediction interval\nlog_pred = model.predict(X_input)[0]\nsigma = local_scale_estimator.predict(X_input)[0]\nlow_usd = np.expm1(log_pred - q_alpha * sigma)\nhigh_usd = np.expm1(log_pred + q_alpha * sigma)`,
+      },
+      category: 'AI/ML',
+      date: '2026-12-07',
+      readTime: '6 min',
+      title: 'Toshkent ko‘chmas mulk narxini bashorat qilish: CatBoost, Conformal Intervals va TreeSHAP',
+      excerpt: '9 ta portalni huquqiy audit qilish, takroriy e’lonlarni fazoviy klasterlash, 27 ta leakage-free xususiyat va FastAPI + Streamlit’da 80%/90% narx oralig‘ini chiqarish.',
+      content: 'Toshkentdagi uy-joy narxlarini bashorat qilish shunchaki CSV yuklab model o‘qitish emas: portallarda narxlar USD va UZS da aralash keladi, agentliklar bitta uyni qayta-qayta joylaydi, xaridor esa bitta quruq raqam emas — ishonchli narx oralig‘ini ko‘rishni xohlaydi.\n\nAvval 9 ta portalning robots.txt va foydalanish shartlari audit qilindi, ruxsat etilgan manbalardan (Realt24.uz, Tashkent Etagi va Markaziy Bankning kunlik USD/UZS kursi) 3 742 ta e’lon yig‘ildi. Fazoviy deduplikatsiya yordamida nusxalar tozalanib, takroriy e’lonlar 2 632 ta property_group_id klasteriga birlashtirildi — shu sababli StratifiedGroupKFold da train/val/test o‘rtasida nol ma’lumot sizishi (zero leakage) ta’minlandi.\n\n27 ta xususiyat va Optuna bilan sozlangan CatBoost Regressor (v1.1.0) natijalari:\n• Validation MAPE: 9.96% | Locked Test: MedAE $6,097 va 76.7% uy-joy ±15% aniqlik ichida.\n• Locally-Adaptive Split Conformal Prediction: 90% maqsadli intervalda test to‘plamida 88.98% real qamrov.\n• TreeSHAP tushuntirishlari FastAPI (/predict, /predict/batch) hamda 5 sahifali Streamlit + MapLibre ilovasida ishlaydi.',
+      code: `# Locally-adaptive split conformal narx oralig'i\nlog_pred = model.predict(X_input)[0]\nsigma = local_scale_estimator.predict(X_input)[0]\nlow_usd = np.expm1(log_pred - q_alpha * sigma)\nhigh_usd = np.expm1(log_pred + q_alpha * sigma)`,
+    },
     {
       id: 'b_abduqodir_client',
       en: {
@@ -695,6 +856,18 @@ function mergeBlogTranslation(blog) {
 function mergeWithDefaults(parsed) {
   const src = parsed && typeof parsed === 'object' ? parsed : {};
   const deletedBlogIds = Array.isArray(src.deletedBlogIds) ? src.deletedBlogIds : [];
+  const deletedProjectIds = Array.isArray(src.deletedProjectIds) ? src.deletedProjectIds : [];
+
+  let mergedProjects;
+  if (Array.isArray(src.projects) && src.projects.length) {
+    const existingProjectIds = new Set(src.projects.map((p) => p.id));
+    const missingSeedProjects = DEFAULT_DATA.projects.filter(
+      (p) => !existingProjectIds.has(p.id) && !deletedProjectIds.includes(p.id)
+    );
+    mergedProjects = [...missingSeedProjects, ...src.projects.map(mergeProjectLinks)];
+  } else {
+    mergedProjects = DEFAULT_DATA.projects.filter((p) => !deletedProjectIds.includes(p.id));
+  }
 
   let mergedBlogs;
   if (Array.isArray(src.blogs) && src.blogs.length) {
@@ -702,7 +875,7 @@ function mergeWithDefaults(parsed) {
     const missingSeedBlogs = DEFAULT_DATA.blogs.filter(
       (b) => !existingIds.has(b.id) && !deletedBlogIds.includes(b.id)
     );
-    mergedBlogs = [...src.blogs.map(mergeBlogTranslation), ...missingSeedBlogs];
+    mergedBlogs = [...missingSeedBlogs, ...src.blogs.map(mergeBlogTranslation)];
   } else {
     mergedBlogs = DEFAULT_DATA.blogs.filter((b) => !deletedBlogIds.includes(b.id));
   }
@@ -712,7 +885,8 @@ function mergeWithDefaults(parsed) {
       ...DEFAULT_DATA.profile,
       ...(src.profile && typeof src.profile === 'object' ? src.profile : {}),
     },
-    projects: Array.isArray(src.projects) && src.projects.length ? src.projects.map(mergeProjectLinks) : DEFAULT_DATA.projects,
+    projects: mergedProjects,
+    deletedProjectIds,
     blogs: mergedBlogs,
     deletedBlogIds,
     tools: Array.isArray(src.tools) && src.tools.length ? src.tools : DEFAULT_DATA.tools,

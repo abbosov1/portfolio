@@ -15,6 +15,7 @@ export default async (req) => {
     const publicData = {
       profile: data.profile || null,
       projects: data.projects || null,
+      deletedProjectIds: data.deletedProjectIds || [],
       blogs: data.blogs || null,
       deletedBlogIds: data.deletedBlogIds || [],
       tools: data.tools || null,
