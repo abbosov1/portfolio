@@ -46,6 +46,7 @@ function openBlogDetail(id) {
   const modal = document.getElementById('detail-modal');
   const body = document.getElementById('detail-modal-body');
   const code = blogText(b, 'code');
+  const project = b.projectId && appData.projects.find((item) => item.id === b.projectId);
 
   body.innerHTML = `
     <div class="space-y-4">
@@ -55,6 +56,7 @@ function openBlogDetail(id) {
       </div>
       <h2 class="font-display font-extrabold text-2xl text-white leading-snug">${escapeHTML(blogText(b, 'title'))}</h2>
       <div class="text-sm text-zinc-300 leading-relaxed whitespace-pre-line">${escapeHTML(blogText(b, 'content'))}</div>
+      ${project ? renderProjectLinks(project) : ''}
       ${
         code
           ? `

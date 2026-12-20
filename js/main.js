@@ -14,6 +14,11 @@ function cycleTheme() {
   setTheme(next);
 }
 
+function publicSection() {
+  const hash = window.location.hash.toLowerCase();
+  return ['#projects', '#blog'].includes(hash) ? '/' + hash.slice(1) : null;
+}
+
 function checkAdminHash() {
   const hash = (window.location.hash || '').toLowerCase();
   return hash === '#admin' || hash === '#/admin';
@@ -22,6 +27,8 @@ function checkAdminHash() {
 document.addEventListener('DOMContentLoaded', () => {
   if (checkAdminHash()) {
     currentRoute = '/admin';
+  } else if (publicSection()) {
+    currentRoute = publicSection();
   }
 
   buildPersistentNavs();
@@ -35,6 +42,8 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('hashchange', () => {
     if (checkAdminHash() && currentRoute !== '/admin') {
       navigateTo('/admin');
+    } else if (publicSection() && currentRoute !== publicSection()) {
+      navigateTo(publicSection());
     }
   });
 

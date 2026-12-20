@@ -13,11 +13,38 @@ const DEFAULT_DATA = {
 
   projects: [
     {
+      "id": "uzbeksearch",
+      "featured": true,
+      "category": "AI/ML",
+      "name": "UzbekSearch",
+      "repo": "https://github.com/abbosov1/UzbekSearch",
+      "siteUrl": "https://abbosov-uzbeksearch.static.hf.space/",
+      "status": "Live demo",
+      "badge": "Multilingual search",
+      "summary": {
+        "uz": "2 260 ta mahsulotni o‘zbek lotin, kirill va rus tilida qidirish. “300 minggacha simsiz quloqchin” so‘rovidagi narx natijalarni saralashdan oldin tekshiriladi.",
+        "en": "Search 2,260 products in Uzbek Latin, Uzbek Cyrillic or Russian. A query like “300 minggacha simsiz quloqchin” applies a price ceiling before ranking."
+      },
+      "details": {
+        "uz": "Python API belgilar o‘xshashligini multilingual E5 bilan birlashtiradi. 240 ta sinov so‘rovida sarlavha bo‘yicha avtomatik baholangan NDCG@10 0,391 dan 0,873 gacha ko‘tarildi. Odamlar bahosi hali olinmagan. Ochiq demoda tezkor qidiruv va brauzerda ishlaydigan E5 mavjud.",
+        "en": "The Python API combines character similarity with multilingual E5 and reranks candidates. On 240 queries, NDCG@10 rose from 0.391 to 0.873 with automatic title-based labels. Human judgments are pending. Try the lightweight ranker or enable E5 in your browser."
+      },
+      "stack": [
+        "Python",
+        "FastAPI",
+        "ONNX Runtime",
+        "E5",
+        "scikit-learn"
+      ],
+      "metric": "2,260 products"
+    },
+    {
       id: 'bigsummarizer',
       featured: true,
       category: 'AI/ML',
       name: 'BigSummarizer — Open-Source Document Intelligence',
       repo: 'https://github.com/abbosov1/BigSummarizer',
+      siteUrl: 'https://abbosov-bigsummarizer.static.hf.space/',
       status: 'Open-Source • Active',
       badge: 'Local AI • RAG & PEFT',
       summary: {
@@ -136,6 +163,7 @@ const DEFAULT_DATA = {
       category: 'AI/ML',
       name: 'SadoAI — Multilingual AI Voice Studio',
       repo: 'https://github.com/abbosov1/SadoAI',
+      siteUrl: 'https://abbosov-sadoai.static.hf.space/',
       status: 'Production / Active',
       badge: 'Voice AI • TTS & Cloning',
       summary: {
@@ -444,6 +472,23 @@ const DEFAULT_DATA = {
   ],
 
   blogs: [
+    {
+      "id": "b_uzbeksearch",
+      "projectId": "uzbeksearch",
+      "category": "AI/ML",
+      "date": "2026-12-20",
+      "readTime": "2 min",
+      "title": "UzbekSearch qanday qilib “300 minggacha”ni tushunadi?",
+      "excerpt": "Bir xaridni uch xil yozuvda qidirdim. Narxni qachon filtrlash kerak va nega yuqori NDCG ham xaridorning fikrini aytib bermaydi?",
+      "content": "Xaridor “300 minggacha simsiz quloqchin” deb yozadi. Birinchi natija 450 ming so‘mlik ajoyib quloqchin bo‘lsa, qidiruv baribir uning talabini buzdi. Shu sababli UzbekSearch narx chegarasini alohida ajratadi. 300 mingdan qimmat mahsulotlar saralashga kirmaydi. “JBL 760NC”dagi 760 esa model nomida qoladi.\n\nBitta niyat, uch xil yozuv\n\n“Симсиз қулоқчин”, “беспроводные наушники” va “simsiz quloqchin” bitta xaridga olib borishi kerak. Avval so‘zlar bo‘yicha TF-IDF qidiruvini sinadim. Keyin transliteratsiya, lug‘at, yozuv xatolariga chidamli belgilar ketma-ketligi va multilingual E5 vektorlarini birlashtirdim. Oxirgi bosqichda dastlabki 70 nomzodning sarlavhasida so‘rovdagi nechta muhim so‘z borligini hisobladim.\n\nNatijani qanday o‘lchadim?\n\n2026-yil oktabrdagi 2 260 ta mahsulot uchun 40 ta xarid niyatini oltitadan shaklda yozdim. Python versiyasida yuqoridagi natijalarga ko‘proq vazn beradigan NDCG@10 ko‘rsatkichi oddiy qidiruvda 0,391, E5 bilan 0,476, gibrid qidiruvda 0,847, qayta saralashdan keyin esa 0,873 bo‘ldi.\n\nBu tajribaning zaif nuqtasi bor. Moslikni mahsulot sarlavhasi va narx bo‘yicha avtomatik belgiladim. Bu qoidalar qidiruv lug‘ati bilan kesishadi. Masalan, quloqchin g‘ilofining nomida “quloqchin” yozilgan. Keyingi sinovda baholovchilar mahsulotning o‘zini va aksessuarini ajratadi. Ularga qaysi algoritm qaysi natijani tanlagani ko‘rsatilmaydi.\n\nDemoda birinchi so‘rovni yozib, E5 rejimini yoqing va natijalar tartibini solishtiring. Brauzer yengilroq saralash algoritmini ishlatadi. Yuqoridagi o‘lchovlar Python API uchun olingan.",
+      "code": "from search import Search\n\nengine = Search()\nresult = engine.rank(\"до 300000 беспроводные наушники\")\nassert result[\"cap\"] == 300_000\nassert result[\"results\"]\nassert all(p[\"price\"] <= result[\"cap\"] for p in result[\"results\"])",
+      "en": {
+        "title": "How UzbekSearch handles a budget across languages",
+        "excerpt": "A search for wireless headphones exposes two ranking problems. A price ceiling has to hold, and a matching title can still describe the wrong product.",
+        "content": "A shopper types “300 minggacha simsiz quloqchin”, Uzbek for wireless headphones up to 300,000 UZS. If the top result costs 450,000 UZS, the search has already failed. UzbekSearch extracts the ceiling first. A number inside “JBL 760NC” stays in the model name.\n\nThree ways to ask\n\n“Симсиз қулоқчин”, “беспроводные наушники” and “simsiz quloqchin” express the same intent. I started with a word TF-IDF baseline, then combined character similarity and multilingual E5 embeddings with transliteration, a small dictionary and spelling correction. A final pass rewards the top 70 candidates for covering the important query terms.\n\nMeasuring retrieval\n\nI wrote six variants of 40 shopping intents for a catalog of 2,260 products from October 2026. NDCG@10 rewards relevant items near the top. The Python benchmark scored 0.391 for the baseline, 0.476 for E5 alone, 0.847 for hybrid retrieval and 0.873 after reranking.\n\nThere is a catch. Automatic labels depend on titles and prices, and the vocabulary overlaps with the ranker. A headphone case can mention headphones in its title. My next evaluation will ask people to distinguish products from accessories without showing them which system retrieved each item.\n\nTry the same query in both modes. The browser uses a lighter lexical ranker. The results above measure the Python implementation.",
+        "code": "from search import Search\n\nengine = Search()\nresult = engine.rank(\"до 300000 беспроводные наушники\")\nassert result[\"cap\"] == 300_000\nassert result[\"results\"]\nassert all(p[\"price\"] <= result[\"cap\"] for p in result[\"results\"])"
+      }
+    },
     {
       id: 'b_bigsummarizer',
       en: {
@@ -822,6 +867,7 @@ function mergeProjectLinks(project) {
   if (!seed) return project;
 
   const merged = { ...seed, ...project };
+  if (!merged.siteUrl && seed.siteUrl && ['bigsummarizer', 'sadoai', 'uzbeksearch'].includes(project.id)) merged.siteUrl = seed.siteUrl;
   if (project.id === 'abduqodir-ai-portfolio') {
     if (merged.name === 'abduqodir_ai — AI Video Creator Portfolio & CMS') merged.name = seed.name;
     for (const key of ['summary', 'details']) {

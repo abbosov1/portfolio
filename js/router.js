@@ -62,7 +62,9 @@ function navigateTo(path) {
     if (window.location.hash !== '#admin') {
       history.replaceState(null, '', '#admin');
     }
-  } else if (window.location.hash === '#admin' || window.location.hash === '#/admin') {
+  } else if (['/projects', '/blog'].includes(path)) {
+    history.replaceState(null, '', '#' + path.slice(1));
+  } else if (['#admin', '#/admin', '#projects', '#blog'].includes(window.location.hash.toLowerCase())) {
     history.replaceState(null, '', window.location.pathname + window.location.search);
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
