@@ -13,6 +13,33 @@ const DEFAULT_DATA = {
 
   projects: [
     {
+      "id": "ml-studio",
+      "featured": true,
+      "category": "AI/ML",
+      "name": "ML Studio",
+      "repo": "",
+      "siteUrl": "https://abbosov-ml-portfolio.static.hf.space/lab.html",
+      "status": "Live demo",
+      "badge": "Interactive experiments",
+      "summary": {
+        "uz": "O‘zbekiston shaharlarida kvartira sotuv va ijara narxini hisoblang, elektr talabi prognozini kuzating yoki telekomdagi mijozlar modelini sinang.",
+        "en": "Explore apartment sale and rent estimates in Uzbekistan, inspect an electricity demand forecast or test a telecom churn model."
+      },
+      "details": {
+        "uz": "11 ta loyiha bir sahifada. Uy narxlari va mijozlar modeli brauzerda hisoblanadi. Qolgan bo‘limlarda sinov natijalari, grafiklar va mavjud jonli demolar bor. Fayl va mikrofon bilan ishlaydigan to‘liq versiya lokal.",
+        "en": "Eleven projects in one place. Housing and churn predictions run in the browser. Other panels include test results, charts and links to available live demos. The full file and microphone workflows run locally."
+      },
+      "stack": [
+        "Python",
+        "FastAPI",
+        "scikit-learn",
+        "ONNX",
+        "MLflow",
+        "Prometheus"
+      ],
+      "metric": "11 projects"
+    },
+    {
       "id": "uzbeksearch",
       "featured": true,
       "category": "AI/ML",
@@ -472,6 +499,23 @@ const DEFAULT_DATA = {
   ],
 
   blogs: [
+    {
+      "id": "b_ml_studio",
+      "projectId": "ml-studio",
+      "category": "AI/ML",
+      "date": "2026-12-22",
+      "readTime": "2 min",
+      "title": "Bir kvartira uchun ikkita model",
+      "excerpt": "18 shahardagi sotuv va ijara e’lonlari bo‘yicha narxni hisobladim. Qaysi holatda oddiy medianani yengish qiyinroq?",
+      "content": "Toshkentda ikki xonali, maydoni 65 m² kvartira qancha turadi? Xuddi shu kvartirani bir oyga ijaraga olish qancha turadi? Ikkala savolda uy bir xil, ammo narxga ta’sir qiladigan omillar farq qilishi mumkin.\n\nShu sababli sotuv va uzoq muddatli ijara uchun ikkita modelni alohida o‘qitdim. 18 shahardan yig‘ilgan e’lonlarni takrorlardan tozalagach, 3 324 ta sotuv va 1 346 ta ijara namunasi qoldi. Model maydon, xonalar soni, qavat, bino balandligi va shaharni hisobga oladi. Sotuvda birlamchi va ikkilamchi bozorni ham ajratadi.\n\nNatijani tekshirish uchun keyinroq joylangan e’lonlarni sinovga ajratdim. Oddiy usulda shahardagi bir kvadrat metrning median narxini maydonga ko‘paytirdim. Sinovda sotuv uchun median mutlaq foiz xatosi shu usulda 15,75%, modelda 13,49% chiqdi. Ijarada bu ko‘rsatkichlar 24,44% va 20,37% bo‘ldi.\n\nBular e’lon narxlari. Yakuniy bitim summasini bilmayman. Shahar bo‘yicha 35 tadan kam namuna bo‘lsa, kalkulyator baho bermaydi. Hisobni tekshirib ko‘rish uchun ML Studio’da shaharni, qavatni yoki bozor turini almashtiring. Jadvalda har bir shaharning sinov hajmi ham ko‘rinadi.",
+      "code": "",
+      "en": {
+        "title": "Two models for one apartment",
+        "excerpt": "I compared sale and rental estimates with simple baselines across 18 cities in Uzbekistan.",
+        "content": "What would a two-room, 65 m² apartment in Tashkent cost to buy? What would the same home cost to rent for a month? The property is the same, but each market can value its features differently.\n\nI trained separate models for sales and long-term rentals. After deduplication, the sample across 18 cities contained 3,324 sale listings and 1,346 rental listings. The models use area, room count, floor, building height and city. The sale model also distinguishes new builds from resale apartments.\n\nI held out listings with later creation dates and compared the models with a simple estimate based on each city’s median price per square metre. Median absolute percentage error for sales was 15.75% for the baseline and 13.49% for the model. For rent, the figures were 24.44% and 20.37%.\n\nThese are asking prices. Final transaction amounts were unavailable. The calculator withholds an estimate when a city has fewer than 35 observations. In ML Studio, switch city, floor or market and check the number of test listings behind each reported error.",
+        "code": ""
+      }
+    },
     {
       "id": "b_uzbeksearch",
       "projectId": "uzbeksearch",
