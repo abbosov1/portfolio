@@ -1159,6 +1159,7 @@ function mergeProjectLinks(project) {
       if (digest === fingerprint) merged[key] = seed[key];
     }
   }
+  if (typeof refreshProjectSeed === 'function') refreshProjectSeed(project, merged, seed);
   if (!merged.siteUrl && seed.siteUrl && ['bigsummarizer', 'sadoai', 'uzbeksearch'].includes(project.id)) merged.siteUrl = seed.siteUrl;
   if (project.id === 'abduqodir-ai-portfolio') {
     if (merged.name === 'abduqodir_ai — AI Video Creator Portfolio & CMS') merged.name = seed.name;

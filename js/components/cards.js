@@ -32,6 +32,7 @@ function renderProjectCard(p) {
         </div>
         <h3 class="font-display font-bold text-lg text-white group-hover:text-accent transition-colors">${escapeHTML(p.name)}</h3>
         <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">${escapeHTML(projectText(p.summary))}</p>
+        ${fieldButton(p)}
       </div>
 
       <div class="space-y-3 pt-2 border-t border-white/10">

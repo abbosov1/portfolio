@@ -6,8 +6,8 @@ function renderBlogPage() {
   const cats = ['All', 'Lifehack', 'AI/ML', 'Backend', 'DevLog'];
   const list =
     blogFilter === 'All'
-      ? appData.blogs
-      : appData.blogs.filter((b) => b.category === blogFilter);
+      ? feedPosts()
+      : feedPosts().filter((b) => b.category === blogFilter);
 
   return `
     <div class="space-y-8">
@@ -32,6 +32,7 @@ function renderBlogPage() {
         </div>
       </div>
 
+      ${fieldShelf()}
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         ${list.map((b) => renderBlogCard(b)).join('')}
       </div>
@@ -57,7 +58,7 @@ function setBlogFilter(cat) {
   setTimeout(() => {
     const grid = document.querySelector('#page-root .grid');
     if (grid) {
-      const list = cat === 'All' ? appData.blogs : appData.blogs.filter((b) => b.category === cat);
+      const list = cat === 'All' ? feedPosts() : feedPosts().filter((b) => b.category === cat);
       grid.innerHTML = list.map((b) => renderBlogCard(b)).join('');
       applyStaggeredReveal();
     }

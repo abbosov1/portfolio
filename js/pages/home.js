@@ -4,7 +4,7 @@
 
 function renderHomePage() {
   const featuredProjects = appData.projects.filter((p) => p.featured).slice(0, 4);
-  const latestBlogs = appData.blogs.slice(0, 3);
+  const latestBlogs = feedPosts().slice(0, 3);
   const topTools = appData.tools.slice(0, 6);
   const latestThoughts = appData.thoughts.slice(0, 3);
 

@@ -29,10 +29,12 @@ function openProjectDetail(id) {
           .map((s) => `<span class="px-2.5 py-1 rounded-xl bg-white/[0.07] border border-white/10 font-mono text-xs text-zinc-200">${escapeHTML(s)}</span>`)
           .join('')}
       </div>
+      ${fieldMeta(p)}
       ${renderProjectLinks(p)}
     </div>
   `;
 
+  body.parentElement.scrollTop = 0;
   modal.dataset.type = 'project';
   modal.dataset.id = id;
   modal.classList.remove('hidden');
@@ -46,16 +48,17 @@ function openBlogDetail(id) {
   const modal = document.getElementById('detail-modal');
   const body = document.getElementById('detail-modal-body');
   const code = blogText(b, 'code');
-  const project = b.projectId && appData.projects.find((item) => item.id === b.projectId);
+  const project = relatedApp(b);
 
   body.innerHTML = `
     <div class="space-y-4">
       <div class="flex items-center gap-2 font-mono text-xs">
         <span class="px-2.5 py-1 rounded-full bg-accent-soft text-accent">${escapeHTML(t(b.category))}</span>
-        <span class="text-zinc-400">${escapeHTML(b.date)} • ${escapeHTML(formatReadTime(b.readTime))}</span>
+        <span class="text-zinc-400">${b.fieldEdition ? (currentLang === "en" ? "In feed · " : "Lentada · ") : ""}${escapeHTML(b.date)} • ${escapeHTML(formatReadTime(b.readTime))}</span>
       </div>
       <h2 class="font-display font-extrabold text-2xl text-white leading-snug">${escapeHTML(blogText(b, 'title'))}</h2>
-      <div class="text-sm text-zinc-300 leading-relaxed whitespace-pre-line">${escapeHTML(blogText(b, 'content'))}</div>
+      ${!b.fieldEdition && fieldArticle(project) ? `<aside class="field-summary"><strong>${currentLang === "en" ? "Earlier project notes. See the latest release" : "Arxivdagi maqola. Joriy holat bilan tanishing"}</strong><br>${fieldButton(project)}</aside>` : ''}
+      ${fieldReader(b, project)}
       ${project ? renderProjectLinks(project) : ''}
       ${
         code
@@ -67,6 +70,7 @@ function openBlogDetail(id) {
     </div>
   `;
 
+  body.parentElement.scrollTop = 0;
   modal.dataset.type = 'blog';
   modal.dataset.id = id;
   modal.classList.remove('hidden');
@@ -112,7 +116,7 @@ function renderCmdkItems(query) {
   const items = [
     ...ROUTES.map((r) => ({ type: t('Page'), label: t(r.key), action: () => navigateTo(r.path) })),
     ...appData.projects.map((p) => ({ type: t('Project'), label: p.name, action: () => openProjectDetail(p.id) })),
-    ...appData.blogs.map((b) => ({ type: 'Blog', label: blogText(b, 'title'), action: () => openBlogDetail(b.id) })),
+    ...feedPosts().map((b) => ({ type: 'Blog', label: blogText(b, 'title'), action: () => openBlogDetail(b.id) })),
   ].filter((it) => !q || it.label.toLowerCase().includes(q) || it.type.toLowerCase().includes(q));
 
   window._cmdkActions = items.slice(0, 12);

@@ -1,0 +1,14 @@
+.field-shelf,.field-summary{padding:18px 20px;border-radius:20px;background:rgb(255 255 255/.045);border:1px solid rgb(255 255 255/.14);overflow-wrap:anywhere}
+.field-shelf summary{cursor:pointer;font-weight:700;color:#fff;line-height:1.6}
+.field-shelf summary span,.field-reader strong,.field-summary strong,.field-shelf button span,.field-go{color:var(--accent,#c3fa64)}
+.field-shelf summary span{font-size:12px;margin-inline-start:10px}
+.field-shelf p,.field-summary p,.field-reader p{color:#d4d4d8;font-size:14px;line-height:1.65;margin:6px 0 10px}
+.field-list button{display:grid;width:100%;grid-template-columns:100px 1fr 20px;text-align:left;padding:12px 0;gap:8px;border-top:1px solid rgb(255 255 255/.12);color:white;font-size:14px;align-items:center}
+.field-list time,.field-foot{font:12px/1.7 ui-monospace,monospace;color:#b9bbc6}
+.field-list button:hover b,.field-go:hover{text-decoration:underline;text-underline-offset:4px}
+.field-reader section+section{margin-top:18px}
+.field-reader strong,.field-summary strong{font-size:13px}
+.field-reader,.field-shelf,.field-summary{min-width:0}
+.field-go{font-size:13px;font-weight:650;min-height:36px;text-align:left}
+.field-go:focus-visible,.field-list button:focus-visible,.field-shelf summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:580px){.field-list button{grid-template-columns:1fr 16px;gap:2px}.field-list time{grid-column:1/-1}.field-summary,.field-shelf{padding:14px}}
