@@ -20,14 +20,14 @@ const DEFAULT_DATA = {
       "repo": "",
       "siteUrl": "https://abbosov-ml-portfolio.static.hf.space/lab.html",
       "status": "Live demo",
-      "badge": "Interactive experiments",
+      "badge": "Interactive ML portfolio",
       "summary": {
-        "uz": "O‘zbekiston shaharlarida kvartira sotuv va ijara narxini hisoblang, elektr talabi prognozini kuzating yoki telekomdagi mijozlar modelini sinang.",
-        "en": "Explore apartment sale and rent estimates in Uzbekistan, inspect an electricity demand forecast or test a telecom churn model."
+        "uz": "11 ta ilovani bir joyda sinang. Har birida ishlaydigan demo, GitHub kodi va model qanday tekshirilgani bor.",
+        "en": "Explore 11 independent apps with live demos, source code, evaluation results and limitations."
       },
       "details": {
-        "uz": "11 ta loyiha bir sahifada. Uy narxlari va mijozlar modeli brauzerda hisoblanadi. Qolgan bo‘limlarda sinov natijalari, grafiklar va mavjud jonli demolar bor. Fayl va mikrofon bilan ishlaydigan to‘liq versiya lokal.",
-        "en": "Eleven projects in one place. Housing and churn predictions run in the browser. Other panels include test results, charts and links to available live demos. The full file and microphone workflows run locally."
+        "uz": "Har bir bo‘limda alohida ilovani ochish yoki shu yerda sinash mumkin. Uy-joy va mijozlar hisoblagichlari internet bo‘lmaganda ham ishlaydi. Murakkab hisoblar uchun mahalliy FastAPI versiyasi mavjud.",
+        "en": "Open the apps directly or try them inside the Studio. Housing and churn run offline in the interview package. The local FastAPI edition includes extra tools for heavier workloads."
       },
       "stack": [
         "Python",
@@ -47,14 +47,14 @@ const DEFAULT_DATA = {
       "repo": "https://github.com/abbosov1/UzbekSearch",
       "siteUrl": "https://abbosov-uzbeksearch.static.hf.space/",
       "status": "Live demo",
-      "badge": "Multilingual search",
+      "badge": "Product search",
       "summary": {
-        "uz": "Uzum, Asaxiy va Olcha’dan 6 061 ta taklif. “mackbook 1000 dollargacha” deb yozsangiz, qidiruv imloni tuzatadi va budjetga mos MacBook’larni topadi.",
-        "en": "Search 6,061 offers from Uzum, Asaxiy and Olcha. Try “mackbook 1000 dollargacha” to correct a typo and find MacBooks under a dollar budget."
+        "uz": "8 671 ta taklif orasida narx va model bo‘yicha qidirish, rasm orqali toifani aniqlash va narx tarixini solishtirish.",
+        "en": "Search 8,671 offers by budget and memory, compare historical prices and identify a category from a photo."
       },
       "details": {
-        "uz": "Python API va brauzer dollar hamda so‘mdagi narx chegarasini saralashdan oldin qo‘llaydi. 20-dekabr katalogida 1 000 dollargacha 15 ta MacBook taklifi bor. Asaxiy va Olcha takliflarida do‘kon havolasi berilgan. Python versiyasida 240 ta avtomatik baholangan so‘rovda NDCG@10 0,403 dan 0,850 ga ko‘tarildi. Odamlar bahosi hali olinmagan.",
-        "en": "The browser and Python API filter by USD or UZS before ranking. The December 20 snapshot has 15 MacBook offers within $1,000, with direct links for Asaxiy and Olcha. On 240 automatically labeled queries, Python NDCG@10 rose from 0.403 to 0.850. Human judgments are pending."
+        "uz": "“mackbook 1000 dollargacha” deb yozing. 17 ta taklifdan birini saqlang. Narx tarixi bor taklifda kuzatuvlarni oching. Avval budjet va qurilma talablari ajratiladi. Qolgan takliflar matn, belgilar va ixtiyoriy E5 orqali saralanadi. CLIP rasmdan toifani taxmin qiladi. Katalogdagi narxlar kuzatuv sanasiga tegishli. 41 guruhda bir nechta do‘kon bor. Rang va SIM turi farq qilishi mumkin.",
+        "en": "Compare six stores, including 41 cross-store groups. Dated offers can differ by colour and SIM variant. Search 8,671 offers by budget and memory, compare historical prices and identify a category from a photo."
       },
       "stack": [
         "Python",
@@ -63,67 +63,238 @@ const DEFAULT_DATA = {
         "E5",
         "scikit-learn"
       ],
-      "metric": "6,061 offers"
+      "metric": "8,671 offers"
     },
     {
-      id: 'bigsummarizer',
-      featured: true,
-      category: 'AI/ML',
-      name: 'BigSummarizer — Open-Source Document Intelligence',
-      repo: 'https://github.com/abbosov1/BigSummarizer',
-      siteUrl: 'https://abbosov-bigsummarizer.static.hf.space/',
-      status: 'Open-Source • Active',
-      badge: 'Local AI • RAG & PEFT',
-      summary: {
-        uz: '100% ochiq kodli va lokal ishlaydigan AI Document Intelligence platformasi: yuzlab sahifali hujjatlarni xulosalash, solishtirish va RAG savol-javob tizimi.',
-        en: '100% open-source, self-hosted AI Document Intelligence platform turning hundreds of pages into source-grounded summaries, multi-document comparisons, and local RAG Q&A.',
+      "id": "fraud-detection",
+      "featured": false,
+      "category": "AI/ML",
+      "repo": "https://github.com/abbosov1/FraudDetection",
+      "name": "Fraud Detection",
+      "siteUrl": "https://abbosov-fraud-detection.static.hf.space/",
+      "metric": "AP 0.7825",
+      "status": "Live demo",
+      "badge": "Transaction risk",
+      "summary": {
+        "uz": "Anonim tranzaksiyalarni CSV orqali tekshiring. Xavf chegarasini o‘zgartiring va operator uchun navbatni yuklab oling.",
+        "en": "Rank anonymous transactions from CSV, tune the review threshold and export a queue for manual review."
       },
-      details: {
-        uz: 'Modellar va datasetlar lokal keshlangach, butun AI pipeline internetsiz ham ishlaydi. Benchmark-driven yondashuv: ochiq og‘irlikli modellar avval baholanadi, LoRA/PEFT fine-tuning esa faqat tasdiqlangan metrika oshgandagina qabul qilinadi. Argon2id autentifikatsiya, foydalanuvchi darajasidagi izolyatsiya, magic-byte tekshiruv, SSRF va RAG prompt-injection himoyasi, PostgreSQL 16 + pgvector, Valkey, Caddy, Prometheus/Grafana va OpenTelemetry bilan to‘liq Docker monorepo.',
-        en: 'Offline-capable once models and datasets are cached locally. Follows a benchmark-driven ML workflow where LoRA/PEFT fine-tuning is accepted only on verified metric gains. Built as a containerized monorepo with Next.js, FastAPI, PyTorch, Hugging Face Transformers, PostgreSQL 16 + pgvector, Valkey, Caddy, Prometheus/Grafana, OpenTelemetry, Argon2id auth, and RAG prompt-injection defenses.',
+      "details": {
+        "uz": "Ikki sun’iy operatsiyani tekshiring. CSV namunasini qayta yuklang, chegarani o‘zgartiring va navbatni saqlang. V1–V28 anonim belgilar va summa asosida 85 ta daraxt ball beradi. Belgilarni birma-bir o‘rtacha qiymatga almashtirib ta’siri ko‘rsatiladi. Brauzerda 132 ta signal, 59 ta haqiqiy holat. Average precision 0,7825. Inson ko‘rib chiqishi shart. Ball bloklash qarorini bermaydi.",
+        "en": "On a chronological test, 59 of 74 fraud cases were in 132 browser alerts. Average precision 0.7825. Decisions require human review. Rank anonymous transactions from CSV, tune the review threshold and export a queue for manual review."
       },
-      stack: ['Next.js', 'FastAPI', 'PyTorch', 'Transformers', 'pgvector', 'Docker'],
-      metric: '100% Local AI',
+      "stack": [
+        "Python",
+        "Gradient boosting",
+        "Isolation Forest",
+        "JavaScript"
+      ]
     },
     {
-      id: 'uzbek-sentiment-intelligence',
-      featured: true,
-      category: 'AI/ML',
-      name: 'Uzbek Sentiment Intelligence',
-      repo: 'https://github.com/abbosov1/uzbek-sentiment-intelligence',
-      siteUrl: 'https://abbosov-uzbek-sentiment-intelligence.static.hf.space/',
-      status: 'Live Demo + Platform',
-      badge: 'Uzbek NLP • Live HF',
-      summary: {
-        uz: 'O‘zbekcha mijoz sharhlarini ijobiy, salbiy va neytral guruhlarga ajratuvchi NLP platformasi: brauzerda ishlaydigan bepul jonli demo hamda CSV/Excel/PDF eksportli to‘liq Docker tizimi.',
-        en: 'Uzbek customer review sentiment analysis platform classifying positive, negative, and neutral feedback with a live zero-cost browser demo on Hugging Face Spaces and a full multi-workspace Docker stack.',
+      "id": "ai-job-matcher",
+      "featured": false,
+      "category": "AI/ML",
+      "repo": "https://github.com/abbosov1/AIJobMatcher",
+      "name": "AI Job Matcher",
+      "siteUrl": "https://abbosov-ai-job-matcher.static.hf.space/",
+      "metric": "853 roles",
+      "status": "Live demo",
+      "badge": "Semantic search",
+      "summary": {
+        "uz": "PDF yoki Word rezyumeni 853 ta vakansiya tavsifi bilan taqqoslang. Mos ko‘nikmalarni va CV’da uchramagan talablarni ko‘ring.",
+        "en": "Match a PDF or Word CV against 853 job descriptions and inspect both overlapping and missing skills."
       },
-      details: {
-        uz: '656 515 ta yozuv audit qilinib, 379 321+ korpus yozuvida o‘qitilgan usi-cpu-v002 modeli ichki testda 86.73% accuracy va 0.832 Macro F1 natija beradi. Ommaviy demo to‘g‘ridan-to‘g‘ri brauzerda ishlaydi, to‘liq platforma esa Next.js, FastAPI, PostgreSQL va Redis asosida workspace rollari (owner/analyst/viewer), dataset versiyalash, human-in-the-loop tuzatish, bekor qilish/qayta urinish va CSV/XLSX/PDF hisobotlarni qo‘llab-quvvatlaydi.',
-        en: 'Audited 656,515 records and trained the production usi-cpu-v002 CPU model on 379,321+ corpus entries, achieving 86.73% accuracy and 0.832 Macro F1 on internal evaluation. Ships both a standalone browser demo on Hugging Face Spaces and a full Next.js + FastAPI + PostgreSQL + Redis platform with RBAC workspaces, human-in-the-loop corrections, resumable batch workers, and CSV/XLSX/PDF exports.',
+      "details": {
+        "uz": "CV matnini kiriting yoki PDF yuklang. Talablarni alohida qo‘shib, rezyumeda ko‘rinmagan ko‘nikmalarni ko‘ring. Ko‘nikma mosligi va E5 vektorlari asosida eng yaqin tavsiflar tartiblanadi. Natijada kompaniya, lavozim va ko‘nikmalar chiqadi. Tarixiy tavsiflar. Beshta sinov so‘rovi bilan tekshirilgan. Moslik ishga kirish ehtimolini bildirmaydi.",
+        "en": "Historical descriptions ranked with E5 and explicit skills. Five title probes do not measure hiring outcomes. Match a PDF or Word CV against 853 job descriptions and inspect both overlapping and missing skills."
       },
-      stack: ['Python', 'FastAPI', 'Next.js', 'TypeScript', 'PostgreSQL', 'Redis'],
-      metric: '86.7% Acc • Live',
+      "stack": [
+        "Python",
+        "Multilingual E5",
+        "semantic search",
+        "WebAssembly"
+      ]
     },
     {
-      id: 'tashkent-real-estate',
-      featured: true,
-      category: 'AI/ML',
-      name: 'Tashkent Real Estate Price Prediction',
-      repo: 'https://github.com/abbosov1/tashkent-real-estate-price-predict',
-      siteUrl: 'https://abbosov-tashkent-real-estate.static.hf.space/',
-      status: 'End-to-End ML + Demo',
-      badge: 'CatBoost • Conformal ML',
-      summary: {
-        uz: 'Toshkentning barcha 12 tumani bo‘yicha ko‘chmas mulk narxini USD/UZS da bashorat qiluvchi, 80%/90% ishonch oralig‘i va TreeSHAP tushuntirishini beruvchi end-to-end ML tizimi.',
-        en: 'End-to-end ML valuation system for Tashkent residential properties across all 12 districts with CatBoost, locally-adaptive split conformal prediction intervals, and exact TreeSHAP explainability.',
+      "id": "smart-traffic",
+      "featured": false,
+      "category": "AI/ML",
+      "repo": "https://github.com/abbosov1/SmartTraffic",
+      "name": "Smart Traffic",
+      "siteUrl": "https://abbosov-smart-traffic.static.hf.space/",
+      "metric": "YOLOv10n",
+      "status": "Live demo",
+      "badge": "Computer vision",
+      "summary": {
+        "uz": "Video yuklang, hisob chizig‘ini tanlang va har ikki yo‘nalishdagi transportni sanang. Natijani CSV formatida saqlang.",
+        "en": "Upload a road video, set the counting line, track vehicles in both directions and export crossing events."
       },
-      details: {
-        uz: '9 ta portal huquqiy audit qilinib, Realt24.uz, Tashkent Etagi va Markaziy Bank (CBU) rasmiy kursi asosida 3 133 ta toza e’lon yig‘ildi. Fazoviy deduplikatsiya, 27 ta leakage-free xususiyat, StratifiedGroupKFold va Optuna bilan sozlangan CatBoost Regressor (Val MAPE 9.96%, Locked Test MedAE $6,097, ±15% ichida 76.7%). Split Conformal Prediction 80%/90% narx oralig‘ini, TreeSHAP har bir omil ta’sirini ko‘rsatadi; FastAPI REST API va 5 sahifali Streamlit + MapLibre ilovasida ishlaydi.',
-        en: 'Legally audited 9 Uzbek portals and built a 3,133-listing cleaned dataset from Realt24.uz, Tashkent Etagi, and daily CBU USD/UZS rates with spatial deduplication and 27 leakage-free features. Tuned CatBoost Regressor achieves 9.96% Val MAPE and 76.7% within ±15% on the locked test set, paired with calibrated 80%/90% conformal intervals, TreeSHAP attributions, a FastAPI backend, and a 5-page Streamlit + MapLibre dashboard.',
+      "details": {
+        "uz": "Namunada kadrni o‘zgartiring yoki qisqa video tanlang. Hisob chizig‘ini qo‘yib, ikki yo‘nalish natijasini yuklang. YOLOv10 transportni topadi. Brauzer harakat bo‘yicha obyektlarni kuzatib, markaz chiziqdan o‘tganda hodisa yozadi. Brauzer 240 ta tanlangan kadrgacha tahlil qiladi. Yopilib qolish va kamera silkinishi hisobga ta’sir qiladi. Namuna qo‘lda tasdiqlanmagan.",
+        "en": "Runs YOLOv10n on up to 240 sampled frames and exports crossings. Occlusion and camera motion can affect counts. Upload a road video, set the counting line, track vehicles in both directions and export crossing events."
       },
-      stack: ['Python', 'CatBoost', 'TreeSHAP', 'FastAPI', 'Streamlit', 'Docker'],
-      metric: '9.96% Val MAPE',
+      "stack": [
+        "Python",
+        "YOLOv10n",
+        "tracking",
+        "WebAssembly"
+      ]
+    },
+    {
+      "id": "energy-forecast",
+      "featured": false,
+      "category": "AI/ML",
+      "repo": "https://github.com/abbosov1/EnergyForecast",
+      "name": "Energy Forecast",
+      "siteUrl": "https://abbosov-energy-forecast.static.hf.space/",
+      "metric": "24 h forecast",
+      "status": "Live demo",
+      "badge": "Time series",
+      "summary": {
+        "uz": "Uch hududdagi soatlik talabni taqqoslang yoki o‘z CSV faylingizdan keyingi 24 soatni hisoblang.",
+        "en": "Compare hourly demand across three zones or forecast the next 24 hours from a CSV history."
+      },
+      "details": {
+        "uz": "Hudud va sinov sanasini tanlang. CSV namunasini yuklab olib qayta kiriting. Keyingi 24 soatni solishtiring. Soat, hafta kuni, oy va oldingi talab qiymatlari ishlatiladi. 28 kunlik testda har kungi hisob avvalgi tarixga tayanadi. Tetuan, Marokash. Uch hududdan ikkitasida avvalgi hafta qiymatini takrorlash MAE bo‘yicha yaxshiroq chiqdi.",
+        "en": "Evaluated on 28 days of demand in Tetouan, Morocco. Weekly persistence beat the model on MAE in two of three zones. Compare hourly demand across three zones or forecast the next 24 hours from a CSV history."
+      },
+      "stack": [
+        "Python",
+        "Time series",
+        "gradient boosting",
+        "JavaScript"
+      ]
+    },
+    {
+      "id": "uzbek-handwriting",
+      "featured": false,
+      "category": "AI/ML",
+      "repo": "https://github.com/abbosov1/UzbekHandwriting",
+      "name": "Uzbek Handwriting",
+      "siteUrl": "https://abbosov1.github.io/UzbekHandwriting/",
+      "metric": "TrOCR · INT8",
+      "status": "Live demo",
+      "badge": "OCR",
+      "summary": {
+        "uz": "Bitta satr yozing yoki rasm yuklang. O‘zbekcha qo‘lyozma va bosma matnlarni brauzerda tanib, TXT formatida saqlang.",
+        "en": "Write a line, capture a photo or upload a scan. Recognize Uzbek handwriting and printed text in your browser."
+      },
+      "details": {
+        "uz": "Maydonga bitta satr yozing yoki surat tanlang. Qo‘lyozma va bosma matn rejimlarini solishtiring. Natijani TXT sifatida yuklang. Tasvir qirqiladi va o‘lchami moslanadi. TrOCR ketma-ket tokenlarni o‘qiydi. Tesseract bosma matnni to‘rt tilda taniydi. TrOCR birinchi safar taxminan 393 MB yuklaydi. Kursiv namuna haqiqiy qo‘lyozmalarning sifat bahosi emas.",
+        "en": "TrOCR reads a single line. Tesseract covers four printed languages. Real-world handwriting accuracy has not yet been evaluated. Write a line, capture a photo or upload a scan. Recognize Uzbek handwriting and printed text in your browser."
+      },
+      "stack": [
+        "Python",
+        "Vision Transformer",
+        "Tesseract",
+        "WebAssembly"
+      ]
+    },
+    {
+      "id": "customer-churn",
+      "featured": false,
+      "category": "AI/ML",
+      "repo": "https://github.com/abbosov1/CustomerChurn",
+      "name": "Customer Churn",
+      "siteUrl": "https://abbosov-customer-churn.static.hf.space/",
+      "metric": "AUC 0.8334",
+      "status": "Live demo",
+      "badge": "Customer analytics",
+      "summary": {
+        "uz": "Bir mijoz profilini yoki CSV ro‘yxatini baholang. Shartnoma ssenariylarini solishtirib, yuqori xavfli guruhni ajrating.",
+        "en": "Score a profile or CSV, compare contract scenarios and segment customers by predicted churn risk."
+      },
+      "details": {
+        "uz": "Shartnomani oylikdan ikki yillikka o‘zgartiring. CSV ro‘yxatida xavf chegarasini surib, tanlangan guruhni saqlang. 7 043 ta IBM Telco yozuvi. Logistik regressiya oltita belgi bilan ishlaydi. Sinovga ajratilgan 1 409 mijoz uchun Brier xatosi 0,1406. Shartnoma o‘zgarganda ehtimolning farqlanishi sababiy ta’sirni isbotlamaydi.",
+        "en": "ROC AUC 0.8334 on 1,409 held-out customers. Changing contract terms is a model scenario and does not establish causality. Score a profile or CSV, compare contract scenarios and segment customers by predicted churn risk."
+      },
+      "stack": [
+        "Python",
+        "Logistic regression",
+        "scikit-learn",
+        "JavaScript"
+      ]
+    },
+    {
+      "id": "bigsummarizer",
+      "featured": true,
+      "category": "AI/ML",
+      "name": "BigSummarizer",
+      "repo": "https://github.com/abbosov1/BigSummarizer",
+      "siteUrl": "https://abbosov-bigsummarizer.static.hf.space/",
+      "status": "Live demo",
+      "badge": "Document search",
+      "summary": {
+        "uz": "Oltitagacha PDF, Word, Excel, matn yoki rasmni birgalikda o‘qing. Xulosa va aniq iqtibosni manbasi bilan ko‘ring.",
+        "en": "Summarize up to six PDFs, Office files, images or text documents and retrieve passages with sources."
+      },
+      "details": {
+        "uz": "Namuna savolini sinang. Keyin PDF va DOCX yuklab iqtibosning fayl nomi hamda sahifasini tekshiring. Skanlar OCR orqali o‘qiladi. Asl jumlalardan xulosa tuziladi. So‘zlar va ixtiyoriy semantik model savolga mos parchalarni saralaydi. Birga yuklangan fayllarda jami 180 ming belgi. Iqtibos mavzuga mos bo‘lsa ham savolga to‘liq javob bermasligi mumkin.",
+        "en": "Extractive summaries and evidence across PDFs, Office documents and scans. Review the quoted context before relying on an answer. Summarize up to six PDFs, Office files, images or text documents and retrieve passages with sources."
+      },
+      "stack": [
+        "Next.js",
+        "FastAPI",
+        "PyTorch",
+        "Transformers",
+        "pgvector",
+        "Docker"
+      ],
+      "metric": "6 files"
+    },
+    {
+      "id": "uzbek-sentiment-intelligence",
+      "featured": true,
+      "category": "AI/ML",
+      "name": "Uzbek Sentiment Intelligence",
+      "repo": "https://github.com/abbosov1/uzbek-sentiment-intelligence",
+      "siteUrl": "https://abbosov-uzbek-sentiment-intelligence.static.hf.space/",
+      "status": "Live demo",
+      "badge": "Sentiment & topics",
+      "summary": {
+        "uz": "Sharhlarni jumlalar bo‘yicha baholang. Mavzularni solishtiring va haftalik hisobotni yuklab oling.",
+        "en": "Classify feedback, compare topics and download weekly sentiment reports."
+      },
+      "details": {
+        "uz": "Haftalik hisobot namunasini oching. “Xizmat zo‘r, lekin narxi qimmat” jumlasidagi ikki mavzuni solishtiring. Sharh bo‘laklarga ajratiladi. Model ohangni baholaydi, kalit so‘zlar mavzularni aniqlaydi. Haftalik salbiy ulush va CSV hisobot olinadi. Mavzular kesishishi mumkin. Kinoya, aralash tillar va noaniq baholar inson tekshiruvini talab qiladi.",
+        "en": "Two text classifiers plus a topic and week breakdown. Keyword topics can overlap. Review uncertain predictions. Classify feedback, compare topics and download weekly sentiment reports."
+      },
+      "stack": [
+        "Python",
+        "FastAPI",
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Redis"
+      ],
+      "metric": "v002 + v003"
+    },
+    {
+      "id": "tashkent-real-estate",
+      "featured": true,
+      "category": "AI/ML",
+      "name": "Uzbekistan Real Estate",
+      "repo": "https://github.com/abbosov1/tashkent-real-estate-price-predict",
+      "siteUrl": "https://abbosov-tashkent-real-estate.static.hf.space/cities.html",
+      "status": "Live demo",
+      "badge": "Real estate",
+      "summary": {
+        "uz": "18 shaharda sotuv va ijara ma’lumotlarini solishtiring. 17 shaharda sotuv va 11 shaharda ijara bahosi bor.",
+        "en": "Compare 18 cities, with asking price estimates for 17 sale markets and 11 rental markets."
+      },
+      "details": {
+        "uz": "65 m² kvartirani tanlang. Avval sotuvni, keyin uzoq muddatli ijarani hisoblang. E’lon narxini yozib farqni tekshiring. 3 324 ta sotuv va 1 346 ta ijara e’loni. Maydon, xonalar, qavat, bozor va shahar bo‘yicha ikkita model hisoblaydi. Keyingi sanalarda tekshirilgan median xato sotuvda 13,49%, ijarada 20,37%. Bitim narxi noma’lum. 35 tadan kam e’lonli shaharga baho chiqarilmaydi.",
+        "en": "The time holdout median error is 13.49% for asking sale prices and 20.37% for rent. Estimates need 35 listings. Compare 18 cities, with asking price estimates for 17 sale markets and 11 rental markets."
+      },
+      "stack": [
+        "Python",
+        "CatBoost",
+        "TreeSHAP",
+        "FastAPI",
+        "Streamlit",
+        "Docker"
+      ],
+      "metric": "18 cities"
     },
     {
       id: 'ibodat-hamrohi',
@@ -185,24 +356,31 @@ const DEFAULT_DATA = {
       metric: 'Live + Bot CMS',
     },
     {
-      id: 'sadoai',
-      featured: true,
-      category: 'AI/ML',
-      name: 'SadoAI — Multilingual AI Voice Studio',
-      repo: 'https://github.com/abbosov1/SadoAI',
-      siteUrl: 'https://abbosov-sadoai.static.hf.space/',
-      status: 'Production / Active',
-      badge: 'Voice AI • TTS & Cloning',
-      summary: {
-        uz: 'O‘zbek, rus va ingliz tillaridagi matnni sun’iy ovozga aylantiruvchi va qisqa audio namunadan yangi ovoz klonlovchi AI studiya.',
-        en: 'Multilingual AI voice studio converting Uzbek, Russian, and English text to speech with zero-shot voice cloning.',
+      "id": "sadoai",
+      "featured": true,
+      "category": "AI/ML",
+      "name": "SadoAI",
+      "repo": "https://github.com/abbosov1/SadoAI",
+      "siteUrl": "https://abbosov-sadoai.static.hf.space/",
+      "status": "Live demo",
+      "badge": "Speech & subtitles",
+      "summary": {
+        "uz": "Uch tilda matnni ovozga aylantirish, audio va videodan transkripsiya, SRT subtitr va matn tarjimasi.",
+        "en": "Create speech in three languages, transcribe audio or video, export SRT and translate text."
       },
-      details: {
-        uz: 'OmniVoice, Kokoro ONNX, Chatterbox Uzbek va F5-TTS modellarini birlashtirgan yagona platforma. Tayyor ovozlar kutubxonasi, audio sintezi, ovoz klonlash, foydalanuvchi autentifikatsiyasi va rollarga asoslangan admin/CMS tizimiga ega.',
-        en: 'Unifies OmniVoice, Kokoro ONNX, Chatterbox Uzbek, and F5-TTS engines. Features a voice library, synthesis pipeline, voice cloning, authentication, and role-based admin/CMS.',
+      "details": {
+        "uz": "Matnni ovozga aylantiring. WAV faylini qayta yuklab transkripsiya va SRT subtitrni solishtiring. Ovoz sintezi va nutqni tanish alohida ishlaydi. Avtomatik matnni tarjimadan oldin tahrirlash mumkin. O‘zbekcha joy nomlari va sonlarni qo‘lda tekshiring. Uchta audio namunasi barcha shevalarni baholamaydi. NLLB va ruscha MMS notijoriy foydalanish uchun.",
+        "en": "Browser audio, editable transcripts, SRT and optional NLLB translation. Check place names and numbers. Research use only for NLLB and Russian MMS. Create speech in three languages, transcribe audio or video, export SRT and translate text."
       },
-      stack: ['Python', 'FastAPI', 'SQLite', 'JavaScript', 'F5-TTS', 'Kokoro ONNX'],
-      metric: '4 TTS Engines',
+      "stack": [
+        "Python",
+        "FastAPI",
+        "SQLite",
+        "JavaScript",
+        "F5-TTS",
+        "Kokoro ONNX"
+      ],
+      "metric": "UZ · RU · EN"
     },
     {
       id: 'miqdora',
@@ -499,6 +677,21 @@ const DEFAULT_DATA = {
   ],
 
   blogs: [
+    {
+      "id": "b_ml_browser",
+      "projectId": "ml-studio",
+      "category": "AI/ML",
+      "date": "2026-12-22",
+      "readTime": "2 min",
+      "title": "Modelni qanday sinab ko‘rish mumkin?",
+      "excerpt": "Olti tajribani alohida ilovaga ajratdim. Sinovga tayyor CSV, video va matn orqali modelning qayerda xato qilishini ham ko‘rish mumkin.",
+      "content": "Tranzaksiyalarni tekshirishda birinchi savolim shunday edi. Bir kunda 132 ta signalni ko‘rsam, shundan qanchasi haqiqiy firibgarlik bo‘ladi? Fraud Detection sinovida javob 59 ta bo‘ldi. Qolgan 73 ta operatsiyani operator bekorga tekshirishi mumkin. Shu sababli ilovada chegara va navbatni birga ko‘rsatdim. Brauzer versiyasida faqat anonim V1–V28 belgilar va summa ishlatiladi.\n\nElektr talabi bilan boshqa savol tug‘ildi. Bugungi shu soatda o‘tgan haftadagi qiymatni takrorlasam nima bo‘ladi? Tetuan ma’lumotlarida uch hududdan ikkitasida haftalik usulning o‘rtacha mutlaq xatosi kichikroq chiqdi. Energy Forecast’da istalgan sinov kunini tanlab, ikkala chiziqni haqiqiy talab bilan solishtirish mumkin.\n\nCustomer Churn’da mijozlar ro‘yxatini segmentlash, AI Job Matcher’da CV va vakansiya orasidagi farqni ko‘rish, Smart Traffic’da hisob chizig‘ini surish mumkin. Uzbek Handwriting’da bitta satrni o‘qib, asl yozuv bilan tekshirish mumkin. Kursiv yozilgan namuna turli insonlar qo‘lyozmasidagi aniqlikni bildirmaydi.\n\nHar bir ilovaga Loyihalar bo‘limidan kirish mumkin. Men avval namunani sinab, keyin aynan bitta parametrni o‘zgartirishni tavsiya qilaman.",
+      "en": {
+        "title": "How I test a model in the browser",
+        "excerpt": "Six separate demos use CSV files, video and text to make model errors visible.",
+        "content": "How many of the 132 alerts in a fraud review queue would be real? On the held-out transactions, 59 were positive. A reviewer could spend time on 73 false alerts. Fraud Detection shows the threshold alongside the queue so the trade-off is visible. The browser model uses anonymous V1–V28 features and the amount.\n\nFor electricity demand, I compared the forecast with the value at the same hour last week. That simple baseline achieved lower mean absolute error in two of three Tetouan zones. Energy Forecast lets you pick a test day and compare both curves with actual demand.\n\nCustomer Churn segments a CSV by risk, AI Job Matcher compares a CV with role requirements, and Smart Traffic lets you move the counting line. Uzbek Handwriting reads one line at a time. A rendered example tells us little about accuracy on different writers.\n\nEach of these six experiments has its own app under Projects. Try a sample, change one parameter and inspect the effect."
+      }
+    },
     {
       "id": "b_ml_studio",
       "projectId": "ml-studio",
@@ -911,6 +1104,61 @@ function mergeProjectLinks(project) {
   if (!seed) return project;
 
   const merged = { ...seed, ...project };
+  // Replace a cached value only if it is still the previous built-in default.
+  const prior = {
+    "uzbeksearch": {
+      "metric": 759196167,
+      "badge": 371221054,
+      "summary": 2739878605,
+      "details": 2790097881
+    },
+    "tashkent-real-estate": {
+      "name": 3527232007,
+      "siteUrl": 1502279164,
+      "metric": 888449254,
+      "status": 1366121631,
+      "badge": 2631274982,
+      "summary": 2982255574,
+      "details": 2568007886
+    },
+    "sadoai": {
+      "name": 4258419733,
+      "metric": 3081328785,
+      "status": 3900461835,
+      "badge": 1531660428,
+      "summary": 177394012,
+      "details": 4240430161
+    },
+    "bigsummarizer": {
+      "name": 1733185012,
+      "metric": 4028166520,
+      "status": 2326720419,
+      "badge": 2134918769,
+      "summary": 4121687674,
+      "details": 2439868342
+    },
+    "uzbek-sentiment-intelligence": {
+      "metric": 577579364,
+      "status": 3479400436,
+      "badge": 4151644634,
+      "summary": 626163487,
+      "details": 3191019191
+    },
+    "ml-studio": {
+      "badge": 2773284015,
+      "summary": 3148917259,
+      "details": 2755434489
+    }
+  }[project.id];
+  if (prior) {
+    for (const [key, fingerprint] of Object.entries(prior)) {
+      const value = JSON.stringify(project[key]);
+      if (!value) continue;
+      let digest = 2166136261;
+      for (let i = 0; i < value.length; i++) digest = Math.imul(digest ^ value.charCodeAt(i), 16777619) >>> 0;
+      if (digest === fingerprint) merged[key] = seed[key];
+    }
+  }
   if (!merged.siteUrl && seed.siteUrl && ['bigsummarizer', 'sadoai', 'uzbeksearch'].includes(project.id)) merged.siteUrl = seed.siteUrl;
   if (project.id === 'abduqodir-ai-portfolio') {
     if (merged.name === 'abduqodir_ai — AI Video Creator Portfolio & CMS') merged.name = seed.name;
