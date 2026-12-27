@@ -51,3 +51,12 @@ test('distinguish assistant, owner, projects and new CMS descriptions',()=>{
   const cms={projects:[{name:'New project',id:'new-item',summary:'Index botanical collections'}]}
   assert.equal(ask('botanical collections',null,cms).project,'new-item')
 })
+test('follow-ups can switch language and keep the active demo',()=>{
+  const first=ask('Как озвучить PDF?')
+  const next=ask('Demosi-chi?',first.project,{lang:first.lang})
+  assert.equal(next.lang,'uz')
+  assert.match(next.text,/Demoni ochish/)
+  assert.equal(next.links[1].href,'https://abbosov-sadoai.static.hf.space/')
+  assert.doesNotMatch(ask('SadoAI va BigSummarizer farqi nima?').text,/SadoAI — SadoAI/)
+  assert.match(ask('Qaysi tillar?',next.project).text,/ingliz/)
+})

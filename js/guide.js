@@ -42,7 +42,7 @@ const PortfolioGuide = (() => {
   function language(q,defaultLang) {
     if (/[а-яё]/u.test(q)) return /[қўғҳ]|ким|лойиҳа|ҳақида/u.test(q)?'uz':'ru'
     if (/\b(who|what|where|show|find|any|does|tell|which|more|how|can|about|works|projects|contact|skills|hello|hi|thanks|compare|his|he|built|hire|price|languages|read|latest)\b/.test(q)) return 'en'
-    if (/\b(kim|qay|loyiha|proyekt|qil|salom|rahmat|nima|qanaqa|qanday|haqida|aloqa|ber|bor|bormi|narx|ishla|tushuntir|boglan|qayer|menga|nech|qaysi)/.test(q)) return 'uz'
+    if (/\b(demosi|sayti|havola|batafsil|qani|chi\b|kodini|tillari|haqida|narxi|kim|qay|loyiha|proyekt|qil|salom|rahmat|nima|qanaqa|qanday|haqida|aloqa|ber|bor|bormi|narx|ishla|tushuntir|boglan|qayer|menga|nech|qaysi)/.test(q)) return 'uz'
     return defaultLang
   }
   function similar(a,b) {
@@ -104,12 +104,18 @@ const PortfolioGuide = (() => {
     const stack=test(/\bstack|stek|texnolog|technolog|nimada|nimalarda|yozilgan|built with|стек|технолог|на ч[её]м/)
     const source=test(/github|git hub|репозитор|исходн|\bkod|\bcode|\brepo|source/)
     const article=test(/maqola|blog|поста|стать|блог|article|devlog|yangilik|eng oxirgi|songgi|latest|updates?|ozgarish|новост/)
-    const follow=test(/\b(uni|uning|ush[a-z]+|unda|unga|u|shu|buni|bu|haqida|it|its|that|this|more|demo[a-z]*|link[a-z]*|sayt[a-z]*|havola[a-z]*|batafsil|yana|url|qanday|qanaqa|ishlaydi|про него|его|ссылка|подробнее|демо)(\s|$)/)||stack||source||test(/\bapi\b|об этом|maqolasi|blogi|qayerdan och|boshqa tillar/)
+    const follow=test(/\b(uni|uning|ush[a-z]+|unda|unga|u|shu|buni|bu|haqida|it|its|that|this|more|demo[a-z]*|link[a-z]*|sayt[a-z]*|havola[a-z]*|batafsil|yana|url|qanday|qanaqa|ishlaydi|про него|его|ссылка|подробнее|демо)(\s|$)/)||stack||source||test(/\btil(lar)?[a-z]*|language|язык|\bapi\b|об этом|maqolasi|blogi|qayerdan och|boshqa tillar/)
     const previous=projects.find(p=>p.id===last)
     const resetTopic=test(/muhammad|abbosov|qayerlik|кто|who is|loyihalari|projects|проект|\bml\b/)
     const readAloud=test(/ovoz|tingla|read aloud|aloud|озвуч/) && test(/pdf|docx|hujjat|document|документ/)
     const match=named[0]?.p||(readAloud&&projects.find(p=>p.id==='sadoai'))||semantic[0]?.p||(!resetTopic&&follow?previous:null)
-    const describe=p=>l==='ru'?(topics[p.id]?.[1]||phrase(p.summary,'ru')):phrase(p.summary,l)
+    const describe=p=>{
+      const value=l==='ru'?(topics[p.id]?.[1]||phrase(p.summary,'ru')):phrase(p.summary,l)
+      const prefix=head(p)+' '
+      if(!value.startsWith(prefix))return value
+      const rest=value.slice(prefix.length)
+      return rest.charAt(0).toUpperCase()+rest.slice(1)
+    }
     const compared=[...new Set([...named,...semantic].map(x=>x.p))]
     if(named.length>1 || (test(/solishtir|farq|compare|versus|\bvs\b|сравн|разниц/) && compared.length>1)){
       const pair=compared.slice(0,2)
@@ -128,14 +134,19 @@ const PortfolioGuide = (() => {
       if(!p.privateRepo&&p.repo)links.push(link('GitHub',p.repo))
       const post=posts.find(b=>b.projectId===p.id)
       if(post)links.push({label:t('Maqola','Article','Статья'),post:post.id})
+      if(test(/^(?:uning |shu |its |and the |а )?(?:demo(?:si|sini)?|sayti|havolasi|link|live demo|демо|ссылка)(?: chi| qani|ni ber| ber| please| есть)?$/)){
+        const prompt=p.siteUrl?t('“Demoni ochish” tugmasini bosing.','Choose “Live demo” below.','Нажмите «Открыть демо».'):t('Ochiq demo havolasi yo‘q. Loyiha kartasida tafsilotlar bor.','There is no public demo link. See the project card for details.','Ссылки на открытое демо нет. Детали доступны в карточке проекта.')
+        return result(title+'\n'+prompt,links,p.id,[title+' '+t('qanday ishlaydi?','details','подробнее')])
+      }
       let body=describe(p)
       if(test(/batafsil|tafsilot|qanday ishl|how does|details|more about|tell me more|подроб|как работа/)&&l!=='ru')body=phrase(p.details,l)||body
       if(source&&(!p.repo||p.privateRepo))body=t('Bu loyihaning ochiq kodi portfolioda ko‘rsatilmagan.','The portfolio has no public code link for this project.','Для этого проекта нет открытой ссылки на код.')
       if(p.id==='sadoai' && test(/\bpdf|docx|hujjat|document|документ/))body=t('“Hujjatdan o‘qish”ni oching. 15 MB gacha matnli PDF yoki DOCX tanlang, matnni tekshiring va “Ovoz yaratish”ni bosing. Skan uchun avval OCR kerak.','Open the document reader, select a text PDF or DOCX up to 15 MB, check the text and generate speech. Scans require OCR first.','Откройте раздел чтения документов, выберите текстовый PDF или DOCX до 15 МБ, проверьте текст и создайте аудио. Для сканов сначала нужен OCR.')
       if(p.id==='sadoai' && test(/klon|clon|tembr|клон/))body=t('O‘zingiz yoki egasi ruxsat bergan 3–12 soniyalik ovozni tanlang, rozilikni tasdiqlang va 240 belgigacha matn kiriting. Natija sun’iy.','Choose an authorized 3–12 second voice sample, confirm consent and enter up to 240 characters. The result is synthetic.','Загрузите образец голоса с разрешения владельца на 3–12 секунд, подтвердите согласие и введите до 240 символов. Результат синтетический.')
       if(p.id==='sadoai' && test(/telegram|bot|api\b/))body=t('API va yopiq Telegram bot kodi GitHub’da. Bot uchun token, foydalanuvchi ID va ishlaydigan server kerak.','The local API and private Telegram bot are on GitHub. The bot needs a token, allowed user IDs and a running server.','Код API и Telegram-бота есть на GitHub. Для запуска нужны токен, разрешённые ID и сервер.')
+      if(p.id==='sadoai' && test(/\btil(lar)?[a-z]*|languages?|язык/))body=t('O‘zbek, rus va ingliz tillarida ovoz yaratadi, nutqni matnga o‘tkazadi va tarjima qiladi.','Speech synthesis, recognition and translation support Uzbek, Russian and English.','Доступны синтез речи, распознавание и перевод на узбекском, русском и английском.')
       if(stack && p.stack?.length)body=t('Ishlatilgan texnologiyalar','Technologies used','Технологии')
-      if(p.stack?.length)body+=(stack?'\n\n':'\n')+p.stack.join(' · ')
+      if(p.stack?.length && (stack || body===describe(p)))body+=(stack?'\n\n':'\n')+p.stack.join(' · ')
       return result(title+'\n'+body,links,p.id,[title+' '+t('qanday ishlaydi?','details','подробнее'),demos])
     }
     if(source)return result(t('Ochiq repolar GitHub’da.','Browse the public repositories on GitHub.','Открытые репозитории на GitHub.'),[link('GitHub · abbosov1','https://github.com/abbosov1'),gallery])
