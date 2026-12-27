@@ -16,6 +16,7 @@ function cycleTheme() {
 
 function publicSection() {
   const hash = window.location.hash.toLowerCase();
+  if (hash.startsWith('#blog/')) return '/blog';
   return ['#projects', '#blog'].includes(hash) ? '/' + hash.slice(1) : null;
 }
 
@@ -34,7 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
   buildPersistentNavs();
   applyProfileToDOM();
   renderCurrentPage(true);
-  fetchRemoteData();
+  fetchRemoteData().finally(openLinkedRelease);
   updateTashkentClock();
   setInterval(updateTashkentClock, 1000);
 
@@ -43,8 +44,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (checkAdminHash() && currentRoute !== '/admin') {
       navigateTo('/admin');
     } else if (publicSection() && currentRoute !== publicSection()) {
-      navigateTo(publicSection());
+      if (location.hash.startsWith('#blog/')) {
+        currentRoute = '/blog';
+        renderCurrentPage();
+      } else navigateTo(publicSection());
     }
+    if (currentRoute === '/blog' && location.hash.startsWith('#blog/')) openLinkedRelease();
+    else closeDetailModal();
   });
 
   // Language toggle (UZ / EN)

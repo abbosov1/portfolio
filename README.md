@@ -44,3 +44,19 @@ python3 -m http.server 8000
 ```
 
 Then visit `http://localhost:8000`.
+
+## Public portfolio guide
+
+The built-in guide searches public project names, descriptions, stack tags and published blog titles in the browser. It can answer in Uzbek, English and Russian. It uses local matching and curated descriptions, with no model key, remote chat requests or chat storage. It keeps up to 25 exchanges in the current page. Refresh or use the reset button to clear them. The contact buttons are ordinary links.
+
+The CMS continues to manage projects and articles. New public project names and stack tags are searchable automatically. Add task synonyms and Russian descriptions in js/guide.js when needed. The public projection in js/chat.js must exclude the inbox and private repository links. New bilingual releases are in js/releases.js and preserve edited and deleted CMS entries.
+
+[Speech studio article](https://abbosovm.uz/#blog/sadoai-studio) · [Guide article](https://abbosovm.uz/#blog/portfolio-chat)
+
+Run the tests from the repository root with Node 22, Python 3.12 and Chrome.
+
+    node --test tests/*.test.cjs
+    python -m pip install playwright
+    python tests/browser_guide.py
+
+Browser checks use a temporary local server and simulated CMS response. The existing site loads Tailwind from its CDN.

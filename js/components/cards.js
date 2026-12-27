@@ -53,12 +53,13 @@ function renderProjectCard(p) {
 
 function renderBlogCard(b) {
   return `
-    <article class="stagger-item glass-card rounded-[24px] p-6 flex flex-col justify-between gap-4 group cursor-pointer" onclick="openBlogDetail('${b.id}')">
+    <article role="button" tabindex="0" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="stagger-item glass-card rounded-[24px] p-6 flex flex-col justify-between gap-4 group cursor-pointer" onclick="openBlogDetail('${b.id}')">
       <div class="space-y-3">
         <div class="flex items-center justify-between font-mono text-[11px]">
           <span class="px-2.5 py-0.5 rounded-full bg-accent-soft text-accent">${escapeHTML(t(b.category))}</span>
           <span class="text-zinc-500">${escapeHTML(b.date)} • ${escapeHTML(formatReadTime(b.readTime))}</span>
         </div>
+        ${releaseArt(b)}
         <h3 class="font-display font-bold text-base text-white group-hover:text-accent transition-colors leading-snug">${escapeHTML(blogText(b, 'title'))}</h3>
         <p class="text-xs text-zinc-400 leading-relaxed">${escapeHTML(blogText(b, 'excerpt'))}</p>
       </div>

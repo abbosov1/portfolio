@@ -396,6 +396,11 @@ function relatedApp(post) {
   return appData.projects.find(p => p.id === (archives[post.id] || post.projectId));
 }
 function refreshProjectSeed(original, merged, seed) {
+  if (original.id === 'sadoai') {
+    for (const [key, value] of Object.entries(studioPrevious)) {
+      if (JSON.stringify(original[key]) === value) merged[key] = seed[key];
+    }
+  }
   for (const [key, previous] of Object.entries(fieldBaseline.get(original.id) || {})) {
     if (JSON.stringify(original[key]) === previous) merged[key] = seed[key];
   }
@@ -405,7 +410,7 @@ function feedDay(now = new Date()) {
 }
 function feedPosts(day = feedDay()) {
   return appData.blogs.filter(b => !b.fieldEdition || b.date <= day)
-    .sort((a,b) => String(b.date).localeCompare(String(a.date)) || Number(!!b.fieldEdition)-Number(!!a.fieldEdition));
+    .sort((a,b) => String(b.date).localeCompare(String(a.date)) || releasePriority(b)-releasePriority(a) || Number(!!b.fieldEdition)-Number(!!a.fieldEdition));
 }
 function fieldArticle(p) {
   return p && appData.blogs.find(b => b.fieldEdition && b.projectId === p.id);
@@ -435,6 +440,8 @@ function fieldShelf() {
   <time>${escapeHTML(b.date)}</time><b>${escapeHTML(blogText(b,'title'))}</b><span>↗</span></button>`).join('')}</div></details>`;
 }
 function fieldReader(b, project) {
+  const current = releaseArticle(b);
+  if (current) return current;
   if (!b.fieldEdition) return `<div class="text-sm text-zinc-300 leading-relaxed whitespace-pre-line">${escapeHTML(blogText(b,'content'))}</div>`;
   const en = currentLang === 'en';
   const titles=en?['The question','What I built','What I measured','Next test']:['Muammo','Qanday yechdim','Sinov natijasi','Keyingi tekshiruv'];

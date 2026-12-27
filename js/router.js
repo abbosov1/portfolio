@@ -37,6 +37,7 @@ function renderCurrentPage(instantNav = false) {
 
   const renderFn = pageRenderers[currentRoute] || renderHomePage;
   root.innerHTML = renderFn();
+  portfolioChat.refresh();
 
   syncNavActiveStates(instantNav);
   applyStaggeredReveal();
@@ -64,7 +65,7 @@ function navigateTo(path) {
     }
   } else if (['/projects', '/blog'].includes(path)) {
     history.replaceState(null, '', '#' + path.slice(1));
-  } else if (['#admin', '#/admin', '#projects', '#blog'].includes(window.location.hash.toLowerCase())) {
+  } else if (location.hash.startsWith('#blog/') || ['#admin', '#/admin', '#projects', '#blog'].includes(window.location.hash.toLowerCase())) {
     history.replaceState(null, '', window.location.pathname + window.location.search);
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });

@@ -57,7 +57,7 @@ function openBlogDetail(id) {
         <span class="text-zinc-400">${b.fieldEdition ? (currentLang === "en" ? "In feed · " : "Lentada · ") : ""}${escapeHTML(b.date)} • ${escapeHTML(formatReadTime(b.readTime))}</span>
       </div>
       <h2 class="font-display font-extrabold text-2xl text-white leading-snug">${escapeHTML(blogText(b, 'title'))}</h2>
-      ${!b.fieldEdition && fieldArticle(project) ? `<aside class="field-summary"><strong>${currentLang === "en" ? "Earlier project notes. See the latest release" : "Arxivdagi maqola. Joriy holat bilan tanishing"}</strong><br>${fieldButton(project)}</aside>` : ''}
+      ${!b.fieldEdition && !releasePriority(b) && fieldArticle(project) ? `<aside class="field-summary"><strong>${currentLang === "en" ? "Earlier project notes. See the latest release" : "Arxivdagi maqola. Joriy holat bilan tanishing"}</strong><br>${fieldButton(project)}</aside>` : ''}
       ${fieldReader(b, project)}
       ${project ? renderProjectLinks(project) : ''}
       ${
@@ -71,6 +71,7 @@ function openBlogDetail(id) {
   `;
 
   body.parentElement.scrollTop = 0;
+  if (currentRoute === '/blog' && releasePriority(b)) history.replaceState(null,'','#blog/'+b.id);
   modal.dataset.type = 'blog';
   modal.dataset.id = id;
   modal.classList.remove('hidden');
@@ -78,6 +79,7 @@ function openBlogDetail(id) {
 }
 
 function closeDetailModal() {
+  if (location.hash.startsWith('#blog/')) history.replaceState(null, '', '#blog');
   const modal = document.getElementById('detail-modal');
   if (modal) {
     modal.classList.add('hidden');
