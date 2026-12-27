@@ -43,3 +43,11 @@ test('merge preserves CMS changes, deletions and scheduled posts',()=>{
   assert.equal(vm.runInContext('mergeWithDefaults({projects:[{id:"sadoai",summary:"custom"}]}).projects.find(p=>p.id==="sadoai").summary',ctx),'custom')
   assert.match(vm.runInContext('mergeProjectLinks({id:"sadoai",summary:JSON.parse(studioPrevious.summary)}).summary.uz',ctx),/PDF/)
 })
+test('distinguish assistant, owner, projects and new CMS descriptions',()=>{
+  assert.match(ask('Sen kimsan?').text,/yordamchi/)
+  assert.match(ask('Portfolio egasi kim?').text,/Abbosov/)
+  assert.equal(ask('Rasmdagi yozuvni o‘qish').project,'uzbek-handwriting')
+  assert.equal(ask('Which project works offline?').project,'ibodat-hamrohi')
+  const cms={projects:[{name:'New project',id:'new-item',summary:'Index botanical collections'}]}
+  assert.equal(ask('botanical collections',null,cms).project,'new-item')
+})

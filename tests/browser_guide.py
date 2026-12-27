@@ -46,7 +46,7 @@ def verify(browser, base, width):
     p.locator("#detail-modal button").first.click()
     expect(p.locator("#page-root article").first).to_contain_text("PDF’dan")
     p.locator("#page-root article").nth(1).click()
-    p.get_by_text("Chatda sinash",exact=True).click()
+    p.get_by_text("Chatda sinash ↗",exact=True).click()
     expect(p.locator(".guide-answer").last).to_contain_text("BigSummarizer")
     p.click("#guide-close")
     p.click("#lang-toggle-btn")

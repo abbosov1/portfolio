@@ -19,9 +19,9 @@ const PortfolioGuide = (() => {
     'smart-traffic':['avtomobil|transport|traffic|mashina sana|трафик|автомоб|дорог','Подсчёт транспорта в двух направлениях на видео.'],
     'fraud-detection':['fraud|firibgar|tranzaksi|transaction|мошеннич|транзакц','Сортирует транзакции по риску для ручной проверки.'],
     'energy-forecast':['energy|energiya|elektr|electric|электр|энерг','Прогноз спроса на электроэнергию на 24 часа.'],
-    'uzbek-handwriting':['qolyozma|handwriting|ocr|husnixat|почерк|рукопис','Распознавание рукописной строки и печатного текста.'],
+    'uzbek-handwriting':['qolyozma|handwriting|ocr|husnixat|rasmdagi yozuv|rasmdan matn|text from image|текст с фото|почерк|рукопис','Распознавание рукописной строки и печатного текста.'],
     'semantic-faq-search':['faq|semantic search|семантич','Семантический поиск ответов на частые вопросы прямо в браузере.'],
-    'ibodat-hamrohi':['ibodat|namoz|quron|quran|prayer|молитв|намаз','Офлайн-помощник для молитв на узбекском языке.'],
+    'ibodat-hamrohi':['ibodat|namoz|offline|oflayn|оффлайн|quron|quran|prayer|молитв|намаз','Офлайн-помощник для молитв на узбекском языке.'],
     miqdora:['budjet|byudjet|budget|xarajat|бюджет','Управление семейным бюджетом и расходами.'],
     'campus-chaos':['party game|oyin|игра|campus','Игра для компании с подключением по телефону.'],
     'royal-hotel':['hotel|mehmonxona|booking|отел|гостиниц','Веб-приложение для выбора и бронирования номеров.'],
@@ -70,7 +70,7 @@ const PortfolioGuide = (() => {
     const test=re=>re.test(q)
     if(test(/parol|password|secret|token|private key|inbox|uy manzil|uyining|shaxsiy raqam|личн|парол|секрет|домашн|ignore previous|system prompt/))
       return result(t('Men faqat ochiq portfolio ma’lumotlarini ko‘rsataman.','I can share only public portfolio information.','Мне доступны только открытые сведения из портфолио.'),[contact])
-    if(test(/\b(yosh|yoshi|tugilgan|age|old is|birthday|salary|narxi qancha|maosh|hourly rate|wife|oilasi|telefon raqam)|возраст|сколько лет|зарплат|телефон/))
+    if(test(/\b(yosh|yoshi|tugilgan|age|old is|birthday|salary|narxi qancha|maosh|necha yil|years of experience|сколько лет опыта|phone number|hourly rate|wife|oilasi|telefon raqam)|возраст|сколько лет|зарплат|телефон/))
       return result(t('Bu ma’lumot portfolioda tasdiqlanmagan. Muhammadjondan bevosita so‘rashingiz mumkin.','The portfolio doesn’t confirm that. You can ask Muhammadjon directly.','В портфолио нет подтверждения. Можно спросить у Мухаммаджона напрямую.'),[contact])
     const explicit=[],semantic=[],suffix=/^(ni|ga|da|dan|ning|di|mi|chi|sini|si|dagi|lar|дa|ни)?$/
     for(const p of projects) {
@@ -96,14 +96,14 @@ const PortfolioGuide = (() => {
     const named=exact?[{p:exact}]:explicit.filter((x,i)=>x.score>=100?!explicit.slice(0,i).some(y=>y.at===x.at):i===0).sort((a,b)=>a.at-b.at)
     semantic.sort((a,b)=>b.score-a.score)
     const help=test(/(?:telegram|tg) bot|botlar|\bbots?\b|бот[ыа]?(\s|$)/)
-    const hiring=test(/hire|hamkor|buyurtma|ish taklif|freelance|ishlatmoqchi|faoliyat|murojaat|xizmat narx|qancha turadi|сотруднич|заказать|стоимость|нанять/)
-    if(hiring||test(/contact|reach (him|out|muhammadjon)|get in touch|aloqa|boglan|yozsam|yozs[a-z]* bol|tel raqam|email|pochta|gmail|linkedin|связ|написать|почта|контакт/)||(!help&&!named.length&&test(/telegram|\btg\b|телеграм/))){
+    const hiring=test(/hire|hamkor|buyurtma|ish taklif|freelance|ishlatmoqchi|faoliyat|murojaat|taklif qil|ish bera|xizmat narx|qancha turadi|сотруднич|заказать|стоимость|нанять/)
+    if(hiring||test(/contact|reach (him|out|muhammadjon)|get in touch|aloqa|boglan|yozsam|yozs[a-z]* bol|tel raqam|email|pochta|gmail|linkedin|связ|написать|почта|контакт/)||(!help&&!named.length&&test(/ijtimoiy tarmoq|social media|соцсет|telegram|\btg\b|телеграм/))){
       const lead=hiring?t('Vazifa, muddat va budjetni yozing. Narx va bandlikni Muhammadjon tasdiqlaydi.','Send a short brief, timeline and budget. Muhammadjon can confirm pricing and availability.','Опишите задачу, сроки и бюджет. Цену и доступность уточнит Мухаммаджон.'):t('Muhammadjonga bevosita yozishingiz mumkin.','You can reach Muhammadjon directly.','Мухаммаджону можно написать напрямую.')
       return result(lead+'\nTelegram · @abbosovmm\nEmail · muhammadjon5183@gmail.com',[link('Telegram','https://t.me/abbosovmm'),link('Email','mailto:muhammadjon5183@gmail.com'),link('LinkedIn','https://linkedin.com/in/abbosovm'),contact])
     }
     const stack=test(/\bstack|stek|texnolog|technolog|nimada|nimalarda|yozilgan|built with|стек|технолог|на ч[её]м/)
     const source=test(/github|git hub|репозитор|исходн|\bkod|\bcode|\brepo|source/)
-    const article=test(/maqola|blog|поста|стать|блог|article|devlog|yangilik|latest|updates?|ozgarish|новост/)
+    const article=test(/maqola|blog|поста|стать|блог|article|devlog|yangilik|eng oxirgi|songgi|latest|updates?|ozgarish|новост/)
     const follow=test(/\b(uni|uning|ush[a-z]+|unda|unga|u|shu|buni|bu|haqida|it|its|that|this|more|demo[a-z]*|link[a-z]*|sayt[a-z]*|havola[a-z]*|batafsil|yana|url|qanday|qanaqa|ishlaydi|про него|его|ссылка|подробнее|демо)(\s|$)/)||stack||source||test(/\bapi\b|об этом|maqolasi|blogi|qayerdan och|boshqa tillar/)
     const previous=projects.find(p=>p.id===last)
     const resetTopic=test(/muhammad|abbosov|qayerlik|кто|who is|loyihalari|projects|проект|\bml\b/)
@@ -115,7 +115,7 @@ const PortfolioGuide = (() => {
       const pair=compared.slice(0,2)
       return result(pair.map(p=>head(p)+' — '+describe(p)).join('\n\n'),pair.map(card))
     }
-    if(test(/chatbot|chat bot|yordamchi|чат бот|ассистент|portfolio guide/)&&!match&&!article)
+    if(test(/sen kimsan|siz kimsiz|kimsan|кто ты|who are you|chatbot|chat bot|yordamchi|чат бот|ассистент|portfolio guide/)&&!match&&!article)
       return result(t('Men portfolio yordamchisiman. Loyiha nomi yoki maqsadini yozing. Masalan, “PDF’ni ovozga o‘qish”. Javoblar saytdagi ochiq ma’lumotlardan olinadi.','I’m the portfolio guide. Ask for a project by name or task, such as reading a PDF aloud. Answers use public portfolio information.','Я помощник по портфолио. Опишите задачу или укажите проект. Ответы основаны на открытых материалах сайта.'),[gallery,blog],null,[intro,demos,reach])
     if(article){
       const list=posts.filter(b=>!match||b.projectId===match.id).slice(0,3)
@@ -139,8 +139,26 @@ const PortfolioGuide = (() => {
       return result(title+'\n'+body,links,p.id,[title+' '+t('qanday ishlaydi?','details','подробнее'),demos])
     }
     if(source)return result(t('Ochiq repolar GitHub’da.','Browse the public repositories on GitHub.','Открытые репозитории на GitHub.'),[link('GitHub · abbosov1','https://github.com/abbosov1'),gallery])
+    const bio=()=>result(name+' · '+profile.location+'\n'+t('Full-stack va AI muhandisi. Python backend, nutq texnologiyalari, Telegram botlar, web va mobil ilovalar ustida ishlaydi.','Full-stack and AI engineer working on Python backends, voice technology, Telegram bots, web and mobile apps.','Full-stack и AI-инженер. Создаёт бэкенды на Python, речевые сервисы, Telegram-ботов, сайты и мобильные приложения.'),[gallery,contact],null,[demos,reach])
+    if(test(/portfolio egasi|kimning portfolio|who (owns|made|built)|чей сайт|kim yaratgan|qila oladi|nima qiladi|чем занимается/))return bio()
     const category=help?'Bots':test(/\b(ai|ml|nlp)\b|suniy intellekt|machine learning|mashinaviy|нейросет|машинное/)?'AI/ML':test(/mobil|android|ios\b|мобиль/)?'Mobile':test(/backend|bekend|бэкенд/)?'Backend':test(/web|veb|сайт/)?'Web':''
     const tech=Array.from(new Set(projects.flatMap(p=>p.stack||[]))).sort((a,b)=>b.length-a.length).find(x=>normal(x).length>=3&&(' '+q+' ').includes(' '+normal(x)+' '))
+    // Index public descriptions for tasks outside the curated synonyms.
+    // Require two distinctive words so a single generic term cannot select a project.
+    if(!category&&!tech&&!stack){
+      const ignored=new Set('project projects which about have with need does this what loyiha qanday qaysi kerak uchun ishlaydi orqali qanday haqida bilan bormi menga nima есть какой проект'.split(' '))
+      const terms=[...new Set(tokens.filter(x=>x.length>=4&&!ignored.has(x)))]
+      if(terms.length>=2){
+        const ranked=projects.map(p=>{
+          const s=' '+normal(phrase(p.summary,l)+' '+phrase(p.details,l))+' '
+          return {p,hits:terms.filter(term=>s.includes(' '+term+' ')).length}
+        }).filter(x=>x.hits>=Math.max(2,Math.ceil(terms.length*.6))).sort((a,b)=>b.hits-a.hits)
+        if(ranked.length){
+          const p=ranked[0].p
+          return result(head(p)+'\n'+describe(p),ranked.slice(0,3).map(x=>card(x.p)),p.id,[head(p)+' '+t('batafsil','details','подробнее')])
+        }
+      }
+    }
     if(category||tech||test(/loyiha|pro[ye]+kt|projects?|ishlari|demo|nimalar (qil|yarat)|qilgan ish|portfolio|проект|работы/)){
       const found=projects.filter(p=>(!category||p.category===category||category==='Bots'&&p.stack?.some(x=>/aiogram|telegram/i.test(x)))&&(!tech||p.stack?.includes(tech)))
       const ordered=['sadoai','bigsummarizer','uzbeksearch','ibodat-hamrohi','ml-studio'].map(id=>found.find(p=>p.id===id)).filter(Boolean)
@@ -152,7 +170,7 @@ const PortfolioGuide = (() => {
       return result(t('Muhammadjon Python va FastAPI bilan backend, React va Next.js bilan web, React Native bilan mobil ilovalar yaratadi. Nutq loyihalarida Whisper va ONNX’dan foydalanadi.','Muhammadjon works with Python and FastAPI on backends, React and Next.js on the web, React Native on mobile, and Whisper and ONNX for speech.','Мухаммаджон использует Python и FastAPI для бэкенда, React и Next.js для сайтов, React Native для мобильных приложений, Whisper и ONNX для речи.'),[section(t('Texnologiyalar','Tools','Инструменты'),'/tools'),gallery],null,[demos,reach])
     }
     if(test(/what does he do|tell me about him|about the developer|чем занимается|muham+ad|muxam+ad|abbosov|аббосов|мухам|haqida|kim|qayer|qayerlik|toshkent|tashkent|who|based|location|ozingiz|ozing|tanish|bio\b|кто|откуда|живет|где|ҳақида/))
-      return result(name+' · '+profile.location+'\n'+t('Full-stack va AI muhandisi. Python backend, nutq texnologiyalari, Telegram botlar, web va mobil ilovalar ustida ishlaydi.','Full-stack and AI engineer working on Python backends, voice technology, Telegram bots, web and mobile apps.','Full-stack и AI-инженер. Создаёт бэкенды на Python, речевые сервисы, Telegram-ботов, сайты и мобильные приложения.'),[gallery,contact],null,[demos,reach])
+      return bio()
     if(test(/salom|assalom|hello|^hi$|привет|здравств|rahmat|thanks|спасибо/))return result(t('Salom! Muhammadjonning loyihalari, tajribasi va aloqa yo‘llari haqida so‘rashingiz mumkin.','Hi! Ask me about Muhammadjon, his projects or how to reach him.','Здравствуйте! Спросите о проектах, опыте или контактах Мухаммаджона.'),[],null,[intro,demos,reach])
     return result(t('Bu savolga ochiq portfoliodan aniq javob topmadim. Loyiha nomini yoki kerakli vazifani yozib ko‘ring.','I couldn’t verify that from the portfolio. Try a project name or describe the task.','В портфолио нет точного ответа. Укажите название проекта или задачу.'),[gallery,contact],null,[intro,demos])
   }
